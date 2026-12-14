@@ -10,101 +10,125 @@
 <script src="https://cdn.tailwindcss.com"></script>
 <script>
   tailwind.config = { theme: { extend: {
-    colors: { navy: { 950:'#040b1c',900:'#081831',800:'#0c2347' } },
+    colors: { cream:'#FAF6EE', creamdeep:'#F3EDE0', forest:{950:'#072A20',900:'#0B3D2E',800:'#0E4D39',700:'#14532D'}, leaf:'#16A34A', sandline:'#E6DCC8' },
     fontFamily: { sans: ['Inter','system-ui','sans-serif'] },
-    boxShadow: { glow:'0 0 0 1px rgba(52,211,153,.25),0 24px 70px -18px rgba(16,185,129,.45)', card:'0 24px 60px -24px rgba(0,0,0,.7)' },
+    boxShadow: { glow:'0 18px 40px -18px rgba(11,61,46,.45)', card:'0 24px 50px -28px rgba(11,61,46,.35)' },
   } } };
 </script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
 <style>
-  body{font-family:'Inter',system-ui,sans-serif;-webkit-font-smoothing:antialiased}
-  .glass{background:linear-gradient(160deg,rgba(255,255,255,.06),rgba(255,255,255,.026));backdrop-filter:blur(16px);border:1px solid rgba(255,255,255,.09)}
-  .grid-bg{background-image:linear-gradient(rgba(148,163,184,.06) 1px,transparent 1px),linear-gradient(90deg,rgba(148,163,184,.06) 1px,transparent 1px);background-size:56px 56px;mask-image:radial-gradient(ellipse 90% 60% at 50% 0%,#000 40%,transparent 100%)}
-  .fade-up{animation:fadeUp .7s cubic-bezier(.22,.8,.32,1) both}
-  @keyframes fadeUp{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:none}}
-  :focus-visible{outline:2px solid #34d399;outline-offset:3px;border-radius:6px}
-  @media (prefers-reduced-motion:reduce){.fade-up{animation:none}}
+  body{font-family:'Inter',system-ui,sans-serif;font-feature-settings:"cv11","ss01";-webkit-font-smoothing:antialiased;background:#FAF6EE;color:#0B3D2E}
+  .tnum{font-variant-numeric:tabular-nums}
+  .glass{background:#FFFFFF;border:1px solid #E6DCC8;box-shadow:0 18px 40px -28px rgba(11,61,46,.35)}
+  .grid-bg{background-image:linear-gradient(rgba(11,61,46,.055) 1px,transparent 1px),linear-gradient(90deg,rgba(11,61,46,.055) 1px,transparent 1px);background-size:56px 56px;mask-image:radial-gradient(ellipse 90% 70% at 50% 0%,#000 55%,transparent 100%)}
+  .grad-text{background:linear-gradient(94deg,#0B3D2E 0%,#16A34A 90%);-webkit-background-clip:text;background-clip:text;color:transparent}
+  .btn-primary{background:#0B3D2E;color:#FAF6EE;box-shadow:0 14px 30px -14px rgba(11,61,46,.55);transition:transform .18s ease,box-shadow .18s ease,background .18s ease}
+  .btn-primary:hover{transform:translateY(-2px);background:#14532D;box-shadow:0 20px 38px -16px rgba(11,61,46,.6)}
+  .btn-primary:active{transform:translateY(0)}
+  .btn-ghost{transition:transform .18s ease,background .18s ease,border-color .18s ease}
+  .btn-ghost:hover{transform:translateY(-2px);background:#F3EDE0;border-color:#D8CBAE}
+  .card-hover{transition:transform .25s ease,border-color .25s ease,box-shadow .25s ease}
+  .card-hover:hover{transform:translateY(-5px);border-color:#BBF7D0;box-shadow:0 28px 50px -28px rgba(11,61,46,.4)}
+  .field{width:100%;background:#FFFFFF;border:1px solid #DDD2BA;border-radius:.9rem;padding:.8rem 1rem;color:#0B3D2E;transition:border-color .15s ease,box-shadow .15s ease;color-scheme:light}
+  .field::placeholder{color:#9AA79D}
+  .field:focus{outline:none;border-color:#16A34A;box-shadow:0 0 0 4px rgba(22,163,74,.16)}
+  select.field option{background:#FFFFFF;color:#0B3D2E}
+  input[type=range]{accent-color:#16A34A;height:6px;cursor:pointer}
+  .fee-preset{transition:all .15s ease}
+  .fee-preset:hover{background:#DCFCE7;color:#14532D;border-color:#86EFAC}
+  .nav-link{position:relative;transition:color .15s ease}
+  .nav-link::after{content:"";position:absolute;left:0;bottom:-6px;height:2px;width:0;border-radius:2px;background:#16A34A;transition:width .22s ease}
+  .nav-link:hover{color:#0B3D2E}
+  .nav-link:hover::after{width:100%}
+  .fade-up{animation:fadeUp .8s cubic-bezier(.22,.8,.32,1) both}
+  .fade-up-2{animation:fadeUp .8s .12s cubic-bezier(.22,.8,.32,1) both}
+  @keyframes fadeUp{from{opacity:0;transform:translateY(22px)}to{opacity:1;transform:none}}
+  .float-slow{animation:floaty 7s ease-in-out infinite}
+  @keyframes floaty{0%,100%{transform:translateY(0)}50%{transform:translateY(-10px)}}
+  details summary::-webkit-details-marker{display:none}
+  :focus-visible{outline:2px solid #16A34A;outline-offset:3px;border-radius:6px}
+  @media (prefers-reduced-motion:reduce){.fade-up,.fade-up-2,.float-slow{animation:none}.btn-primary:hover,.btn-ghost:hover,.card-hover:hover{transform:none}}
 </style>
 </head>
-<body class="bg-navy-950 text-slate-200 antialiased min-h-screen overflow-x-hidden">
+<body class="bg-[#FAF6EE] text-[#0B3D2E] antialiased min-h-screen overflow-x-hidden">
 <div class="fixed inset-0 pointer-events-none" aria-hidden="true">
   <div class="absolute inset-0 grid-bg"></div>
-  <div class="absolute -top-52 left-[10%] w-[580px] h-[580px] rounded-full bg-emerald-500/[.12] blur-[130px]"></div>
-  <div class="absolute top-40 right-[-8%] w-[500px] h-[500px] rounded-full bg-sky-500/[.12] blur-[130px]"></div>
+  <div class="absolute -top-52 left-[10%] w-[580px] h-[580px] rounded-full bg-[#A7E8C5]/40 blur-[130px]"></div>
+  <div class="absolute top-40 right-[-8%] w-[500px] h-[500px] rounded-full bg-[#FDE9B8]/50 blur-[130px]"></div>
 </div>
 <header class="relative max-w-4xl mx-auto px-4 sm:px-6 pt-6">
   <div class="glass rounded-2xl shadow-card px-4 sm:px-6 h-16 flex items-center justify-between">
     <a href="/" class="flex items-center gap-3" aria-label="PayBridge Global home">
-      <img src="logo.png" alt="PayBridge Global logo" class="w-10 h-10 object-contain" />
-      <span class="font-extrabold text-lg tracking-tight text-white">PayBridge <span class="text-emerald-400">Global</span></span>
+      <img src="logo.png" alt="PayBridge Global logo" class="w-10 h-10 object-cover rounded-xl ring-1 ring-[#E6DCC8] shadow-sm" />
+      <span class="font-extrabold text-lg tracking-tight text-[#0B3D2E]">PayBridge <span class="text-[#16A34A]">Global</span></span>
     </a>
-    <a href="/" class="text-sm font-semibold text-slate-300 hover:text-emerald-300 transition px-4 py-2.5 rounded-xl hover:bg-white/[.07]">Back to home</a>
+    <a href="/" class="text-sm font-semibold text-[#3D4F45] hover:text-[#16A34A] transition px-4 py-2.5 rounded-xl hover:bg-[#F3EDE0]">Back to home</a>
   </div>
 </header>
 <main class="relative max-w-4xl mx-auto px-4 sm:px-6 pt-14 pb-16 fade-up">
 
-  <p class="text-[11px] font-bold tracking-[.22em] uppercase text-emerald-300">Legal</p>
-  <h1 class="mt-3 text-4xl sm:text-5xl font-black tracking-tight text-white">Privacy Policy</h1>
-  <p class="mt-2 text-sm text-slate-400">Last updated: 14 December 2026</p>
+  <p class="text-[11px] font-bold tracking-[.22em] uppercase text-[#15803D]">Legal</p>
+  <h1 class="mt-3 text-4xl sm:text-5xl font-black tracking-tight text-[#0B3D2E]">Privacy Policy</h1>
+  <p class="mt-2 text-sm text-[#5F7166]">Last updated: 14 December 2026</p>
 
   <div class="mt-10 space-y-5 leading-relaxed">
     <section class="glass rounded-[1.6rem] p-6 sm:p-8">
-      <h2 class="text-lg font-extrabold tracking-tight text-white">What PayBridge Global is</h2>
-      <p class="mt-3 text-slate-300/90">PayBridge Global is a multi-currency wallet tracker and smart invoicing tool for freelancers, agencies, and digital sellers. It helps you track balances in USD, EUR, GBP, and BDT, create client invoices and shareable payment links, and record payouts to local bank or mobile financial service (MFS) accounts such as bKash and Nagad. PayBridge Global does not hold, move, or process your money; payments happen through the payment methods you choose (for example Payoneer, Wise, or your bank).</p>
+      <h2 class="text-lg font-extrabold tracking-tight text-[#0B3D2E]">What PayBridge Global is</h2>
+      <p class="mt-3 text-[#3D4F45]">PayBridge Global is a multi-currency wallet tracker and smart invoicing tool for freelancers, agencies, and digital sellers. It helps you track balances in USD, EUR, GBP, and BDT, create client invoices and shareable payment links, and record payouts to local bank or mobile financial service (MFS) accounts such as bKash and Nagad. PayBridge Global does not hold, move, or process your money; payments happen through the payment methods you choose (for example Payoneer, Wise, or your bank).</p>
     </section>
 
     <section class="glass rounded-[1.6rem] p-6 sm:p-8">
-      <h2 class="text-lg font-extrabold tracking-tight text-white">Information we collect</h2>
-      <ul class="mt-3 list-disc space-y-2 pl-6 text-slate-300/90 marker:text-emerald-400">
-        <li><strong class="text-slate-100">Account information:</strong> your name and email address when you sign up with email and password, or your name, email address, and profile picture when you sign in with Google.</li>
-        <li><strong class="text-slate-100">Business data you enter:</strong> invoices (client name, client email, service description, amount, currency, due date, payment instructions), transactions and payout records, and payout settings such as your Payoneer or Wise email, bank account details, or bKash/Nagad number.</li>
-        <li><strong class="text-slate-100">Technical data:</strong> standard server logs kept by our hosting and database providers for security and reliability.</li>
+      <h2 class="text-lg font-extrabold tracking-tight text-[#0B3D2E]">Information we collect</h2>
+      <ul class="mt-3 list-disc space-y-2 pl-6 text-[#3D4F45] marker:text-[#16A34A]">
+        <li><strong class="text-[#0B3D2E]">Account information:</strong> your name and email address when you sign up with email and password, or your name, email address, and profile picture when you sign in with Google.</li>
+        <li><strong class="text-[#0B3D2E]">Business data you enter:</strong> invoices (client name, client email, service description, amount, currency, due date, payment instructions), transactions and payout records, and payout settings such as your Payoneer or Wise email, bank account details, or bKash/Nagad number.</li>
+        <li><strong class="text-[#0B3D2E]">Technical data:</strong> standard server logs kept by our hosting and database providers for security and reliability.</li>
       </ul>
-      <p class="mt-3 text-slate-300/90">We do not collect your Google password, and signing in with Google only shares your basic profile (name, email, and profile picture) with us.</p>
+      <p class="mt-3 text-[#3D4F45]">We do not collect your Google password, and signing in with Google only shares your basic profile (name, email, and profile picture) with us.</p>
     </section>
 
     <section class="glass rounded-[1.6rem] p-6 sm:p-8">
-      <h2 class="text-lg font-extrabold tracking-tight text-white">How we use your information</h2>
-      <ul class="mt-3 list-disc space-y-2 pl-6 text-slate-300/90 marker:text-emerald-400">
+      <h2 class="text-lg font-extrabold tracking-tight text-[#0B3D2E]">How we use your information</h2>
+      <ul class="mt-3 list-disc space-y-2 pl-6 text-[#3D4F45] marker:text-[#16A34A]">
         <li>To create and secure your account and keep you signed in.</li>
         <li>To show your wallet balances, invoices, and transaction ledger back to you.</li>
         <li>To generate invoice PDFs and public invoice links that you choose to share with your clients.</li>
         <li>To send account-related emails, such as email confirmation and password reset messages.</li>
       </ul>
-      <p class="mt-3 text-slate-300/90">We do not sell your personal information, and we do not use it for advertising.</p>
+      <p class="mt-3 text-[#3D4F45]">We do not sell your personal information, and we do not use it for advertising.</p>
     </section>
 
     <section class="glass rounded-[1.6rem] p-6 sm:p-8">
-      <h2 class="text-lg font-extrabold tracking-tight text-white">Public invoice links</h2>
-      <p class="mt-3 text-slate-300/90">When you copy and share an invoice link, anyone with that link can view that invoice, including the client name, service description, amount, and the payment instructions you wrote on it. Only share invoice links with the intended client, and avoid putting sensitive personal information in payment instructions.</p>
+      <h2 class="text-lg font-extrabold tracking-tight text-[#0B3D2E]">Public invoice links</h2>
+      <p class="mt-3 text-[#3D4F45]">When you copy and share an invoice link, anyone with that link can view that invoice, including the client name, service description, amount, and the payment instructions you wrote on it. Only share invoice links with the intended client, and avoid putting sensitive personal information in payment instructions.</p>
     </section>
 
     <section class="glass rounded-[1.6rem] p-6 sm:p-8">
-      <h2 class="text-lg font-extrabold tracking-tight text-white">Where your data is stored</h2>
-      <p class="mt-3 text-slate-300/90">Account and business data are stored in a Supabase (PostgreSQL) database with Row Level Security, so each user can only access their own records. The website itself is hosted on Cloudflare Pages. These providers process data on our behalf under their own privacy policies.</p>
+      <h2 class="text-lg font-extrabold tracking-tight text-[#0B3D2E]">Where your data is stored</h2>
+      <p class="mt-3 text-[#3D4F45]">Account and business data are stored in a Supabase (PostgreSQL) database with Row Level Security, so each user can only access their own records. The website itself is hosted on Cloudflare Pages. These providers process data on our behalf under their own privacy policies.</p>
     </section>
 
     <section class="glass rounded-[1.6rem] p-6 sm:p-8">
-      <h2 class="text-lg font-extrabold tracking-tight text-white">Your choices and rights</h2>
-      <p class="mt-3 text-slate-300/90">You can view, edit, and delete your invoices, transactions, and payout settings at any time from your dashboard. To delete your account and all associated data, contact us at the email below and we will remove it. You can also revoke Google sign-in access at any time from your Google Account permissions page.</p>
+      <h2 class="text-lg font-extrabold tracking-tight text-[#0B3D2E]">Your choices and rights</h2>
+      <p class="mt-3 text-[#3D4F45]">You can view, edit, and delete your invoices, transactions, and payout settings at any time from your dashboard. To delete your account and all associated data, contact us at the email below and we will remove it. You can also revoke Google sign-in access at any time from your Google Account permissions page.</p>
     </section>
 
     <section class="glass rounded-[1.6rem] p-6 sm:p-8">
-      <h2 class="text-lg font-extrabold tracking-tight text-white">Changes to this policy</h2>
-      <p class="mt-3 text-slate-300/90">If we change this policy, we will update this page and revise the date above. Continued use of PayBridge Global after a change means you accept the updated policy.</p>
+      <h2 class="text-lg font-extrabold tracking-tight text-[#0B3D2E]">Changes to this policy</h2>
+      <p class="mt-3 text-[#3D4F45]">If we change this policy, we will update this page and revise the date above. Continued use of PayBridge Global after a change means you accept the updated policy.</p>
     </section>
 
     <section class="glass rounded-[1.6rem] p-6 sm:p-8">
-      <h2 class="text-lg font-extrabold tracking-tight text-white">Contact</h2>
-      <p class="mt-3 text-slate-300/90">Questions about privacy? Email us at <a class="text-emerald-300 hover:underline" href="mailto:moinulislammohabbat723@gmail.com">moinulislammohabbat723@gmail.com</a>.</p>
+      <h2 class="text-lg font-extrabold tracking-tight text-[#0B3D2E]">Contact</h2>
+      <p class="mt-3 text-[#3D4F45]">Questions about privacy? Email us at <a class="text-[#15803D] hover:underline" href="mailto:moinulislammohabbat723@gmail.com">moinulislammohabbat723@gmail.com</a>.</p>
     </section>
   </div>
 
 </main>
-<footer class="relative border-t border-white/[.07] py-10 text-center text-sm text-slate-500">
-  <span class="font-bold text-slate-400">PayBridge Global</span> — multi-currency wallet tracking and smart invoicing for freelancers.
+<footer class="relative border-t border-[#E6DCC8] py-10 text-center text-sm text-[#7C8A80]">
+  <span class="font-bold text-[#5F7166]">PayBridge Global</span> — multi-currency wallet tracking and smart invoicing for freelancers.
 </footer>
 </body>
 </html>
