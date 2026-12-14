@@ -1,0 +1,628 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Dashboard — PayBridge Global</title>
+<meta name="description" content="Track USD, EUR and GBP balances, create invoices and manage payouts to bank, bKash and Nagad." />
+<script src="https://cdn.tailwindcss.com"></script>
+<script>
+  tailwind.config = { theme: { extend: {
+    colors: { navy: { 950:'#050f24',900:'#0b1f3a',800:'#102a4d',700:'#173763' } },
+    fontFamily: { sans: ['Inter','system-ui','sans-serif'] },
+  } } };
+</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js"></script>
+<style>
+  body{font-family:'Inter',system-ui,sans-serif}
+  .glass{background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.1)}
+  .field{width:100%;background:#050f24;border:1px solid rgba(255,255,255,.15);border-radius:.75rem;padding:.7rem 1rem;color:#f1f5f9}
+  .field:focus{outline:none;box-shadow:0 0 0 2px #34d399}
+  .lbl{display:block;font-size:.7rem;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:#94a3b8;margin-bottom:.45rem}
+  .badge{font-size:.68rem;font-weight:800;letter-spacing:.05em;text-transform:uppercase;padding:.2rem .6rem;border-radius:999px;white-space:nowrap}
+  .badge-pending{background:rgba(245,158,11,.18);color:#fcd34d}
+  .badge-paid{background:rgba(16,185,129,.18);color:#6ee7b7}
+  .badge-withdrawn{background:rgba(99,102,241,.22);color:#a5b4fc}
+  .badge-overdue{background:rgba(244,63,94,.18);color:#fda4af}
+  .filter-btn{padding:.45rem 1rem;border-radius:999px;font-size:.82rem;font-weight:700;background:rgba(255,255,255,.08);color:#cbd5e1}
+  .filter-btn.active{background:#10b981;color:#050f24}
+  .row-btn{font-size:.75rem;font-weight:700;padding:.35rem .7rem;border-radius:.55rem;background:rgba(255,255,255,.08);white-space:nowrap}
+  .row-btn:hover{background:rgba(255,255,255,.16)}
+</style>
+</head>
+<body class="bg-navy-950 text-slate-100 antialiased min-h-screen">
+
+<div id="demo-banner" class="hidden bg-amber-400 text-amber-950 text-center text-sm font-semibold px-4 py-2">
+  Demo Mode — sample data, stored only in this browser. Add Supabase keys in <code class="font-mono">config.js</code> to save to the cloud.
+</div>
+
+<!-- ===================== TOP BAR ===================== -->
+<header class="sticky top-0 z-40 bg-navy-950/85 backdrop-blur border-b border-white/10">
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-3">
+    <a href="index.html" class="flex items-center gap-2.5 shrink-0">
+      <span class="w-9 h-9 rounded-xl bg-gradient-to-br from-emerald-400 to-sky-500 grid place-items-center font-black text-navy-950 text-lg">P</span>
+      <span class="font-extrabold text-lg tracking-tight hidden sm:block">PayBridge <span class="text-emerald-400">Global</span></span>
+    </a>
+    <nav class="hidden lg:flex items-center gap-7 text-sm font-medium text-slate-300">
+      <a href="#wallets" class="hover:text-white">Wallets</a>
+      <a href="#new-invoice" class="hover:text-white">New invoice</a>
+      <a href="#invoices" class="hover:text-white">Invoices</a>
+      <a href="#ledger" class="hover:text-white">Ledger</a>
+      <a href="#settings" class="hover:text-white">Payout settings</a>
+    </nav>
+    <div class="flex items-center gap-3">
+      <div class="text-right hidden md:block">
+        <div id="user-name" class="text-sm font-bold leading-tight">—</div>
+        <div id="user-email" class="text-xs text-slate-400 leading-tight">—</div>
+      </div>
+      <button id="logout-btn" class="text-sm font-semibold px-4 py-2 rounded-lg bg-white/10 hover:bg-white/20">Log out</button>
+    </div>
+  </div>
+</header>
+
+<main class="max-w-7xl mx-auto px-4 sm:px-6 py-8 space-y-10">
+
+  <!-- ===================== WALLET OVERVIEW ===================== -->
+  <section id="wallets">
+    <div class="flex flex-wrap items-end justify-between gap-3">
+      <div>
+        <h1 class="text-2xl sm:text-3xl font-black tracking-tight">Wallet overview</h1>
+        <p class="text-sm text-slate-400 mt-1" id="rate-line">Loading live exchange rates…</p>
+      </div>
+      <div class="glass rounded-2xl px-5 py-3.5 text-right">
+        <div class="text-[11px] font-bold tracking-widest uppercase text-slate-400">Total available ≈</div>
+        <div id="total-bdt" class="text-2xl font-black text-emerald-400">৳0.00</div>
+      </div>
+    </div>
+    <div id="wallet-cards" class="mt-5 grid sm:grid-cols-2 xl:grid-cols-4 gap-4"></div>
+  </section>
+
+  <div class="grid lg:grid-cols-5 gap-6 items-start">
+
+    <!-- ===================== INVOICE GENERATOR ===================== -->
+    <section id="new-invoice" class="lg:col-span-2 glass rounded-3xl p-6 sm:p-7">
+      <h2 class="text-xl font-extrabold">🧾 Smart invoice &amp; payment link</h2>
+      <p class="text-sm text-slate-400 mt-1">Fill this in, get a shareable link and a PDF in one click.</p>
+      <form id="invoice-form" class="mt-6 space-y-4">
+        <div>
+          <label class="lbl" for="inv-client-name">Client name *</label>
+          <input id="inv-client-name" class="field" required placeholder="e.g. Sarah Mitchell" />
+        </div>
+        <div>
+          <label class="lbl" for="inv-client-email">Client email</label>
+          <input id="inv-client-email" type="email" class="field" placeholder="client@company.com" />
+        </div>
+        <div>
+          <label class="lbl" for="inv-description">Service description *</label>
+          <textarea id="inv-description" class="field" rows="3" required placeholder="e.g. Logo & brand identity design — final delivery"></textarea>
+        </div>
+        <div class="grid grid-cols-2 gap-4">
+          <div>
+            <label class="lbl" for="inv-amount">Amount *</label>
+            <input id="inv-amount" type="number" min="0.01" step="0.01" required class="field" placeholder="850.00" />
+          </div>
+          <div>
+            <label class="lbl" for="inv-currency">Currency</label>
+            <select id="inv-currency" class="field">
+              <option value="USD">USD — US Dollar</option>
+              <option value="EUR">EUR — Euro</option>
+              <option value="GBP">GBP — British Pound</option>
+            </select>
+          </div>
+        </div>
+        <p id="inv-bdt-preview" class="text-sm text-emerald-300 font-semibold"></p>
+        <div>
+          <label class="lbl" for="inv-due">Due date</label>
+          <input id="inv-due" type="date" class="field" />
+        </div>
+        <div>
+          <label class="lbl" for="inv-instructions">Payment instructions (shown to client)</label>
+          <textarea id="inv-instructions" class="field" rows="4" placeholder="Payoneer: you@example.com&#10;bKash: 017…"></textarea>
+          <p class="text-xs text-slate-500 mt-1.5">Prefilled from your payout settings below — edit freely per invoice.</p>
+        </div>
+        <button id="inv-submit" type="submit" class="w-full font-bold py-3.5 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-navy-950 disabled:opacity-60">
+          Create invoice &amp; payment link
+        </button>
+      </form>
+    </section>
+
+    <!-- ===================== INVOICES ===================== -->
+    <section id="invoices" class="lg:col-span-3 glass rounded-3xl p-6 sm:p-7">
+      <div class="flex flex-wrap items-center justify-between gap-3">
+        <h2 class="text-xl font-extrabold">Your invoices</h2>
+        <span id="invoice-count" class="text-sm text-slate-400"></span>
+      </div>
+      <div id="invoice-list" class="mt-5 space-y-3"></div>
+      <p id="invoice-empty" class="hidden text-center text-slate-400 py-10">No invoices yet — create your first one on the left. 🚀</p>
+    </section>
+  </div>
+
+  <!-- ===================== LEDGER ===================== -->
+  <section id="ledger" class="glass rounded-3xl p-6 sm:p-7">
+    <div class="flex flex-wrap items-center justify-between gap-4">
+      <div>
+        <h2 class="text-xl font-extrabold">Transaction &amp; payout ledger</h2>
+        <p class="text-sm text-slate-400 mt-1">Every payment in and every withdrawal out, in one place.</p>
+      </div>
+      <div class="flex flex-wrap gap-2" id="ledger-filters">
+        <button class="filter-btn active" data-filter="all">All</button>
+        <button class="filter-btn" data-filter="pending">Pending</button>
+        <button class="filter-btn" data-filter="paid">Paid</button>
+        <button class="filter-btn" data-filter="withdrawn">Withdrawn</button>
+      </div>
+    </div>
+
+    <form id="txn-form" class="mt-6 grid sm:grid-cols-2 lg:grid-cols-6 gap-3 items-end rounded-2xl bg-navy-900/70 border border-white/10 p-4">
+      <div>
+        <label class="lbl" for="txn-type">Type</label>
+        <select id="txn-type" class="field">
+          <option value="income">Income received</option>
+          <option value="payout">Payout / withdrawal</option>
+        </select>
+      </div>
+      <div>
+        <label class="lbl" for="txn-amount">Amount *</label>
+        <input id="txn-amount" type="number" min="0.01" step="0.01" required class="field" placeholder="500.00" />
+      </div>
+      <div>
+        <label class="lbl" for="txn-currency">Currency</label>
+        <select id="txn-currency" class="field">
+          <option value="USD">USD</option><option value="EUR">EUR</option><option value="GBP">GBP</option>
+        </select>
+      </div>
+      <div>
+        <label class="lbl" for="txn-method">Method</label>
+        <select id="txn-method" class="field">
+          <option>Payoneer</option><option>Wise</option><option>Bank transfer</option>
+          <option>bKash</option><option>Nagad</option><option>Other</option>
+        </select>
+      </div>
+      <div class="sm:col-span-2 lg:col-span-1">
+        <label class="lbl" for="txn-note">Note</label>
+        <input id="txn-note" class="field" placeholder="e.g. Upwork withdrawal" />
+      </div>
+      <button type="submit" class="font-bold py-3 rounded-xl bg-sky-500 hover:bg-sky-400 text-navy-950">+ Add entry</button>
+    </form>
+
+    <div class="mt-6 overflow-x-auto -mx-2 px-2">
+      <table class="w-full text-sm min-w-[720px]">
+        <thead>
+          <tr class="text-left text-[11px] uppercase tracking-widest text-slate-500 border-b border-white/10">
+            <th class="py-3 pr-4">Date</th><th class="py-3 pr-4">Description</th>
+            <th class="py-3 pr-4">Method</th><th class="py-3 pr-4">Status</th>
+            <th class="py-3 pr-4 text-right">Amount</th><th class="py-3 text-right">≈ BDT</th>
+            <th class="py-3 pl-4 text-right">Action</th>
+          </tr>
+        </thead>
+        <tbody id="ledger-body"></tbody>
+      </table>
+      <p id="ledger-empty" class="hidden text-center text-slate-400 py-10">Nothing here for this filter yet.</p>
+    </div>
+  </section>
+
+  <!-- ===================== PAYOUT SETTINGS ===================== -->
+  <section id="settings" class="glass rounded-3xl p-6 sm:p-7">
+    <h2 class="text-xl font-extrabold">⚙️ Payout settings</h2>
+    <p class="text-sm text-slate-400 mt-1">Where clients should send money. These details prefill every new invoice's payment instructions.</p>
+    <form id="profile-form" class="mt-6 grid sm:grid-cols-2 lg:grid-cols-3 gap-4">
+      <div><label class="lbl" for="pf-name">Your full name / business name</label><input id="pf-name" class="field" placeholder="e.g. Ariful Islam" /></div>
+      <div><label class="lbl" for="pf-payoneer">Payoneer email</label><input id="pf-payoneer" type="email" class="field" placeholder="you@example.com" /></div>
+      <div><label class="lbl" for="pf-wise">Wise email</label><input id="pf-wise" type="email" class="field" placeholder="you@example.com" /></div>
+      <div><label class="lbl" for="pf-bank-name">Bangladeshi bank name</label><input id="pf-bank-name" class="field" placeholder="e.g. Dutch-Bangla Bank" /></div>
+      <div><label class="lbl" for="pf-bank-account">Bank account number</label><input id="pf-bank-account" class="field" placeholder="Account number" /></div>
+      <div><label class="lbl" for="pf-bkash">bKash number</label><input id="pf-bkash" class="field" placeholder="01XXXXXXXXX" /></div>
+      <div><label class="lbl" for="pf-nagad">Nagad number</label><input id="pf-nagad" class="field" placeholder="01XXXXXXXXX" /></div>
+      <div class="flex items-end">
+        <button type="submit" class="w-full font-bold py-3 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-navy-950">Save payout settings</button>
+      </div>
+    </form>
+  </section>
+
+  <footer class="text-center text-xs text-slate-600 pb-4">
+    PayBridge Global · Balances are tracked, never held · Rates are indicative mid-market values.
+  </footer>
+</main>
+
+<!-- ===================== INVOICE PREVIEW MODAL ===================== -->
+<div id="preview-modal" class="hidden fixed inset-0 z-50 items-start sm:items-center justify-center p-4 bg-navy-950/85 backdrop-blur-sm overflow-y-auto" role="dialog" aria-modal="true">
+  <div class="w-full max-w-3xl my-6">
+    <div class="flex flex-wrap items-center justify-between gap-3 mb-4">
+      <h2 class="text-xl font-extrabold">Invoice preview</h2>
+      <div class="flex flex-wrap gap-2">
+        <button id="preview-copy" class="row-btn !py-2.5 !px-4 bg-sky-500 hover:bg-sky-400 text-navy-950 font-bold">🔗 Copy shareable link</button>
+        <button id="preview-pdf" class="row-btn !py-2.5 !px-4 bg-emerald-500 hover:bg-emerald-400 text-navy-950 font-bold">⬇ Download PDF</button>
+        <button id="preview-close" class="row-btn !py-2.5 !px-4">Close ×</button>
+      </div>
+    </div>
+    <div id="preview-doc" class="rounded-2xl overflow-hidden shadow-2xl"></div>
+    <p class="text-center text-sm text-slate-400 mt-4 break-all" id="preview-link-text"></p>
+  </div>
+</div>
+
+<script src="config.js"></script>
+<script src="app.js"></script>
+<script>
+(function () {
+  "use strict";
+  var state = { user: null, profile: {}, invoices: [], transactions: [], filter: "all", previewInvoice: null };
+  var WALLET_META = {
+    USD: { flag: "🇺🇸", label: "US Dollar", grad: "from-emerald-500/25 to-emerald-500/5", ring: "border-emerald-400/30" },
+    EUR: { flag: "🇪🇺", label: "Euro", grad: "from-sky-500/25 to-sky-500/5", ring: "border-sky-400/30" },
+    GBP: { flag: "🇬🇧", label: "British Pound", grad: "from-violet-500/25 to-violet-500/5", ring: "border-violet-400/30" },
+  };
+
+  if (PB.isDemo) document.getElementById("demo-banner").classList.remove("hidden");
+
+  /* ---------------- Rendering ---------------- */
+  function renderWallets() {
+    var balances = PB.computeBalances(state.transactions);
+    var rates = PB.getRates();
+    var totalBDT = 0;
+    var html = "";
+    ["USD", "EUR", "GBP"].forEach(function (cur) {
+      var b = balances[cur];
+      var bdt = PB.toBDT(b.available, cur);
+      totalBDT += bdt;
+      var meta = WALLET_META[cur];
+      html +=
+        '<div class="rounded-3xl border ' + meta.ring + ' bg-gradient-to-br ' + meta.grad + ' p-6">' +
+        '<div class="flex items-center justify-between"><span class="text-3xl">' + meta.flag + '</span>' +
+        '<span class="badge bg-white/10 text-slate-200">' + cur + '</span></div>' +
+        '<div class="mt-4 text-sm text-slate-400">' + meta.label + ' balance</div>' +
+        '<div class="text-3xl font-black mt-1">' + PB.esc(PB.formatMoney(b.available, cur)) + '</div>' +
+        '<div class="text-emerald-300 font-bold mt-1">≈ ' + PB.esc(PB.formatBDT(bdt)) + '</div>' +
+        '<div class="mt-4 pt-4 border-t border-white/10 grid grid-cols-2 gap-2 text-xs">' +
+        '<div><span class="text-slate-500">Pending</span><br><strong class="text-amber-300">' + PB.esc(PB.formatMoney(b.pending, cur)) + '</strong></div>' +
+        '<div><span class="text-slate-500">Withdrawn</span><br><strong class="text-indigo-300">' + PB.esc(PB.formatMoney(b.withdrawn, cur)) + '</strong></div>' +
+        '</div></div>';
+    });
+    // BDT summary card
+    html +=
+      '<div class="rounded-3xl border border-rose-400/30 bg-gradient-to-br from-rose-500/25 to-rose-500/5 p-6">' +
+      '<div class="flex items-center justify-between"><span class="text-3xl">🇧🇩</span>' +
+      '<span class="badge bg-white/10 text-slate-200">BDT</span></div>' +
+      '<div class="mt-4 text-sm text-slate-400">Total in Bangladeshi Taka</div>' +
+      '<div class="text-3xl font-black mt-1 text-rose-200">' + PB.esc(PB.formatBDT(totalBDT)) + '</div>' +
+      '<div class="text-slate-400 text-sm mt-1">across all wallets</div>' +
+      '<div class="mt-4 pt-4 border-t border-white/10 text-xs text-slate-400 leading-relaxed">' +
+      '1 USD = ' + PB.esc(PB.formatBDT(rates.USD)) + '<br>1 EUR = ' + PB.esc(PB.formatBDT(rates.EUR)) +
+      '<br>1 GBP = ' + PB.esc(PB.formatBDT(rates.GBP)) + '</div></div>';
+    document.getElementById("wallet-cards").innerHTML = html;
+    document.getElementById("total-bdt").textContent = PB.formatBDT(totalBDT);
+  }
+
+  function statusBadge(status) {
+    return '<span class="badge badge-' + PB.esc(status) + '">' + PB.esc(status) + "</span>";
+  }
+
+  function renderInvoices() {
+    var list = document.getElementById("invoice-list");
+    document.getElementById("invoice-count").textContent =
+      state.invoices.length + (state.invoices.length === 1 ? " invoice" : " invoices");
+    document.getElementById("invoice-empty").classList.toggle("hidden", state.invoices.length > 0);
+    list.innerHTML = state.invoices.map(function (inv) {
+      var actions =
+        '<button class="row-btn" data-action="preview" data-id="' + PB.esc(inv.id) + '">Preview</button>' +
+        '<button class="row-btn" data-action="copy" data-id="' + PB.esc(inv.id) + '">Copy link</button>';
+      if (inv.status === "pending" || inv.status === "overdue") {
+        actions += '<button class="row-btn !bg-emerald-500/20 text-emerald-300" data-action="paid" data-id="' + PB.esc(inv.id) + '">Mark paid</button>';
+      }
+      if (inv.status === "paid") {
+        actions += '<button class="row-btn !bg-indigo-500/25 text-indigo-200" data-action="withdrawn" data-id="' + PB.esc(inv.id) + '">Mark withdrawn</button>';
+      }
+      actions += '<button class="row-btn !bg-rose-500/15 text-rose-300" data-action="delete" data-id="' + PB.esc(inv.id) + '">Delete</button>';
+      return (
+        '<div class="rounded-2xl bg-navy-900/70 border border-white/10 p-4 sm:p-5">' +
+        '<div class="flex flex-wrap items-start justify-between gap-3">' +
+        '<div class="min-w-0"><div class="font-bold truncate">' + PB.esc(inv.client_name) + '</div>' +
+        '<div class="text-xs text-slate-500">' + PB.esc(inv.invoice_number) + ' · Due ' + PB.esc(PB.formatDate(inv.due_date)) + '</div>' +
+        '<div class="text-sm text-slate-400 mt-1 line-clamp-2">' + PB.esc(inv.description) + '</div></div>' +
+        '<div class="text-right shrink-0"><div class="font-black text-lg">' + PB.esc(PB.formatMoney(inv.amount, inv.currency)) + '</div>' +
+        '<div class="text-xs text-emerald-300 font-semibold">≈ ' + PB.esc(PB.formatBDT(PB.toBDT(inv.amount, inv.currency))) + '</div>' +
+        '<div class="mt-1.5">' + statusBadge(inv.status) + '</div></div></div>' +
+        '<div class="flex flex-wrap gap-2 mt-4">' + actions + '</div></div>'
+      );
+    }).join("");
+  }
+
+  function renderLedger() {
+    var rows = state.transactions.filter(function (t) {
+      return state.filter === "all" || t.status === state.filter;
+    });
+    document.getElementById("ledger-empty").classList.toggle("hidden", rows.length > 0);
+    document.getElementById("ledger-body").innerHTML = rows.map(function (t) {
+      var sign = t.type === "payout" ? "−" : "+";
+      var amountClass = t.type === "payout" ? "text-indigo-300" : "text-emerald-300";
+      return (
+        '<tr class="border-b border-white/5 hover:bg-white/5">' +
+        '<td class="py-3.5 pr-4 text-slate-400 whitespace-nowrap">' + PB.esc(PB.formatDate(t.created_at)) + '</td>' +
+        '<td class="py-3.5 pr-4"><span class="font-semibold">' + (t.type === "payout" ? "💸 Payout" : "💰 Income") + '</span>' +
+        (t.note ? '<div class="text-xs text-slate-500">' + PB.esc(t.note) + '</div>' : "") + '</td>' +
+        '<td class="py-3.5 pr-4 text-slate-300">' + PB.esc(t.method || "—") + '</td>' +
+        '<td class="py-3.5 pr-4">' + statusBadge(t.status) + '</td>' +
+        '<td class="py-3.5 pr-4 text-right font-bold ' + amountClass + ' whitespace-nowrap">' + sign + ' ' + PB.esc(PB.formatMoney(t.amount, t.currency)) + '</td>' +
+        '<td class="py-3.5 text-right text-slate-400 whitespace-nowrap">' + PB.esc(PB.formatBDT(PB.toBDT(t.amount, t.currency))) + '</td>' +
+        '<td class="py-3.5 pl-4 text-right"><button class="row-btn !bg-rose-500/15 text-rose-300" data-txn-delete="' + PB.esc(t.id) + '">Delete</button></td>' +
+        '</tr>'
+      );
+    }).join("");
+  }
+
+  function renderAll() { renderWallets(); renderInvoices(); renderLedger(); }
+
+  async function reload() {
+    var results = await Promise.all([PB.listInvoices(), PB.listTransactions()]);
+    state.invoices = results[0];
+    state.transactions = results[1];
+    renderAll();
+  }
+
+  /* ---------------- Profile / payout settings ---------------- */
+  function fillProfileForm(p) {
+    document.getElementById("pf-name").value = p.full_name || "";
+    document.getElementById("pf-payoneer").value = p.payoneer_email || "";
+    document.getElementById("pf-wise").value = p.wise_email || "";
+    document.getElementById("pf-bank-name").value = p.bank_name || "";
+    document.getElementById("pf-bank-account").value = p.bank_account || "";
+    document.getElementById("pf-bkash").value = p.bkash_number || "";
+    document.getElementById("pf-nagad").value = p.nagad_number || "";
+    var instructions = PB.paymentInstructionsFromProfile(p);
+    if (instructions) document.getElementById("inv-instructions").value = instructions;
+    document.getElementById("user-name").textContent = p.full_name || (state.user && state.user.full_name) || "PayBridge user";
+  }
+
+  document.getElementById("profile-form").addEventListener("submit", async function (e) {
+    e.preventDefault();
+    try {
+      state.profile = await PB.saveProfile({
+        full_name: document.getElementById("pf-name").value.trim(),
+        payoneer_email: document.getElementById("pf-payoneer").value.trim(),
+        wise_email: document.getElementById("pf-wise").value.trim(),
+        bank_name: document.getElementById("pf-bank-name").value.trim(),
+        bank_account: document.getElementById("pf-bank-account").value.trim(),
+        bkash_number: document.getElementById("pf-bkash").value.trim(),
+        nagad_number: document.getElementById("pf-nagad").value.trim(),
+      });
+      fillProfileForm(state.profile);
+      PB.toast("Payout settings saved — new invoices will prefill these details.", "success");
+    } catch (err) {
+      PB.toast((err && err.message) || "Could not save settings.", "error");
+    }
+  });
+
+  /* ---------------- Invoice creation + BDT preview ---------------- */
+  function updateBdtPreview() {
+    var amount = parseFloat(document.getElementById("inv-amount").value) || 0;
+    var currency = document.getElementById("inv-currency").value;
+    document.getElementById("inv-bdt-preview").textContent = amount > 0
+      ? "≈ " + PB.formatBDT(PB.toBDT(amount, currency)) + " at today's rate"
+      : "";
+  }
+  document.getElementById("inv-amount").addEventListener("input", updateBdtPreview);
+  document.getElementById("inv-currency").addEventListener("change", updateBdtPreview);
+
+  document.getElementById("invoice-form").addEventListener("submit", async function (e) {
+    e.preventDefault();
+    var btn = document.getElementById("inv-submit");
+    btn.disabled = true;
+    btn.textContent = "Creating…";
+    try {
+      var invoice = await PB.createInvoice({
+        client_name: document.getElementById("inv-client-name").value.trim(),
+        client_email: document.getElementById("inv-client-email").value.trim(),
+        description: document.getElementById("inv-description").value.trim(),
+        amount: parseFloat(document.getElementById("inv-amount").value),
+        currency: document.getElementById("inv-currency").value,
+        due_date: document.getElementById("inv-due").value || null,
+        payment_instructions: document.getElementById("inv-instructions").value.trim(),
+      });
+      // Track the expected payment in the ledger as pending income.
+      await PB.createTransaction({
+        invoice_id: invoice.id, type: "income", amount: invoice.amount,
+        currency: invoice.currency, status: "pending", method: "Invoice",
+        note: invoice.client_name + " — " + invoice.invoice_number + " (awaiting payment)",
+      });
+      await reload();
+      e.target.reset();
+      document.getElementById("inv-instructions").value =
+        PB.paymentInstructionsFromProfile(state.profile);
+      setDefaultDueDate();
+      updateBdtPreview();
+      PB.toast("Invoice " + invoice.invoice_number + " created!", "success");
+      openPreview(invoice);
+    } catch (err) {
+      PB.toast((err && err.message) || "Could not create the invoice.", "error");
+    } finally {
+      btn.disabled = false;
+      btn.textContent = "Create invoice & payment link";
+    }
+  });
+
+  function setDefaultDueDate() {
+    var d = new Date();
+    d.setDate(d.getDate() + 14);
+    document.getElementById("inv-due").value = d.toISOString().slice(0, 10);
+  }
+
+  /* ---------------- Invoice actions ---------------- */
+  async function handleInvoiceAction(action, id) {
+    var inv = state.invoices.filter(function (i) { return i.id === id; })[0];
+    if (!inv) return;
+    try {
+      if (action === "preview") { openPreview(inv); return; }
+      if (action === "copy") {
+        var ok = await PB.copyText(PB.shareLink(inv.id));
+        PB.toast(ok ? "Shareable invoice link copied!" : "Copy failed — link: " + PB.shareLink(inv.id), ok ? "success" : "error");
+        return;
+      }
+      if (action === "paid") {
+        await PB.updateInvoiceStatus(id, "paid");
+        // Replace the pending ledger entry with a paid income entry.
+        var pending = state.transactions.filter(function (t) {
+          return t.invoice_id === id && t.type === "income" && t.status === "pending";
+        });
+        for (var i = 0; i < pending.length; i++) await PB.deleteTransaction(pending[i].id);
+        await PB.createTransaction({
+          invoice_id: id, type: "income", amount: inv.amount, currency: inv.currency,
+          status: "paid", method: "Invoice",
+          note: inv.client_name + " — " + inv.invoice_number,
+        });
+        PB.toast(inv.invoice_number + " marked as paid. Wallet updated!", "success");
+      }
+      if (action === "withdrawn") {
+        await PB.updateInvoiceStatus(id, "withdrawn");
+        await PB.createTransaction({
+          invoice_id: id, type: "payout", amount: inv.amount, currency: inv.currency,
+          status: "withdrawn", method: "Bank / MFS",
+          note: "Withdrawn — " + inv.client_name + " (" + inv.invoice_number + ")",
+        });
+        PB.toast(inv.invoice_number + " marked as withdrawn to Bangladesh.", "success");
+      }
+      if (action === "delete") {
+        if (!window.confirm("Delete invoice " + inv.invoice_number + "? This cannot be undone.")) return;
+        await PB.deleteInvoice(id);
+        PB.toast("Invoice deleted.", "info");
+      }
+      await reload();
+    } catch (err) {
+      PB.toast((err && err.message) || "Action failed.", "error");
+    }
+  }
+
+  document.getElementById("invoice-list").addEventListener("click", function (e) {
+    var btn = e.target.closest("[data-action]");
+    if (btn) handleInvoiceAction(btn.dataset.action, btn.dataset.id);
+  });
+
+  /* ---------------- Preview modal ---------------- */
+  function openPreview(inv) {
+    state.previewInvoice = inv;
+    document.getElementById("preview-doc").innerHTML =
+      PB.invoiceDocumentHTML(inv, state.profile.full_name);
+    document.getElementById("preview-link-text").textContent = PB.shareLink(inv.id);
+    var modal = document.getElementById("preview-modal");
+    modal.classList.remove("hidden");
+    modal.classList.add("flex");
+  }
+  function closePreview() {
+    var modal = document.getElementById("preview-modal");
+    modal.classList.add("hidden");
+    modal.classList.remove("flex");
+  }
+  document.getElementById("preview-close").addEventListener("click", closePreview);
+  document.getElementById("preview-modal").addEventListener("click", function (e) {
+    if (e.target === this) closePreview();
+  });
+  document.addEventListener("keydown", function (e) { if (e.key === "Escape") closePreview(); });
+  document.getElementById("preview-copy").addEventListener("click", async function () {
+    if (!state.previewInvoice) return;
+    var ok = await PB.copyText(PB.shareLink(state.previewInvoice.id));
+    PB.toast(ok ? "Shareable invoice link copied!" : "Copy failed — select the link below manually.", ok ? "success" : "error");
+  });
+  document.getElementById("preview-pdf").addEventListener("click", async function () {
+    if (!state.previewInvoice) return;
+    this.disabled = true;
+    this.textContent = "Generating PDF…";
+    try {
+      await PB.downloadInvoicePDF(
+        document.getElementById("preview-doc").firstElementChild,
+        state.previewInvoice.invoice_number
+      );
+      PB.toast("PDF downloaded.", "success");
+    } catch (err) {
+      PB.toast("PDF generation failed in this browser.", "error");
+    } finally {
+      this.disabled = false;
+      this.textContent = "⬇ Download PDF";
+    }
+  });
+
+  /* ---------------- Ledger ---------------- */
+  document.getElementById("ledger-filters").addEventListener("click", function (e) {
+    var btn = e.target.closest("[data-filter]");
+    if (!btn) return;
+    state.filter = btn.dataset.filter;
+    this.querySelectorAll(".filter-btn").forEach(function (b) {
+      b.classList.toggle("active", b === btn);
+    });
+    renderLedger();
+  });
+
+  document.getElementById("txn-form").addEventListener("submit", async function (e) {
+    e.preventDefault();
+    var type = document.getElementById("txn-type").value;
+    try {
+      await PB.createTransaction({
+        type: type,
+        amount: parseFloat(document.getElementById("txn-amount").value),
+        currency: document.getElementById("txn-currency").value,
+        status: type === "payout" ? "withdrawn" : "paid",
+        method: document.getElementById("txn-method").value,
+        note: document.getElementById("txn-note").value.trim(),
+      });
+      e.target.reset();
+      await reload();
+      PB.toast(type === "payout" ? "Payout recorded." : "Income recorded. Wallet updated!", "success");
+    } catch (err) {
+      PB.toast((err && err.message) || "Could not add the entry.", "error");
+    }
+  });
+
+  document.getElementById("ledger-body").addEventListener("click", async function (e) {
+    var btn = e.target.closest("[data-txn-delete]");
+    if (!btn) return;
+    if (!window.confirm("Delete this ledger entry? Wallet balances will recalculate.")) return;
+    try {
+      await PB.deleteTransaction(btn.dataset.txnDelete);
+      await reload();
+      PB.toast("Ledger entry deleted.", "info");
+    } catch (err) {
+      PB.toast((err && err.message) || "Delete failed.", "error");
+    }
+  });
+
+  document.getElementById("logout-btn").addEventListener("click", async function () {
+    await PB.signOut();
+    window.location.href = "index.html";
+  });
+
+  /* ---------------- Boot + auth guard ---------------- */
+  (async function boot() {
+    setDefaultDueDate();
+    var user = await PB.getCurrentUser().catch(function () { return null; });
+
+    if (!user && !PB.isDemo) {
+      // Live mode with no session: send them to the login modal.
+      window.location.href = "index.html?login=1";
+      return;
+    }
+    if (!user && PB.isDemo) {
+      // Demo Mode works standalone: create a guest demo account on the spot.
+      await PB.signIn("demo@paybridge.example", "demo");
+      user = await PB.getCurrentUser();
+      PB.toast("Welcome to the PayBridge Global demo — sample data loaded.", "info");
+    }
+    state.user = user;
+    document.getElementById("user-email").textContent = user.email || "";
+
+    await PB.fetchRates();
+    document.getElementById("rate-line").textContent = PB.ratesAreLive()
+      ? "Live mid-market rates · 1 USD = " + PB.formatBDT(PB.getRates().USD)
+      : "Offline fallback rates · 1 USD = " + PB.formatBDT(PB.getRates().USD);
+
+    try {
+      state.profile = await PB.getProfile();
+      fillProfileForm(state.profile);
+      await reload();
+      updateBdtPreview();
+    } catch (err) {
+      PB.toast((err && err.message) || "Could not load your data.", "error");
+    }
+  })();
+})();
+</script>
+</body>
+</html>

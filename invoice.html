@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Invoice — PayBridge Global</title>
+<meta name="description" content="View and pay this invoice securely via the payment instructions provided." />
+<script src="https://cdn.tailwindcss.com"></script>
+<script>
+  tailwind.config = { theme: { extend: {
+    colors: { navy: { 950:'#050f24',900:'#0b1f3a',800:'#102a4d' } },
+    fontFamily: { sans: ['Inter','system-ui','sans-serif'] },
+  } } };
+</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js"></script>
+<style>body{font-family:'Inter',system-ui,sans-serif}</style>
+</head>
+<body class="bg-navy-950 text-slate-100 antialiased min-h-screen">
+
+<div class="relative overflow-hidden">
+  <div class="absolute inset-0 pointer-events-none" aria-hidden="true">
+    <div class="absolute -top-40 left-1/4 w-[520px] h-[520px] rounded-full bg-emerald-500/15 blur-3xl"></div>
+    <div class="absolute top-40 -right-40 w-[460px] h-[460px] rounded-full bg-sky-500/15 blur-3xl"></div>
+  </div>
+
+  <header class="relative max-w-4xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between">
+    <a href="index.html" class="flex items-center gap-2.5">
+      <span class="w-9 h-9 rounded-xl bg-gradient-to-br from-emerald-400 to-sky-500 grid place-items-center font-black text-navy-950 text-lg">P</span>
+      <span class="font-extrabold text-lg tracking-tight">PayBridge <span class="text-emerald-400">Global</span></span>
+    </a>
+    <span id="demo-badge" class="hidden text-xs font-bold px-3 py-1.5 rounded-full bg-amber-400/15 text-amber-300 border border-amber-400/40">Demo invoice</span>
+  </header>
+
+  <main class="relative max-w-4xl mx-auto px-4 sm:px-6 pb-16">
+    <!-- Loading -->
+    <div id="state-loading" class="text-center py-24">
+      <div class="w-12 h-12 mx-auto rounded-full border-4 border-white/15 border-t-emerald-400 animate-spin"></div>
+      <p class="mt-5 text-slate-400 font-medium">Loading your invoice…</p>
+    </div>
+
+    <!-- Not found / error -->
+    <div id="state-error" class="hidden text-center py-24">
+      <div class="text-6xl">🔍</div>
+      <h1 class="mt-5 text-2xl font-black">Invoice not found</h1>
+      <p class="mt-3 text-slate-400 max-w-md mx-auto">
+        This payment link may be incorrect, or the invoice may have been deleted.
+        Please double-check the link, or ask the sender to share it again.
+      </p>
+      <a href="index.html" class="inline-block mt-7 font-bold px-6 py-3 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-navy-950">
+        Go to PayBridge Global
+      </a>
+    </div>
+
+    <!-- Invoice -->
+    <div id="state-invoice" class="hidden">
+      <div class="flex flex-wrap items-center justify-between gap-3 py-6">
+        <div>
+          <h1 class="text-2xl font-black tracking-tight">You've received an invoice</h1>
+          <p class="text-sm text-slate-400 mt-1">Review the details below and pay using the payment instructions on the invoice.</p>
+        </div>
+        <div class="flex gap-2">
+          <button id="copy-link-btn" class="text-sm font-bold px-4 py-2.5 rounded-xl bg-white/10 hover:bg-white/20">🔗 Copy link</button>
+          <button id="download-pdf-btn" class="text-sm font-bold px-4 py-2.5 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-navy-950">⬇ Download PDF</button>
+        </div>
+      </div>
+
+      <div id="paid-banner" class="hidden mb-5 rounded-2xl bg-emerald-500/15 border border-emerald-400/40 text-emerald-200 px-5 py-4 font-semibold">
+        ✅ This invoice has been marked as paid. Thank you!
+      </div>
+
+      <div id="invoice-doc" class="rounded-2xl overflow-hidden shadow-2xl"></div>
+
+      <div class="mt-6 rounded-2xl bg-white/5 border border-white/10 p-5 text-sm text-slate-400 leading-relaxed">
+        <strong class="text-slate-200">How to pay:</strong> send the total using any method listed under
+        “Payment Instructions” on the invoice, and include the invoice number as your payment reference
+        so the recipient can match your payment instantly. Once paid, the sender will mark this invoice as paid.
+      </div>
+    </div>
+
+    <footer class="text-center text-xs text-slate-600 pt-12">
+      Powered by PayBridge Global — invoicing &amp; wallet tracking for Bangladeshi freelancers and agencies.
+    </footer>
+  </main>
+</div>
+
+<script src="config.js"></script>
+<script src="app.js"></script>
+<script>
+(function () {
+  "use strict";
+  if (PB.isDemo) document.getElementById("demo-badge").classList.remove("hidden");
+
+  var currentInvoice = null;
+
+  function show(id) {
+    ["state-loading", "state-error", "state-invoice"].forEach(function (s) {
+      document.getElementById(s).classList.toggle("hidden", s !== id);
+    });
+  }
+
+  document.getElementById("copy-link-btn").addEventListener("click", async function () {
+    var ok = await PB.copyText(window.location.href);
+    PB.toast(ok ? "Invoice link copied!" : "Copy failed — copy the address bar link manually.", ok ? "success" : "error");
+  });
+
+  document.getElementById("download-pdf-btn").addEventListener("click", async function () {
+    if (!currentInvoice) return;
+    this.disabled = true;
+    this.textContent = "Generating PDF…";
+    try {
+      await PB.downloadInvoicePDF(
+        document.getElementById("invoice-doc").firstElementChild,
+        currentInvoice.invoice_number
+      );
+      PB.toast("PDF downloaded.", "success");
+    } catch (err) {
+      PB.toast("PDF generation failed in this browser.", "error");
+    } finally {
+      this.disabled = false;
+      this.textContent = "⬇ Download PDF";
+    }
+  });
+
+  (async function load() {
+    var id = new URLSearchParams(window.location.search).get("id");
+    if (!id) { show("state-error"); return; }
+    try {
+      await PB.fetchRates();
+      var invoice = await PB.getPublicInvoice(id);
+      if (!invoice) { show("state-error"); return; }
+      currentInvoice = invoice;
+      document.title = "Invoice " + (invoice.invoice_number || "") + " — PayBridge Global";
+      document.getElementById("invoice-doc").innerHTML =
+        PB.invoiceDocumentHTML(invoice, invoice.issuer_name);
+      if (invoice.status === "paid" || invoice.status === "withdrawn") {
+        document.getElementById("paid-banner").classList.remove("hidden");
+      }
+      show("state-invoice");
+    } catch (err) {
+      show("state-error");
+    }
+  })();
+})();
+</script>
+</body>
+</html>
