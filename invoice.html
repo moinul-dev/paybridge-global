@@ -5,83 +5,114 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
 <title>Invoice — PayBridge Global</title>
 <meta name="description" content="View and pay this invoice securely via the payment instructions provided." />
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0' stop-color='%2334d399'/%3E%3Cstop offset='1' stop-color='%230ea5e9'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='64' height='64' rx='16' fill='url(%23g)'/%3E%3Ctext x='32' y='44' font-family='Arial' font-size='36' font-weight='900' fill='%23040b1c' text-anchor='middle'%3EP%3C/text%3E%3C/svg%3E" />
 <script src="https://cdn.tailwindcss.com"></script>
 <script>
   tailwind.config = { theme: { extend: {
-    colors: { navy: { 950:'#050f24',900:'#0b1f3a',800:'#102a4d' } },
+    colors: { navy: { 950:'#040b1c',900:'#081831',800:'#0c2347' } },
     fontFamily: { sans: ['Inter','system-ui','sans-serif'] },
+    boxShadow: { glow:'0 0 0 1px rgba(52,211,153,.25),0 24px 70px -18px rgba(16,185,129,.45)', card:'0 24px 60px -24px rgba(0,0,0,.7)' },
   } } };
 </script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js"></script>
-<style>body{font-family:'Inter',system-ui,sans-serif}</style>
+<style>
+  body{font-family:'Inter',system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+  .glass{background:linear-gradient(160deg,rgba(255,255,255,.065),rgba(255,255,255,.028));backdrop-filter:blur(16px);border:1px solid rgba(255,255,255,.09)}
+  .grid-bg{background-image:linear-gradient(rgba(148,163,184,.06) 1px,transparent 1px),linear-gradient(90deg,rgba(148,163,184,.06) 1px,transparent 1px);background-size:56px 56px;mask-image:radial-gradient(ellipse 90% 60% at 50% 0%,#000 40%,transparent 100%)}
+  .btn-primary{background:linear-gradient(135deg,#34d399,#10b981 55%,#0ea5e9 130%);color:#040b1c;box-shadow:0 14px 34px -12px rgba(16,185,129,.65),inset 0 1px 0 rgba(255,255,255,.45);transition:transform .18s ease,filter .18s ease}
+  .btn-primary:hover{transform:translateY(-2px);filter:brightness(1.06)}
+  .btn-ghost{transition:transform .18s ease,background .18s ease}
+  .btn-ghost:hover{transform:translateY(-2px);background:rgba(255,255,255,.12)}
+  .fade-up{animation:fadeUp .7s cubic-bezier(.22,.8,.32,1) both}
+  @keyframes fadeUp{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:none}}
+  :focus-visible{outline:2px solid #34d399;outline-offset:3px;border-radius:6px}
+  @media (prefers-reduced-motion:reduce){.fade-up{animation:none}.btn-primary:hover,.btn-ghost:hover{transform:none}}
+  @media print{body{background:#fff}header,footer,.no-print{display:none!important}}
+</style>
 </head>
-<body class="bg-navy-950 text-slate-100 antialiased min-h-screen">
+<body class="bg-navy-950 text-slate-100 antialiased min-h-screen overflow-x-hidden">
 
-<div class="relative overflow-hidden">
+<div class="relative">
+  <div class="absolute inset-0 grid-bg pointer-events-none" aria-hidden="true"></div>
   <div class="absolute inset-0 pointer-events-none" aria-hidden="true">
-    <div class="absolute -top-40 left-1/4 w-[520px] h-[520px] rounded-full bg-emerald-500/15 blur-3xl"></div>
-    <div class="absolute top-40 -right-40 w-[460px] h-[460px] rounded-full bg-sky-500/15 blur-3xl"></div>
+    <div class="absolute -top-48 left-[16%] w-[580px] h-[580px] rounded-full bg-emerald-500/[.14] blur-[130px]"></div>
+    <div class="absolute top-32 right-[-8%] w-[520px] h-[520px] rounded-full bg-sky-500/[.14] blur-[130px]"></div>
   </div>
 
-  <header class="relative max-w-4xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between">
-    <a href="index.html" class="flex items-center gap-2.5">
-      <span class="w-9 h-9 rounded-xl bg-gradient-to-br from-emerald-400 to-sky-500 grid place-items-center font-black text-navy-950 text-lg">P</span>
-      <span class="font-extrabold text-lg tracking-tight">PayBridge <span class="text-emerald-400">Global</span></span>
-    </a>
-    <span id="demo-badge" class="hidden text-xs font-bold px-3 py-1.5 rounded-full bg-amber-400/15 text-amber-300 border border-amber-400/40">Demo invoice</span>
+  <header class="relative max-w-4xl mx-auto px-4 sm:px-6 pt-6">
+    <div class="glass rounded-2xl shadow-card px-4 sm:px-6 h-16 flex items-center justify-between">
+      <a href="index.html" class="flex items-center gap-3" aria-label="PayBridge Global home">
+        <span class="w-10 h-10 rounded-[13px] bg-gradient-to-br from-emerald-300 via-emerald-500 to-sky-500 grid place-items-center font-black text-navy-950 text-xl shadow-glow">P</span>
+        <span class="font-extrabold text-lg tracking-tight">PayBridge <span class="text-emerald-400">Global</span></span>
+      </a>
+      <span id="demo-badge" class="hidden text-xs font-bold px-3.5 py-1.5 rounded-full bg-amber-400/10 text-amber-300 border border-amber-400/40">Demo invoice</span>
+    </div>
   </header>
 
   <main class="relative max-w-4xl mx-auto px-4 sm:px-6 pb-16">
     <!-- Loading -->
-    <div id="state-loading" class="text-center py-24">
-      <div class="w-12 h-12 mx-auto rounded-full border-4 border-white/15 border-t-emerald-400 animate-spin"></div>
-      <p class="mt-5 text-slate-400 font-medium">Loading your invoice…</p>
+    <div id="state-loading" class="text-center py-28">
+      <div class="w-14 h-14 mx-auto rounded-full border-4 border-white/10 border-t-emerald-400 animate-spin"></div>
+      <p class="mt-6 text-slate-400 font-medium">Loading your invoice…</p>
     </div>
 
     <!-- Not found / error -->
-    <div id="state-error" class="hidden text-center py-24">
-      <div class="text-6xl">🔍</div>
-      <h1 class="mt-5 text-2xl font-black">Invoice not found</h1>
-      <p class="mt-3 text-slate-400 max-w-md mx-auto">
+    <div id="state-error" class="hidden text-center py-24 fade-up">
+      <span class="mx-auto w-20 h-20 rounded-[1.6rem] glass grid place-items-center">
+        <svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="#94a3b8" stroke-width="1.8" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m21 21-4.3-4.3M8.5 11h5"/></svg>
+      </span>
+      <h1 class="mt-7 text-3xl font-black tracking-tight">Invoice not found</h1>
+      <p class="mt-3.5 text-slate-400 max-w-md mx-auto leading-relaxed">
         This payment link may be incorrect, or the invoice may have been deleted.
         Please double-check the link, or ask the sender to share it again.
       </p>
-      <a href="index.html" class="inline-block mt-7 font-bold px-6 py-3 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-navy-950">
+      <a href="index.html" class="btn-primary inline-block mt-8 font-bold px-7 py-3.5 rounded-2xl">
         Go to PayBridge Global
       </a>
     </div>
 
     <!-- Invoice -->
-    <div id="state-invoice" class="hidden">
-      <div class="flex flex-wrap items-center justify-between gap-3 py-6">
+    <div id="state-invoice" class="hidden fade-up">
+      <div class="flex flex-wrap items-end justify-between gap-4 pt-10 pb-7">
         <div>
-          <h1 class="text-2xl font-black tracking-tight">You've received an invoice</h1>
-          <p class="text-sm text-slate-400 mt-1">Review the details below and pay using the payment instructions on the invoice.</p>
+          <p class="text-[11px] font-bold tracking-[.22em] uppercase text-emerald-300">Payment request</p>
+          <h1 class="mt-2 text-3xl sm:text-4xl font-black tracking-tight">You've received an invoice</h1>
+          <p class="text-sm text-slate-400 mt-2">Review the details below and pay using the payment instructions on the invoice.</p>
         </div>
-        <div class="flex gap-2">
-          <button id="copy-link-btn" class="text-sm font-bold px-4 py-2.5 rounded-xl bg-white/10 hover:bg-white/20">🔗 Copy link</button>
-          <button id="download-pdf-btn" class="text-sm font-bold px-4 py-2.5 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-navy-950">⬇ Download PDF</button>
+        <div class="flex gap-2.5 no-print">
+          <button id="copy-link-btn" class="btn-ghost text-sm font-bold px-5 py-3 rounded-2xl glass">Copy link</button>
+          <button id="download-pdf-btn" class="btn-primary text-sm font-bold px-5 py-3 rounded-2xl">⬇ Download PDF</button>
         </div>
       </div>
 
-      <div id="paid-banner" class="hidden mb-5 rounded-2xl bg-emerald-500/15 border border-emerald-400/40 text-emerald-200 px-5 py-4 font-semibold">
-        ✅ This invoice has been marked as paid. Thank you!
+      <div id="paid-banner" class="hidden mb-6 rounded-3xl bg-emerald-500/[.12] border border-emerald-400/40 text-emerald-200 px-6 py-4.5 py-4 font-semibold flex items-center gap-3">
+        <span class="w-8 h-8 shrink-0 rounded-full bg-emerald-400/20 grid place-items-center">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#34d399" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>
+        </span>
+        This invoice has been marked as paid. Thank you!
       </div>
 
-      <div id="invoice-doc" class="rounded-2xl overflow-hidden shadow-2xl"></div>
+      <div class="relative">
+        <div class="absolute -inset-4 bg-gradient-to-br from-emerald-500/20 via-transparent to-sky-500/20 rounded-[2.2rem] blur-2xl pointer-events-none" aria-hidden="true"></div>
+        <div id="invoice-doc" class="relative rounded-3xl overflow-hidden shadow-card ring-1 ring-white/15"></div>
+      </div>
 
-      <div class="mt-6 rounded-2xl bg-white/5 border border-white/10 p-5 text-sm text-slate-400 leading-relaxed">
-        <strong class="text-slate-200">How to pay:</strong> send the total using any method listed under
+      <div class="mt-7 glass rounded-3xl p-6 sm:p-7 text-sm text-slate-400 leading-relaxed flex gap-4">
+        <span class="w-10 h-10 shrink-0 rounded-2xl bg-sky-400/10 border border-sky-400/25 grid place-items-center">
+          <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="#38bdf8" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 11v5M12 8h.01"/></svg>
+        </span>
+        <p><strong class="text-slate-100">How to pay:</strong> send the total using any method listed under
         “Payment Instructions” on the invoice, and include the invoice number as your payment reference
-        so the recipient can match your payment instantly. Once paid, the sender will mark this invoice as paid.
+        so the recipient can match your payment instantly. Once paid, the sender will mark this invoice as paid.</p>
       </div>
     </div>
 
-    <footer class="text-center text-xs text-slate-600 pt-12">
-      Powered by PayBridge Global — invoicing &amp; wallet tracking for Bangladeshi freelancers and agencies.
+    <footer class="text-center text-xs text-slate-600 pt-14">
+      Powered by <span class="font-bold text-slate-400">PayBridge Global</span> — invoicing &amp; wallet tracking for Bangladeshi freelancers and agencies.
     </footer>
   </main>
 </div>
