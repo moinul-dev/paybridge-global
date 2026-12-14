@@ -140,3 +140,43 @@ git push -u origin main
   পাবলিক ইনভয়েসের জন্য `get_public_invoice` ফাংশনটা ওই স্ক্রিপ্টেই তৈরি হয়।
 
 শুভকামনা — বিশ্বজুড়ে ক্লায়েন্ট, হিসাব এক জায়গায়! 🇧🇩💸
+
+---
+
+## আপডেট নোট (১৫ ডিসেম্বর ২০২৬) — পূর্ণ অডিট ও উন্নয়ন
+
+এই আপডেটে পুরো ওয়েবসাইট খুঁটিয়ে পরীক্ষা করে যা যা ঠিক ও যোগ করা হয়েছে:
+
+### ভুল সংশোধন (Bug fixes)
+- Invoice নম্বর এখন আগের সর্বোচ্চ নম্বর + ১ — invoice delete করলেও একই নম্বর আর পুনরায় ব্যবহার হবে না।
+- Due date এখন timezone অনুযায়ী একদিন এগিয়ে/পিছিয়ে দেখাবে না।
+- Pending invoice-এর due date পেরিয়ে গেলে এখন **Overdue** ব্যাজ ও সতর্কবার্তা দেখায় (dashboard + client-এর invoice পেজে)।
+- Invoice delete করলে সংশ্লিষ্ট ledger entry-ও মুছে যায় — ভুল balance আর থাকবে না।
+- Double-click-এ Mark paid দুইবার চাপলেও ledger-এ duplicate entry হবে না।
+- PDF library লোড না হলে এখন সত্যি error দেখায় (আগে ভুল করে "PDF downloaded" বলত), Print বাটনও যোগ হয়েছে।
+- Exchange rate API ধীর/বন্ধ থাকলে ৬ সেকেন্ডে timeout, আগের cache করা rate ব্যবহার হয়।
+- Login service (CDN) লোড না হলে পরিষ্কার error message, অদ্ভুত crash নয়।
+- Amount/currency/client তথ্যের validation এখন কোডের ভেতরেও আছে (শুধু form-এ নয়)।
+- ভুল আকারের invoice link API-তে পাঠানোই হয় না।
+
+### নতুন feature
+- **Forgot password** (email reset link) + password show/hide।
+- Fee estimator এখন **USD, EUR, GBP** — তিন মুদ্রাতেই।
+- Dashboard **Insights**: এই মাসের আয়, awaiting payment, overdue সংখ্যা, মোট withdrawn + শেষ ৬ মাসের income chart।
+- Invoice **Edit** (pending), **Duplicate**, client নাম লিখলেই আগের email auto-fill।
+- Invoice ও ledger-এ **search + filter**, লম্বা তালিকায় "Show more"।
+- Ledger **CSV export** (Excel-এ খুলবে)।
+- bKash/Nagad নম্বরের format যাচাই, data লোড না হলে Retry বাটন, session শেষ হলে auto login পেজে ফেরত।
+
+### Security ও future-proof
+- `_headers` ফাইলে security header: CSP, X-Frame-Options, nosniff, Referrer-Policy, Permissions-Policy + ছবির cache।
+- Supabase JS library নির্দিষ্ট version-এ pin করা (হঠাৎ ভাঙবে না)।
+- SEO: Open Graph/Twitter card, canonical, structured data, `robots.txt`, `sitemap.xml`; dashboard ও invoice পেজ search engine-এ index হবে না।
+- সুন্দর 404 পেজ, web app manifest (ফোনে "Add to Home Screen"), JavaScript বন্ধ থাকলে সতর্কবার্তা।
+- মোবাইলে section navigation, হালকা রঙের লেখার contrast বাড়ানো (পড়তে সহজ), screen-reader-এর জন্য toast ঘোষণা।
+
+### যা ইচ্ছা করে বাদ রাখা হয়েছে
+- Tailwind CDN বদলে compiled CSS: ঝুঁকি বেশি, লাভ কম — CDN-ই রাখা হয়েছে, তবে CSP দিয়ে সীমাবদ্ধ করা হয়েছে।
+- Database schema বদল: দরকার হয়নি, তাই Supabase-এ নতুন করে SQL চালাতে হবে না।
+- Email reminder / recurring invoice: server-side কাজ লাগে, free tier-এ নির্ভরযোগ্যভাবে করা যায় না বলে বাদ।
+- **Dark mode / Light mode**: প্রতিটি পেজের header-এ sun/moon toggle। প্রথমবার system preference অনুসরণ করে, নিজে বদলালে পছন্দটা browser-এ save থাকে (সব পেজে একই)। পেজ লোডের সময় ভুল theme-এর flash হয় না। Dark theme গাঢ় সবুজ-ঘেঁষা (#0A1F18), invoice PDF/print সবসময় light-ই থাকে।

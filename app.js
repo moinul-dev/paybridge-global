@@ -60,17 +60,54 @@
 
   function formatDate(value) {
     if (!value) return "—";
-    var d = new Date(value);
-    if (isNaN(d.getTime())) return esc(value);
+    var d;
+    var m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(String(value));
+    if (m) {
+      // Date-only values (due dates) are calendar dates: parse as LOCAL so
+      // the displayed day never shifts with the viewer's timezone.
+      d = new Date(Number(m[1]), Number(m[2]) - 1, Number(m[3]));
+    } else {
+      d = new Date(value);
+    }
+    if (isNaN(d.getTime())) return String(value);
     return d.toLocaleDateString("en-GB", { day: "numeric", month: "short", year: "numeric" });
   }
 
-  function generateInvoiceNumber(existingCount) {
+  /** An invoice is overdue when still pending and its due date has passed. */
+  function isOverdue(inv) {
+    if (!inv || inv.status !== "pending" || !inv.due_date) return false;
+    var m = /^(\d{4})-(\d{2})-(\d{2})/.exec(String(inv.due_date));
+    if (!m) return false;
+    var due = new Date(Number(m[1]), Number(m[2]) - 1, Number(m[3]));
+    var today = new Date();
+    today.setHours(0, 0, 0, 0);
+    return due < today;
+  }
+
+  /** Status to show in the UI (derives "overdue" without mutating data). */
+  function displayStatus(inv) {
+    if (isOverdue(inv)) return "overdue";
+    return String((inv && inv.status) || "pending").toLowerCase();
+  }
+
+  function generateInvoiceNumber(existingInvoices) {
     var now = new Date();
-    var y = now.getFullYear();
-    var m = String(now.getMonth() + 1).padStart(2, "0");
-    var seq = String((existingCount || 0) + 1).padStart(4, "0");
-    return "INV-" + y + m + "-" + seq;
+    var prefix =
+      "INV-" + now.getFullYear() + String(now.getMonth() + 1).padStart(2, "0") + "-";
+    var max = 0;
+    (existingInvoices || []).forEach(function (inv) {
+      var num = String((inv && inv.invoice_number) || "");
+      if (num.indexOf(prefix) === 0) {
+        var seq = parseInt(num.slice(prefix.length), 10);
+        if (!isNaN(seq) && seq > max) max = seq;
+      }
+    });
+    // Max+1 sequence plus a short random suffix: even after deleting the
+    // latest invoice, its number can never be reissued to another client.
+    var suffix = "";
+    var chars = "ABCDEFGHJKMNPQRSTUVWXYZ23456789";
+    for (var i = 0; i < 3; i++) suffix += chars[Math.floor(Math.random() * chars.length)];
+    return prefix + String(max + 1).padStart(4, "0") + "-" + suffix;
   }
 
   function shareLink(invoiceId) {
@@ -84,16 +121,18 @@
     if (!wrap) {
       wrap = document.createElement("div");
       wrap.id = "pb-toasts";
+      wrap.setAttribute("aria-live", "polite");
       wrap.style.cssText =
         "position:fixed;bottom:20px;right:20px;z-index:9999;display:flex;flex-direction:column;gap:10px;max-width:min(92vw,360px)";
       document.body.appendChild(wrap);
     }
     var colors = {
       success: "background:#065f46;border-color:#10b981",
-      error: "background:#881337;border-color:#f43f5e",
-      info: "background:#0f2748;border-color:#38bdf8",
+      error: "background:#881337;border-color:#F43F5E",
+      info: "background:#0B3D2E;border-color:#16A34A",
     };
     var el = document.createElement("div");
+    el.setAttribute("role", type === "error" ? "alert" : "status");
     el.style.cssText =
       "color:#fff;border:1px solid;border-radius:12px;padding:12px 16px;font-size:14px;" +
       "box-shadow:0 12px 32px rgba(0,0,0,.35);opacity:0;transform:translateY(8px);transition:all .25s;" +
@@ -147,12 +186,20 @@
       }
     } catch (e) { /* ignore corrupt cache */ }
 
+    var stale = null;
     try {
-      var res = await fetch(CFG.RATE_API_URL);
+      var cachedStale = JSON.parse(localStorage.getItem(RATE_CACHE_KEY) || "null");
+      if (cachedStale && cachedStale.rates && cachedStale.rates.USD > 0) stale = cachedStale.rates;
+    } catch (e) { /* ignore */ }
+    try {
+      var controller = window.AbortController ? new AbortController() : null;
+      var timer = controller ? setTimeout(function () { controller.abort(); }, 6000) : null;
+      var res = await fetch(CFG.RATE_API_URL, controller ? { signal: controller.signal } : undefined);
+      if (timer) clearTimeout(timer);
       if (!res.ok) throw new Error("Rate API HTTP " + res.status);
       var data = await res.json();
       var r = data && data.rates;
-      if (!r || !r.BDT) throw new Error("Rate API returned no BDT rate");
+      if (!r || !(r.BDT > 20 && r.BDT < 1000)) throw new Error("Rate API returned no sane BDT rate");
       // API is USD-based: 1 USD = r.BDT BDT, 1 USD = r.EUR EUR, etc.
       ratesToBDT = {
         USD: r.BDT,
@@ -165,8 +212,9 @@
         localStorage.setItem(RATE_CACHE_KEY, JSON.stringify({ at: Date.now(), rates: ratesToBDT }));
       } catch (e) { /* storage full/blocked: non-fatal */ }
     } catch (e) {
-      ratesToBDT = Object.assign({}, CFG.FALLBACK_RATES_TO_BDT);
-      ratesAreLive = false;
+      // Prefer yesterday's real rate over the hardcoded fallback.
+      ratesToBDT = Object.assign({}, CFG.FALLBACK_RATES_TO_BDT, stale || {});
+      ratesAreLive = !!stale;
     }
     return ratesToBDT;
   }
@@ -182,6 +230,14 @@
   var supabaseClient = null;
   if (!DEMO && window.supabase && window.supabase.createClient) {
     supabaseClient = window.supabase.createClient(CFG.SUPABASE_URL, CFG.SUPABASE_ANON_KEY);
+  }
+  var SUPABASE_READY = DEMO || !!supabaseClient;
+  function requireSupabase() {
+    if (!DEMO && !supabaseClient) {
+      throw new Error(
+        "Could not reach the login service (network or CDN issue). Check your connection and refresh the page."
+      );
+    }
   }
 
   /* ------------------------------------------------------------------ */
@@ -292,6 +348,7 @@
   }
 
   async function signUp(email, password, fullName) {
+    requireSupabase();
     if (DEMO) {
       var user = { id: "demo-user", email: email, full_name: fullName || "" };
       lsSet(LS.user, user);
@@ -305,13 +362,18 @@
     var res = await supabaseClient.auth.signUp({
       email: email,
       password: password,
-      options: { data: { full_name: fullName || "" } },
+      options: {
+        data: { full_name: fullName || "" },
+        emailRedirectTo:
+          window.location.href.split(/[?#]/)[0].replace(/[^/]*$/, "") + "dashboard.html",
+      },
     });
     if (res.error) throw res.error;
     return { user: res.data.user, needsEmailConfirm: !res.data.session };
   }
 
   async function signIn(email, password) {
+    requireSupabase();
     if (DEMO) {
       var existing = lsGet(LS.user, null);
       var user = {
@@ -329,6 +391,7 @@
   }
 
   async function signInWithGoogle() {
+    requireSupabase();
     if (DEMO) {
       // Demo Mode has no real OAuth; create a clearly-labelled demo account.
       var user = { id: "demo-user", email: "demo.google@paybridge.example", full_name: "Demo Freelancer" };
@@ -353,6 +416,22 @@
     if (supabaseClient) await supabaseClient.auth.signOut();
   }
 
+  async function resetPassword(email) {
+    requireSupabase();
+    if (DEMO) return { demo: true };
+    var redirectTo =
+      window.location.href.split(/[?#]/)[0].replace(/[^/]*$/, "") + "index.html?login=1";
+    var res = await supabaseClient.auth.resetPasswordForEmail(email, { redirectTo: redirectTo });
+    if (res.error) throw res.error;
+    return { sent: true };
+  }
+
+  /** Notify when the session ends elsewhere (expiry, another tab, logout). */
+  function onAuthChange(callback) {
+    if (DEMO || !supabaseClient) return;
+    supabaseClient.auth.onAuthStateChange(function (event) { callback(event); });
+  }
+
   /* ------------------------------------------------------------------ */
   /* Data layer — invoices                                               */
   /* ------------------------------------------------------------------ */
@@ -364,6 +443,7 @@
         return new Date(b.created_at) - new Date(a.created_at);
       });
     }
+    requireSupabase();
     var res = await supabaseClient
       .from("invoices")
       .select("*")
@@ -372,18 +452,35 @@
     return res.data || [];
   }
 
+  function validateAmount(amount) {
+    var n = Number(amount);
+    if (!isFinite(n) || n <= 0) throw new Error("Amount must be a number greater than zero.");
+    if (n > 999999999) throw new Error("Amount is too large.");
+    return Math.round(n * 100) / 100;
+  }
+  function validateCurrency(currency) {
+    var c = String(currency || "USD").toUpperCase();
+    if (CFG.SUPPORTED_CURRENCIES.indexOf(c) === -1) throw new Error("Unsupported currency: " + c);
+    return c;
+  }
+  function cleanText(value, maxLen) {
+    return String(value == null ? "" : value).trim().slice(0, maxLen);
+  }
+
   async function createInvoice(payload) {
+    if (!cleanText(payload.client_name, 120)) throw new Error("Client name is required.");
+    if (!cleanText(payload.description, 2000)) throw new Error("Service description is required.");
     var existing = await listInvoices();
     var record = {
-      invoice_number: generateInvoiceNumber(existing.length),
-      client_name: payload.client_name,
-      client_email: payload.client_email,
-      description: payload.description,
-      amount: Number(payload.amount),
-      currency: payload.currency || "USD",
+      invoice_number: generateInvoiceNumber(existing),
+      client_name: cleanText(payload.client_name, 120),
+      client_email: cleanText(payload.client_email, 254),
+      description: cleanText(payload.description, 2000),
+      amount: validateAmount(payload.amount),
+      currency: validateCurrency(payload.currency),
       status: "pending",
       due_date: payload.due_date || null,
-      payment_instructions: payload.payment_instructions || "",
+      payment_instructions: cleanText(payload.payment_instructions, 4000),
     };
     if (DEMO) {
       record.id = uid();
@@ -421,11 +518,42 @@
     return res.data;
   }
 
+  async function updateInvoice(id, payload) {
+    var patch = {
+      client_name: cleanText(payload.client_name, 120),
+      client_email: cleanText(payload.client_email, 254),
+      description: cleanText(payload.description, 2000),
+      amount: validateAmount(payload.amount),
+      currency: validateCurrency(payload.currency),
+      due_date: payload.due_date || null,
+      payment_instructions: cleanText(payload.payment_instructions, 4000),
+    };
+    if (!patch.client_name) throw new Error("Client name is required.");
+    if (!patch.description) throw new Error("Service description is required.");
+    if (DEMO) {
+      var all = lsGet(LS.invoices, []) || [];
+      var found = null;
+      all.forEach(function (inv) {
+        if (inv.id === id) { Object.assign(inv, patch); found = inv; }
+      });
+      lsSet(LS.invoices, all);
+      return found;
+    }
+    requireSupabase();
+    var res = await supabaseClient.from("invoices").update(patch).eq("id", id).select().single();
+    if (res.error) throw res.error;
+    return res.data;
+  }
+
   async function deleteInvoice(id) {
     if (DEMO) {
       lsSet(LS.invoices, (lsGet(LS.invoices, []) || []).filter(function (i) { return i.id !== id; }));
+      lsSet(LS.transactions, (lsGet(LS.transactions, []) || []).filter(function (x) { return x.invoice_id !== id; }));
       return;
     }
+    requireSupabase();
+    var delTx = await supabaseClient.from("transactions").delete().eq("invoice_id", id);
+    if (delTx.error) throw delTx.error;
     var res = await supabaseClient.from("invoices").delete().eq("id", id);
     if (res.error) throw res.error;
   }
@@ -433,6 +561,9 @@
   /** Public, client-safe invoice lookup (no login required). */
   async function getPublicInvoice(id) {
     if (!id) return null;
+    if (!/^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i.test(String(id))) {
+      return null; // malformed link: show "not found", never call the API
+    }
     if (DEMO) {
       seedDemo();
       var all = lsGet(LS.invoices, []) || [];
@@ -443,6 +574,7 @@
     }
     // SECURITY DEFINER RPC: returns only client-safe fields, so the invoices
     // table itself stays fully locked down by RLS.
+    requireSupabase();
     var res = await supabaseClient.rpc("get_public_invoice", { invoice_id: id });
     if (res.error) throw res.error;
     var row = Array.isArray(res.data) ? res.data[0] : res.data;
@@ -460,6 +592,7 @@
         return new Date(b.created_at) - new Date(a.created_at);
       });
     }
+    requireSupabase();
     var res = await supabaseClient
       .from("transactions")
       .select("*")
@@ -469,14 +602,18 @@
   }
 
   async function createTransaction(payload) {
+    var type = payload.type === "payout" ? "payout" : "income";
+    var status = ["pending", "paid", "withdrawn"].indexOf(payload.status) !== -1
+      ? payload.status
+      : type === "payout" ? "withdrawn" : "paid";
     var record = {
       invoice_id: payload.invoice_id || null,
-      type: payload.type || "income",
-      amount: Number(payload.amount),
-      currency: payload.currency || "USD",
-      status: payload.status || "paid",
-      method: payload.method || "",
-      note: payload.note || "",
+      type: type,
+      amount: validateAmount(payload.amount),
+      currency: validateCurrency(payload.currency),
+      status: status,
+      method: cleanText(payload.method, 60),
+      note: cleanText(payload.note, 300),
     };
     if (DEMO) {
       record.id = uid();
@@ -521,13 +658,13 @@
 
   async function saveProfile(profile) {
     var clean = {
-      full_name: profile.full_name || "",
-      payoneer_email: profile.payoneer_email || "",
-      wise_email: profile.wise_email || "",
-      bank_name: profile.bank_name || "",
-      bank_account: profile.bank_account || "",
-      bkash_number: profile.bkash_number || "",
-      nagad_number: profile.nagad_number || "",
+      full_name: cleanText(profile.full_name, 120),
+      payoneer_email: cleanText(profile.payoneer_email, 254),
+      wise_email: cleanText(profile.wise_email, 254),
+      bank_name: cleanText(profile.bank_name, 120),
+      bank_account: cleanText(profile.bank_account, 60),
+      bkash_number: cleanText(profile.bkash_number, 20),
+      nagad_number: cleanText(profile.nagad_number, 20),
     };
     if (DEMO) {
       var existing = lsGet(LS.profile, {}) || {};
@@ -593,10 +730,10 @@
 
   async function downloadInvoicePDF(element, invoiceNumber) {
     if (!window.html2pdf) {
-      toast("PDF library is still loading — please try again in a moment.", "error");
-      return;
+      throw new Error("PDF library failed to load — check your connection, or use Print instead.");
     }
-    var filename = (invoiceNumber || "invoice") + ".pdf";
+    var filename =
+      String(invoiceNumber || "invoice").replace(/[^A-Za-z0-9._-]/g, "-") + ".pdf";
     await window
       .html2pdf()
       .set({
@@ -618,12 +755,12 @@
       withdrawn: "background:#e0e7ff;color:#3730a3",
       overdue: "background:#ffe4e6;color:#9f1239",
     };
-    var status = String(inv.status || "pending").toLowerCase();
+    var status = displayStatus(inv);
     var bdt = toBDT(inv.amount, inv.currency);
     return (
-      '<div style="background:#ffffff;color:#0f172a;font-family:Inter,system-ui,sans-serif;padding:40px;border-radius:16px;max-width:760px;margin:0 auto">' +
+      '<div style="background:#ffffff;color:#0f172a;font-family:Inter,system-ui,sans-serif;padding:clamp(20px,5vw,40px);border-radius:16px;max-width:760px;margin:0 auto">' +
       '<div style="display:flex;justify-content:space-between;align-items:flex-start;flex-wrap:wrap;gap:16px;border-bottom:3px solid #059669;padding-bottom:20px">' +
-      '<div><div style="font-size:26px;font-weight:800;color:#0b1f3a">PayBridge <span style="color:#059669">Global</span></div>' +
+      '<div><div style="font-size:26px;font-weight:800;color:#0B3D2E">PayBridge <span style="color:#059669">Global</span></div>' +
       '<div style="color:#64748b;font-size:13px;margin-top:2px">Global payments for Bangladeshi freelancers &amp; agencies</div></div>' +
       '<div style="text-align:right"><div style="font-size:22px;font-weight:800;letter-spacing:.04em">INVOICE</div>' +
       '<div style="color:#64748b;font-size:13px">' + esc(inv.invoice_number || "") + "</div>" +
@@ -640,7 +777,7 @@
       '<div style="color:#64748b;font-size:14px">Due: ' + esc(formatDate(inv.due_date)) + "</div></div></div>" +
 
       '<table style="width:100%;border-collapse:collapse;margin-top:28px;font-size:14px">' +
-      '<thead><tr style="background:#0b1f3a;color:#fff;text-align:left">' +
+      '<thead><tr style="background:#0B3D2E;color:#fff;text-align:left">' +
       '<th style="padding:12px 14px;border-radius:8px 0 0 8px">Description</th>' +
       '<th style="padding:12px 14px;text-align:right;border-radius:0 8px 8px 0">Amount</th></tr></thead>' +
       '<tbody><tr style="border-bottom:1px solid #e2e8f0">' +
@@ -650,7 +787,7 @@
 
       '<div style="display:flex;justify-content:flex-end;margin-top:18px"><div style="text-align:right">' +
       '<div style="color:#64748b;font-size:13px">Total due</div>' +
-      '<div style="font-size:28px;font-weight:800;color:#0b1f3a">' + esc(formatMoney(inv.amount, inv.currency)) + "</div>" +
+      '<div style="font-size:28px;font-weight:800;color:#0B3D2E">' + esc(formatMoney(inv.amount, inv.currency)) + "</div>" +
       (inv.currency !== "BDT"
         ? '<div style="color:#64748b;font-size:13px">≈ ' + esc(formatBDT(bdt)) + " at today's rate (indicative)</div>"
         : "") +
@@ -678,11 +815,14 @@
     config: CFG,
     isDemo: DEMO,
     supabase: supabaseClient,
+    supabaseReady: SUPABASE_READY,
     esc: esc,
     uid: uid,
     formatMoney: formatMoney,
     formatBDT: formatBDT,
     formatDate: formatDate,
+    isOverdue: isOverdue,
+    displayStatus: displayStatus,
     toast: toast,
     copyText: copyText,
     fetchRates: fetchRates,
@@ -695,9 +835,12 @@
     signIn: signIn,
     signInWithGoogle: signInWithGoogle,
     signOut: signOut,
+    resetPassword: resetPassword,
+    onAuthChange: onAuthChange,
     listInvoices: listInvoices,
     createInvoice: createInvoice,
     updateInvoiceStatus: updateInvoiceStatus,
+    updateInvoice: updateInvoice,
     deleteInvoice: deleteInvoice,
     getPublicInvoice: getPublicInvoice,
     listTransactions: listTransactions,

@@ -2,14 +2,45 @@
 <html lang="en" class="scroll-smooth">
 <head>
 <meta charset="UTF-8" />
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' 'unsafe-eval' https://cdn.tailwindcss.com https://cdn.jsdelivr.net https://cdnjs.cloudflare.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: blob:; connect-src 'self' https://sjgmvzqpwklniqscpjso.supabase.co wss://sjgmvzqpwklniqscpjso.supabase.co https://open.er-api.com; worker-src 'self' blob:; object-src 'none'; base-uri 'self'; form-action 'self'" />
+<meta name="referrer" content="strict-origin-when-cross-origin" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<script>
+  /* Theme init (runs before first paint: no flash of wrong theme).
+     Manual choice in localStorage wins; otherwise follow the system. */
+  (function () {
+    try {
+      var saved = localStorage.getItem("pb_theme");
+      var dark = saved ? saved === "dark"
+        : window.matchMedia("(prefers-color-scheme: dark)").matches;
+      if (dark) document.documentElement.classList.add("dark");
+    } catch (e) { /* storage blocked: stay light */ }
+  })();
+</script>
 <title>PayBridge Global — Get Paid From Anywhere, Track Every Taka</title>
 <meta name="description" content="Multi-currency wallet tracker, smart client invoicing and shareable payment links for Bangladeshi freelancers, agencies and digital sellers." />
-<link rel="icon" type="image/png" href="favicon.png" />
+<link rel="canonical" href="https://paybridge-global.pages.dev/" />
+<meta name="robots" content="index, follow" />
+<meta property="og:type" content="website" />
+<meta property="og:site_name" content="PayBridge Global" />
+<meta property="og:title" content="PayBridge Global — Get Paid From Anywhere, Track Every Taka" />
+<meta property="og:description" content="Free multi-currency wallet tracker and smart invoicing for Bangladeshi freelancers, agencies and digital sellers." />
+<meta property="og:url" content="https://paybridge-global.pages.dev/" />
+<meta property="og:image" content="https://paybridge-global.pages.dev/logo.png" />
+<meta name="twitter:card" content="summary" />
+<meta name="twitter:title" content="PayBridge Global — Track Every Taka" />
+<meta name="twitter:description" content="Free USD/EUR/GBP wallet tracking, client invoices and shareable payment links for Bangladeshi freelancers." />
+<meta name="twitter:image" content="https://paybridge-global.pages.dev/logo.png" />
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"SoftwareApplication","name":"PayBridge Global","applicationCategory":"FinanceApplication","operatingSystem":"Web","url":"https://paybridge-global.pages.dev/","description":"Multi-currency wallet tracker and smart invoicing for Bangladeshi freelancers, agencies and digital sellers.","offers":{"@type":"Offer","price":"0","priceCurrency":"BDT"}}
+</script>
+<meta name="theme-color" content="#0B3D2E" />
+<link rel="icon" type="image/png" sizes="128x128" href="favicon.png" />
+<link rel="manifest" href="manifest.webmanifest" />
 <link rel="apple-touch-icon" href="logo.png" />
 <script src="https://cdn.tailwindcss.com"></script>
 <script>
-  tailwind.config = { theme: { extend: {
+  tailwind.config = { darkMode: 'class', theme: { extend: {
     colors: { cream:'#FAF6EE', creamdeep:'#F3EDE0', forest:{950:'#072A20',900:'#0B3D2E',800:'#0E4D39',700:'#14532D'}, leaf:'#16A34A', sandline:'#E6DCC8' },
     fontFamily: { sans: ['Inter','system-ui','sans-serif'] },
     boxShadow: { glow:'0 18px 40px -18px rgba(11,61,46,.45)', card:'0 24px 50px -28px rgba(11,61,46,.35)' },
@@ -18,7 +49,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
-<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.120.0"></script>
 <style>
   html{scroll-padding-top:96px}
   body{font-family:'Inter',system-ui,sans-serif;font-feature-settings:"cv11","ss01";-webkit-font-smoothing:antialiased;background:#FAF6EE;color:#0B3D2E}
@@ -34,7 +65,7 @@
   .card-hover{transition:transform .25s ease,border-color .25s ease,box-shadow .25s ease}
   .card-hover:hover{transform:translateY(-5px);border-color:#BBF7D0;box-shadow:0 28px 50px -28px rgba(11,61,46,.4)}
   .field{width:100%;background:#FFFFFF;border:1px solid #DDD2BA;border-radius:.9rem;padding:.8rem 1rem;color:#0B3D2E;transition:border-color .15s ease,box-shadow .15s ease;color-scheme:light}
-  .field::placeholder{color:#9AA79D}
+  .field::placeholder{color:#6B7D70}
   .field:focus{outline:none;border-color:#16A34A;box-shadow:0 0 0 4px rgba(22,163,74,.16)}
   select.field option{background:#FFFFFF;color:#0B3D2E}
   input[type=range]{accent-color:#16A34A;height:6px;cursor:pointer}
@@ -52,9 +83,100 @@
   details summary::-webkit-details-marker{display:none}
   :focus-visible{outline:2px solid #16A34A;outline-offset:3px;border-radius:6px}
   @media (prefers-reduced-motion:reduce){.fade-up,.fade-up-2,.float-slow{animation:none}.btn-primary:hover,.btn-ghost:hover,.card-hover:hover{transform:none}}
+
+  /* ================= Dark mode (deep green-tinted, own palette) ================= */
+  html.dark{color-scheme:dark}
+  html.dark body{background:#0A1F18;color:#F3EDE0}
+  html.theme-ready body,html.theme-ready .glass,html.theme-ready .field,html.theme-ready .btn-primary,html.theme-ready .btn-ghost,html.theme-ready .filter-btn,html.theme-ready .row-btn,html.theme-ready header>div>div,html.theme-ready section,html.theme-ready article,html.theme-ready details{transition:background-color .3s ease,color .3s ease,border-color .3s ease}
+  .theme-toggle .icon-sun{display:none}
+  html.dark .theme-toggle .icon-sun{display:block}
+  html.dark .theme-toggle .icon-moon{display:none}
+  html.dark .glass{background:#12291F;border-color:#234434;box-shadow:0 18px 40px -28px rgba(0,0,0,.7)}
+  html.dark .grid-bg{background-image:linear-gradient(rgba(167,232,197,.055) 1px,transparent 1px),linear-gradient(90deg,rgba(167,232,197,.055) 1px,transparent 1px)}
+  html.dark .grad-text{background:linear-gradient(94deg,#A7E8C5 0%,#4ADE80 90%);-webkit-background-clip:text;background-clip:text}
+  html.dark .btn-primary{background:#16A34A;color:#FFFFFF;box-shadow:0 14px 30px -14px rgba(22,163,74,.55)}
+  html.dark .btn-primary:hover{background:#22C55E}
+  html.dark .btn-ghost:hover{background:#1A382A;border-color:#2A4A38}
+  html.dark .card-hover:hover{border-color:#2F7A4D;box-shadow:0 28px 50px -28px rgba(0,0,0,.75)}
+  html.dark .field{background:#0F2A20;border-color:#2A4A38;color:#F3EDE0;color-scheme:dark}
+  html.dark .field::placeholder{color:#7E9688}
+  html.dark .field:focus{border-color:#22C55E;box-shadow:0 0 0 4px rgba(34,197,94,.22)}
+  html.dark select.field option{background:#12291F;color:#F3EDE0}
+  html.dark .fee-preset:hover{background:#173D2B;color:#A7E8C5;border-color:#2F7A4D}
+  html.dark .nav-link:hover{color:#F3EDE0}
+  html.dark .lbl{color:#9FB3A6}
+  html.dark .badge-pending{background:#3A2E12;color:#FCD34D;border-color:#6B5518}
+  html.dark .badge-paid{background:#123324;color:#86EFAC;border-color:#1F5C3D}
+  html.dark .badge-withdrawn{background:#1A3328;color:#A7E8C5;border-color:#2A4A38}
+  html.dark .badge-overdue{background:#3B1620;color:#FDA4AF;border-color:#6E2438}
+  html.dark .filter-btn{background:#12291F;border-color:#234434;color:#C9D8CE}
+  html.dark .filter-btn:hover{background:#1A382A;color:#F3EDE0}
+  html.dark .filter-btn.active{background:#16A34A;color:#FFFFFF}
+  html.dark .row-btn{background:#12291F;border-color:#234434;color:#F3EDE0}
+  html.dark .row-btn:hover{background:#1A382A}
+  html.dark .inv-card:hover{border-color:#2F7A4D!important}
+  /* Palette token remapping (exact class tokens) */
+  html.dark [class~="bg-[#FAF6EE]"]{background-color:#0A1F18}
+  html.dark [class~="bg-[#F3EDE0]"]{background-color:#1A382A}
+  html.dark [class~="bg-[#F3EDE0]/70"]{background-color:rgba(18,41,31,.75)}
+  html.dark [class~="bg-[#F7F3EA]"]{background-color:#0F2A20}
+  html.dark [class~="bg-[#FFFEFA]"],html.dark [class~="bg-white"]{background-color:#12291F}
+  html.dark [class~="bg-[#DCFCE7]"]{background-color:#173D2B}
+  html.dark [class~="bg-[#FEF3C7]"],html.dark [class~="bg-[#FFFBEB]"]{background-color:#3A2E12}
+  html.dark [class~="bg-[#FFF1F2]"],html.dark [class~="bg-[#FFE4E6]"]{background-color:#3B1620}
+  html.dark [class~="bg-[#F0FDF4]"]{background-color:#123324}
+  html.dark [class~="bg-[#E7EFE9]"]{background-color:#1A3328}
+  html.dark [class~="bg-[#0B3D2E]"]{background-color:#14532D}
+  html.dark [class~="bg-[#0B3D2E]/85"]{background-color:#2F7A4D}
+  html.dark [class~="hover:bg-[#F3EDE0]"]:hover,html.dark [class~="hover:bg-[#EDE4D0]"]:hover{background-color:#1F4230}
+  html.dark [class~="hover:bg-[#FAF6EE]"]:hover{background-color:#0F2A20}
+  html.dark [class~="text-[#0B3D2E]"]{color:#F3EDE0}
+  html.dark [class~="text-[#3D4F45]"],html.dark [class~="text-[#33463C]"]{color:#C9D8CE}
+  html.dark [class~="text-[#5F7166]"]{color:#9FB3A6}
+  html.dark [class~="text-[#15803D]"],html.dark [class~="text-[#16A34A]"]{color:#4ADE80}
+  html.dark [class~="text-[#166534]"],html.dark [class~="text-[#14532D]"]{color:#86EFAC}
+  html.dark [class~="text-[#0E4D39]"]{color:#A7E8C5}
+  html.dark [class~="text-[#92400E]"]{color:#FCD34D}
+  html.dark [class~="text-[#B45309]"]{color:#FBBF24}
+  html.dark [class~="text-[#9F1239]"],html.dark [class~="text-[#BE123C]"]{color:#FDA4AF}
+  html.dark [class~="hover:text-[#0B3D2E]"]:hover{color:#F3EDE0}
+  html.dark [class~="hover:text-[#16A34A]"]:hover{color:#4ADE80}
+  html.dark [class~="border-[#E6DCC8]"],html.dark [class~="border-[#EFE7D6]"]{border-color:#234434}
+  html.dark [class~="border-[#BBF7D0]"]{border-color:#1F5C3D}
+  html.dark [class~="border-[#86EFAC]"]{border-color:#2F7A4D}
+  html.dark [class~="border-[#FDE68A]"]{border-color:#6B5518}
+  html.dark [class~="border-[#FECDD3]"]{border-color:#6E2438}
+  html.dark [class~="border-[#FBCFE8]"]{border-color:#5C2A44}
+  html.dark [class~="border-[#C9D8CE]"]{border-color:#2A4A38}
+  html.dark [class~="ring-[#E6DCC8]"]{--tw-ring-color:#234434}
+  html.dark [class~="divide-[#E6DCC8]"]>:not([hidden])~:not([hidden]){border-color:#234434}
+  /* Wallet cards: light gradients become deep green surfaces */
+  html.dark .wallet-card{background-image:linear-gradient(135deg,#143326,#0F2A20)!important;border-color:#234434}
+  html.dark .wallet-card:last-child{background-image:linear-gradient(135deg,#14532D,#0E4D39)!important}
+  /* Skeleton blocks */
+  html.dark .animate-pulse [class~="bg-[#F3EDE0]"]{background-color:#1A382A}
+  /* Auth tabs + modal surfaces */
+  html.dark #auth-modal [class~="bg-[#F3EDE0]"]{background-color:#0F2A20}
+  /* Invoice document stays light for print/PDF in both modes */
+  @media print{html.dark body{background:#fff;color:#0B3D2E}}
+
+  /* Dark fixes: !important utilities, icon tiles, CTA exception */
+  html.dark [class~="!bg-[#FFE4E6]"]{background-color:#3B1620!important}
+  html.dark [class~="!bg-[#BBF7D0]/60"]{background-color:rgba(22,163,74,.28)!important}
+  html.dark [class~="!bg-[#E7EFE9]"]{background-color:#1A3328!important}
+  html.dark [class~="!border-[#86EFAC]"]{border-color:#2F7A4D!important}
+  html.dark [class~="from-[#DCFCE7]"]{background-image:linear-gradient(135deg,#173D2B,#123324)}
+  html.dark [class~="from-[#FEF3C7]"]{background-image:linear-gradient(135deg,#3A2E12,#2E2410)}
+  html.dark [class~="from-[#FCE7F3]"]{background-image:linear-gradient(135deg,#331A28,#2A1420)}
+  html.dark [class~="from-[#E7EFE9]"]{background-image:linear-gradient(135deg,#1A3328,#12291F)}
+  html.dark .btn-ghost[class~="bg-[#FAF6EE]"]{background-color:#FAF6EE;color:#0B3D2E}
+  html.dark #auth-google:hover{background-color:#1A382A!important}
+  html.dark .wallet-card{background-image:linear-gradient(135deg,#143326,#0F2A20)!important}
+  html.dark .wallet-card:last-child{background-image:linear-gradient(135deg,#14532D,#0E4D39)!important}
 </style>
 </head>
 <body class="bg-[#FAF6EE] text-[#0B3D2E] antialiased overflow-x-hidden">
+<noscript><div style="background:#FEF3C7;color:#92400E;text-align:center;padding:14px 16px;font-family:system-ui,sans-serif;font-weight:600">PayBridge Global needs JavaScript enabled to work. Please enable it in your browser settings.</div></noscript>
 
 <!-- Demo banner (shown only when Supabase keys are not configured) -->
 <div id="demo-banner" class="hidden bg-amber-400 text-amber-950 text-center text-sm font-semibold px-4 py-2">
@@ -78,10 +200,21 @@
       </nav>
       <div class="flex items-center gap-2 sm:gap-3">
         <span id="nav-user" class="hidden xl:block text-sm text-[#5F7166] max-w-[180px] truncate"></span>
+        <button type="button" class="theme-toggle w-10 h-10 shrink-0 grid place-items-center rounded-xl bg-[#F3EDE0] border border-[#E6DCC8] text-[#0B3D2E] hover:bg-[#EDE4D0] transition" aria-label="Switch to dark mode" aria-pressed="false" title="Switch to dark mode">
+          <svg class="icon-moon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg>
+          <svg class="icon-sun" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>
+        </button>
         <button id="nav-login-btn" class="text-sm font-semibold px-3.5 sm:px-4 py-2.5 rounded-xl hover:bg-[#F3EDE0] transition">Log in</button>
         <button id="nav-cta-btn" class="btn-primary text-sm font-bold px-4 sm:px-5 py-2.5 rounded-xl whitespace-nowrap">Get started free</button>
       </div>
     </div>
+    <nav class="lg:hidden mt-2.5 glass rounded-2xl px-3 py-2 flex gap-1 overflow-x-auto text-sm font-semibold text-[#3D4F45]" aria-label="Sections">
+      <a href="#features" class="px-3 py-1.5 rounded-lg hover:bg-[#F3EDE0] whitespace-nowrap">Features</a>
+      <a href="#estimator" class="px-3 py-1.5 rounded-lg hover:bg-[#F3EDE0] whitespace-nowrap">Fee Estimator</a>
+      <a href="#how" class="px-3 py-1.5 rounded-lg hover:bg-[#F3EDE0] whitespace-nowrap">How it works</a>
+      <a href="#pricing" class="px-3 py-1.5 rounded-lg hover:bg-[#F3EDE0] whitespace-nowrap">Pricing</a>
+      <a href="#faq" class="px-3 py-1.5 rounded-lg hover:bg-[#F3EDE0] whitespace-nowrap">FAQ</a>
+    </nav>
   </div>
 </header>
 
@@ -120,7 +253,7 @@
         <div class="px-4 text-center"><dt class="sr-only">Invoice PDF</dt><dd class="text-xl font-black">1-click</dd><dd class="text-[11px] uppercase tracking-wider text-[#5F7166] mt-0.5">PDF invoices</dd></div>
         <div class="px-4 text-center"><dt class="sr-only">Exchange rates</dt><dd class="text-xl font-black text-[#15803D]">Live</dd><dd class="text-[11px] uppercase tracking-wider text-[#5F7166] mt-0.5">BDT rates</dd></div>
       </dl>
-      <p class="mt-7 text-xs font-semibold tracking-[.18em] uppercase text-[#7C8A80]">Works with the tools you already use</p>
+      <p class="mt-7 text-xs font-semibold tracking-[.18em] uppercase text-[#5F7166]">Works with the tools you already use</p>
       <div class="mt-3 flex flex-wrap items-center gap-x-7 gap-y-2 text-[#5F7166] font-extrabold tracking-tight text-[15px]">
         <span>Payoneer</span><span>Wise</span><span class="text-[#DB2777]">bKash</span><span class="text-[#EA580C]">Nagad</span><span>Local Bank</span>
       </div>
@@ -132,20 +265,25 @@
       <div id="estimator" class="relative glass rounded-[1.9rem] p-6 sm:p-8 shadow-card scroll-mt-28">
         <div class="flex items-start justify-between gap-3">
           <div>
-            <h2 class="font-extrabold text-xl tracking-tight">USD → BDT Fee Estimator</h2>
+            <h2 class="font-extrabold text-xl tracking-tight"><span id="est-title-cur">USD</span> → BDT Fee Estimator</h2>
             <p class="text-sm text-[#5F7166] mt-1">See exactly what reaches Bangladesh after platform fees.</p>
           </div>
           <span id="rate-badge" class="shrink-0 text-xs font-bold px-2.5 py-1 rounded-full bg-[#F3EDE0] text-[#5F7166]">Loading rate…</span>
         </div>
 
-        <label class="block mt-7 text-[11px] font-bold tracking-[.14em] uppercase text-[#5F7166]" for="est-amount">Client pays you (USD)</label>
+        <div class="mt-7 flex items-end justify-between gap-3">
+          <label class="block text-[11px] font-bold tracking-[.14em] uppercase text-[#5F7166]" for="est-amount">Client pays you (<span id="est-amount-cur">USD</span>)</label>
+          <select id="est-currency" class="field !w-auto !py-1.5 !px-3 text-sm font-bold" aria-label="Estimator currency">
+            <option value="USD">USD $</option><option value="EUR">EUR €</option><option value="GBP">GBP £</option>
+          </select>
+        </div>
         <div class="mt-2.5 relative">
-          <span class="absolute left-4 top-1/2 -translate-y-1/2 text-xl font-black text-[#15803D]">$</span>
+          <span id="est-symbol" class="absolute left-4 top-1/2 -translate-y-1/2 text-xl font-black text-[#15803D]">$</span>
           <input id="est-amount" type="number" min="0" step="any" value="1000"
             class="field !pl-10 !py-3.5 text-xl font-extrabold tnum" />
         </div>
         <input id="est-amount-range" type="range" min="10" max="10000" step="10" value="1000" class="w-full mt-4" aria-label="Amount slider" />
-        <div class="flex justify-between text-[11px] font-semibold text-[#7C8A80] tnum"><span>$10</span><span>$10,000</span></div>
+        <div class="flex justify-between text-[11px] font-semibold text-[#5F7166] tnum"><span id="est-range-min">$10</span><span id="est-range-max">$10,000</span></div>
 
         <div class="grid grid-cols-2 gap-4 mt-5">
           <div>
@@ -153,7 +291,7 @@
             <input id="est-fee-pct" type="number" min="0" max="100" step="0.1" value="2" class="field mt-2.5 font-bold tnum" />
           </div>
           <div>
-            <label class="block text-[11px] font-bold tracking-[.14em] uppercase text-[#5F7166]" for="est-fee-fixed">Fixed fee (USD)</label>
+            <label class="block text-[11px] font-bold tracking-[.14em] uppercase text-[#5F7166]" for="est-fee-fixed">Fixed fee (<span id="est-fixed-cur">USD</span>)</label>
             <input id="est-fee-fixed" type="number" min="0" step="0.01" value="3" class="field mt-2.5 font-bold tnum" />
           </div>
         </div>
@@ -171,7 +309,7 @@
             <span class="text-[#3D4F45] font-semibold">You receive in Bangladesh</span>
             <span id="est-net" class="text-[1.7rem] sm:text-4xl font-black tracking-tight tnum grad-text">—</span>
           </div>
-          <p id="est-note" class="text-xs text-[#7C8A80] pt-1">Indicative only — your provider's rate and fees may differ slightly.</p>
+          <p id="est-note" class="text-xs text-[#5F7166] pt-1">Indicative only — your provider's rate and fees may differ slightly.</p>
         </div>
       </div>
       <div class="float-slow absolute -bottom-6 -left-3 sm:-left-8 glass rounded-2xl px-4 py-3 shadow-card hidden sm:flex items-center gap-3" aria-hidden="true">
@@ -193,7 +331,7 @@
   </div>
   <div class="mt-14 grid sm:grid-cols-2 lg:grid-cols-4 gap-5">
     <article class="glass card-hover rounded-[1.6rem] p-7">
-      <div class="w-13 h-13 inline-grid place-items-center w-[52px] h-[52px] rounded-2xl bg-gradient-to-br from-[#DCFCE7] to-[#F0FDF4] border border-[#BBF7D0]">
+      <div class="inline-grid place-items-center w-[52px] h-[52px] rounded-2xl bg-gradient-to-br from-[#DCFCE7] to-[#F0FDF4] border border-[#BBF7D0]">
         <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#16A34A" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h13l-3-3M20 17H7l3 3"/></svg>
       </div>
       <h3 class="mt-5 font-bold text-lg tracking-tight">Multi-Currency Balances</h3>
@@ -265,7 +403,7 @@
       <div class="text-center">
         <div class="font-bold text-[#3D4F45]">Freelancer &amp; Agency</div>
         <div class="mt-4 text-6xl font-black tracking-tight tnum">৳0<span class="text-lg text-[#5F7166] font-semibold tracking-normal"> / forever</span></div>
-        <p class="mt-2 text-sm text-[#7C8A80]">No card required. No hidden fees. Ever.</p>
+        <p class="mt-2 text-sm text-[#5F7166]">No card required. No hidden fees. Ever.</p>
       </div>
       <ul class="mt-8 space-y-3.5 text-sm text-[#33463C]">
         <li class="flex gap-3"><svg class="shrink-0 mt-0.5" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="#16A34A" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>Unlimited invoices &amp; payment links</li>
@@ -305,7 +443,7 @@
     </details>
     <details class="glass card-hover rounded-3xl px-6 sm:px-7 py-5 group">
       <summary class="font-bold cursor-pointer list-none flex items-center justify-between gap-4">Can I try it without signing up?<span class="shrink-0 w-8 h-8 grid place-items-center rounded-full bg-[#DCFCE7] text-[#15803D] text-lg leading-none group-open:rotate-45 transition-transform">+</span></summary>
-      <p class="mt-3.5 text-sm text-[#5F7166] leading-relaxed">Yes — when the site owner has not connected Supabase yet, the app runs in Demo Mode with sample data stored only in your browser. Create invoices, download PDFs and test the whole flow instantly.</p>
+      <p class="mt-3.5 text-sm text-[#5F7166] leading-relaxed">Creating an account is free and takes under a minute with email or Google — no card required. The fee estimator on this page works without any account, so you can check your take-home taka right now.</p>
     </details>
   </div>
 </section>
@@ -336,7 +474,7 @@
         <a href="privacy.html" class="hover:text-[#0B3D2E] transition">Privacy Policy</a>
       </nav>
     </div>
-    <div class="mt-8 pt-7 border-t border-[#EFE7D6] flex flex-col sm:flex-row justify-between gap-3 text-sm text-[#7C8A80]">
+    <div class="mt-8 pt-7 border-t border-[#EFE7D6] flex flex-col sm:flex-row justify-between gap-3 text-sm text-[#5F7166]">
       <span>© <span id="year"></span> PayBridge Global — built for Bangladeshi freelancers, agencies &amp; digital sellers.</span>
       <span>Not a bank. Balances are tracked, never held.</span>
     </div>
@@ -376,20 +514,26 @@
       </div>
       <div>
         <label class="block text-[11px] font-bold tracking-[.14em] uppercase text-[#5F7166]" for="auth-password">Password</label>
-        <input id="auth-password" type="password" required minlength="6" autocomplete="current-password" placeholder="Minimum 6 characters" class="field mt-2" />
+        <div class="relative mt-2">
+          <input id="auth-password" type="password" required minlength="6" autocomplete="current-password" placeholder="Minimum 6 characters" class="field !pr-16" />
+          <button type="button" id="auth-pw-toggle" class="absolute right-2 top-1/2 -translate-y-1/2 text-xs font-bold px-2.5 py-1.5 rounded-lg text-[#3D4F45] hover:bg-[#F3EDE0] transition" aria-label="Show or hide password">Show</button>
+        </div>
+      </div>
+      <div id="auth-forgot-row" class="text-right -mt-1">
+        <button type="button" id="auth-forgot" class="text-sm font-semibold text-[#15803D] hover:underline underline-offset-2">Forgot password?</button>
       </div>
       <p id="auth-error" class="hidden text-sm text-[#9F1239] bg-[#FFF1F2] border border-[#FECDD3] rounded-2xl px-4 py-3"></p>
       <button id="auth-submit" type="submit" class="btn-primary w-full font-bold py-4 rounded-2xl disabled:opacity-60">Log in</button>
     </form>
 
-    <div class="relative flex items-center gap-3 my-6 text-[11px] font-bold tracking-[.2em] text-[#7C8A80]">
+    <div class="relative flex items-center gap-3 my-6 text-[11px] font-bold tracking-[.2em] text-[#5F7166]">
       <span class="flex-1 border-t border-[#E6DCC8]"></span>OR<span class="flex-1 border-t border-[#E6DCC8]"></span>
     </div>
     <button id="auth-google" class="relative btn-ghost w-full font-semibold py-4 rounded-2xl bg-white text-[#0B3D2E] hover:!bg-[#F7F3EA] flex items-center justify-center gap-3">
       <svg width="18" height="18" viewBox="0 0 48 48" aria-hidden="true"><path fill="#FFC107" d="M43.6 20.1H42V20H24v8h11.3C33.7 32.7 29.2 36 24 36c-6.6 0-12-5.4-12-12s5.4-12 12-12c3.1 0 5.8 1.2 8 3l5.7-5.7C34.3 6.1 29.3 4 24 4 13 4 4 13 4 24s9 20 20 20 20-9 20-20c0-1.3-.1-2.6-.4-3.9z"/><path fill="#FF3D00" d="m6.3 14.7 6.6 4.8C14.7 15.1 19 12 24 12c3.1 0 5.8 1.2 8 3l5.7-5.7C34.3 6.1 29.3 4 24 4 16.3 4 9.7 8.3 6.3 14.7z"/><path fill="#4CAF50" d="M24 44c5.2 0 9.9-2 13.4-5.2l-6.2-5.2C29.2 35.1 26.7 36 24 36c-5.2 0-9.6-3.3-11.3-8l-6.5 5C9.5 39.6 16.2 44 24 44z"/><path fill="#1976D2" d="M43.6 20.1H42V20H24v8h11.3c-.8 2.2-2.2 4.2-4.1 5.6l6.2 5.2C36.9 39.2 44 34 44 24c0-1.3-.1-2.6-.4-3.9z"/></svg>
       Continue with Google
     </button>
-    <p class="relative mt-6 text-xs text-[#7C8A80] text-center">By continuing you agree to our <a href="privacy.html" class="text-[#3D4F45] underline underline-offset-2 hover:text-[#16A34A]">Privacy Policy</a>.</p>
+    <p class="relative mt-6 text-xs text-[#5F7166] text-center">By continuing you agree to our <a href="privacy.html" class="text-[#3D4F45] underline underline-offset-2 hover:text-[#16A34A]">Privacy Policy</a>.</p>
   </div>
 </div>
 
@@ -410,20 +554,37 @@
   var pctEl = document.getElementById("est-fee-pct");
   var fixedEl = document.getElementById("est-fee-fixed");
 
+  var currencyEl = document.getElementById("est-currency");
+  var SYMBOLS = { USD: "$", EUR: "€", GBP: "£" };
   function renderEstimate() {
+    var cur = currencyEl.value;
     var amount = Math.max(0, parseFloat(amountEl.value) || 0);
     var pct = Math.min(100, Math.max(0, parseFloat(pctEl.value) || 0));
     var fixed = Math.max(0, parseFloat(fixedEl.value) || 0);
-    var rate = PB.getRates().USD;
+    var rate = PB.getRates()[cur] || 1;
     var fees = Math.min(amount, amount * (pct / 100) + fixed);
-    var netUsd = Math.max(0, amount - fees);
-    document.getElementById("est-rate").textContent = "1 USD = " + PB.formatBDT(rate);
+    var net = Math.max(0, amount - fees);
+    document.getElementById("est-rate").textContent = "1 " + cur + " = " + PB.formatBDT(rate);
     document.getElementById("est-gross").textContent =
-      PB.formatMoney(amount, "USD") + "  ≈  " + PB.formatBDT(amount * rate);
+      PB.formatMoney(amount, cur) + "  ≈  " + PB.formatBDT(amount * rate);
     document.getElementById("est-fees").textContent =
-      "− " + PB.formatMoney(fees, "USD") + "  ≈  " + PB.formatBDT(fees * rate);
-    document.getElementById("est-net").textContent = PB.formatBDT(netUsd * rate);
+      "− " + PB.formatMoney(fees, cur) + "  ≈  " + PB.formatBDT(fees * rate);
+    document.getElementById("est-net").textContent = PB.formatBDT(net * rate);
+    document.getElementById("est-note").textContent =
+      amount > 0 && fees >= amount
+        ? "The fees eat the whole amount at this size — a larger transfer or cheaper provider would leave you more."
+        : "Indicative only — your provider's rate and fees may differ slightly.";
   }
+  currencyEl.addEventListener("change", function () {
+    var cur = currencyEl.value;
+    document.getElementById("est-title-cur").textContent = cur;
+    document.getElementById("est-amount-cur").textContent = cur;
+    document.getElementById("est-fixed-cur").textContent = cur;
+    document.getElementById("est-symbol").textContent = SYMBOLS[cur];
+    document.getElementById("est-range-min").textContent = SYMBOLS[cur] + "10";
+    document.getElementById("est-range-max").textContent = SYMBOLS[cur] + "10,000";
+    renderEstimate();
+  });
 
   amountEl.addEventListener("input", function () {
     rangeEl.value = Math.min(10000, Math.max(10, parseFloat(amountEl.value) || 10));
@@ -473,6 +634,7 @@
       ? "Log in to your dashboard."
       : "Create your free account in under a minute.";
     document.getElementById("auth-password").autocomplete = isLogin ? "current-password" : "new-password";
+    document.getElementById("auth-forgot-row").classList.toggle("hidden", !isLogin);
     hideError();
   }
   function openAuth(nextMode) {
@@ -492,6 +654,27 @@
   }
   function hideError() { document.getElementById("auth-error").classList.add("hidden"); }
 
+  document.getElementById("auth-pw-toggle").addEventListener("click", function () {
+    var pw = document.getElementById("auth-password");
+    var show = pw.type === "password";
+    pw.type = show ? "text" : "password";
+    this.textContent = show ? "Hide" : "Show";
+    pw.focus();
+  });
+  document.getElementById("auth-forgot").addEventListener("click", async function () {
+    var email = document.getElementById("auth-email").value.trim();
+    if (!email) { showError("Type your email above first, then tap Forgot password."); return; }
+    hideError();
+    this.disabled = true;
+    try {
+      var r = await PB.resetPassword(email);
+      PB.toast(r && r.demo
+        ? "Demo Mode: no email is sent — any password works here."
+        : "Password reset email sent. Check your inbox (and spam folder).", "success");
+    } catch (err) {
+      showError((err && err.message) || "Could not send the reset email. Try again in a minute.");
+    } finally { this.disabled = false; }
+  });
   tabLogin.addEventListener("click", function () { setMode("login"); });
   tabSignup.addEventListener("click", function () { setMode("signup"); });
   document.getElementById("auth-close").addEventListener("click", closeAuth);
@@ -575,9 +758,11 @@
     cta.onclick = function () { window.location.href = "dashboard.html"; };
     document.querySelectorAll(".open-auth").forEach(function (btn) {
       btn.onclick = function () { window.location.href = "dashboard.html"; };
+      if (/create|start/i.test(btn.textContent)) btn.textContent = "Open your dashboard →";
     });
   }).catch(function () { /* stay on landing page */ });
 })();
 </script>
+<script src="theme.js"></script>
 </body>
 </html>

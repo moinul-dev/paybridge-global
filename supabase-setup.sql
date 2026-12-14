@@ -84,6 +84,8 @@ create index if not exists idx_transactions_user_created
   on public.transactions (user_id, created_at desc);
 create index if not exists idx_transactions_invoice
   on public.transactions (invoice_id);
+create index if not exists idx_invoices_user_number
+  on public.invoices (user_id, invoice_number);
 
 -- ----------------------------------------------------------------------------
 -- updated_at trigger for invoices

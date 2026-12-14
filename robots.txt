@@ -1,0 +1,8 @@
+User-agent: *
+Allow: /
+Disallow: /dashboard
+Disallow: /dashboard.html
+Disallow: /invoice
+Disallow: /invoice.html
+
+Sitemap: https://paybridge-global.pages.dev/sitemap.xml
