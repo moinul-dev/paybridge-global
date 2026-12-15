@@ -207,6 +207,78 @@
     .plan-card,#pricing-tab-indicator,.plan-dot{transition:none}
     .plan-card{transform:none;opacity:1}
   }
+
+  /* ================= Section swipe tabs (Meta One-style, PayBridge identity) ================= */
+  .section-tabbar{position:sticky;top:88px;z-index:30}
+  @media (min-width:640px){.section-tabbar{top:96px}}
+  .section-tabs{position:relative;display:flex;gap:2px;overflow-x:auto;scrollbar-width:none;-webkit-overflow-scrolling:touch;overscroll-behavior-x:contain}
+  .section-tabs::-webkit-scrollbar{display:none}
+  .section-tab{position:relative;z-index:1;flex:1 0 auto;min-height:46px;padding:.65rem 1.05rem;border-radius:999px;font-weight:700;font-size:.92rem;white-space:nowrap;color:#3D4F45;transition:color .25s ease}
+  .section-tab:hover{color:#0B3D2E}
+  .section-tab.is-active{color:#FAF6EE}
+  #section-tab-indicator{position:absolute;top:6px;bottom:6px;left:0;width:0;border-radius:999px;background:#0B3D2E;box-shadow:0 10px 24px -12px rgba(11,61,46,.6);transition:transform .38s cubic-bezier(.22,.8,.32,1),width .38s cubic-bezier(.22,.8,.32,1);pointer-events:none}
+  .section-track{display:flex;align-items:flex-start;overflow-x:auto;scroll-snap-type:x mandatory;scroll-behavior:smooth;overscroll-behavior-x:contain;-webkit-overflow-scrolling:touch;scrollbar-width:none}
+  .section-track::-webkit-scrollbar{display:none}
+  .section-track.is-enhanced{overflow-y:clip;transition:height .45s cubic-bezier(.22,.8,.32,1)}
+  .section-panel{flex:0 0 100%;min-width:0;scroll-snap-align:start;scroll-snap-stop:always}
+  /* Nested horizontal scrollers / slider keep their own gesture */
+  .pricing-track{touch-action:pan-x pan-y}
+  #estimator input[type=range]{touch-action:pan-y}
+  html.dark .section-tab{color:#9FB3A6}
+  html.dark .section-tab:hover{color:#F3EDE0}
+  html.dark .section-tab.is-active{color:#FFFFFF}
+  html.dark #section-tab-indicator{background:#16A34A;box-shadow:0 10px 24px -12px rgba(22,163,74,.65)}
+  @media (prefers-reduced-motion:reduce){
+    .section-track{scroll-behavior:auto}
+    .section-track.is-enhanced{transition:none}
+    #section-tab-indicator{transition:none}
+  }
+
+  /* ================= Mobile app screens (<=768px): screen-by-screen, not a long page ================= */
+  @media (max-width:768px){
+    .hero-screen{min-height:calc(100dvh - 84px);display:flex;align-items:center}
+    .hero-screen>div:last-child{width:100%;padding-top:1rem;padding-bottom:1.25rem}
+    .hero-screen h1{font-size:2.2rem;margin-top:1.1rem}
+    .hero-screen p{font-size:.95rem;margin-top:1rem}
+    .hero-ctas{flex-direction:row!important;flex-wrap:nowrap;margin-top:1.4rem;gap:.6rem}
+    .hero-ctas>*{flex:1 1 0;width:auto!important;padding:.85rem .5rem!important;font-size:.85rem!important;white-space:nowrap}
+    .hero-stats{grid-template-columns:repeat(4,1fr)!important;margin-top:1.6rem;padding-top:.9rem;padding-bottom:.9rem;row-gap:0}
+    .hero-stats dd:first-of-type{font-size:1rem}
+    .section-panel{max-height:calc(100dvh - 172px);overflow-y:auto;-webkit-overflow-scrolling:touch;scrollbar-width:none}
+    .section-panel::-webkit-scrollbar{display:none}
+    #features,#section-panel-estimator section,#pricing,#faq{padding-top:1.75rem;padding-bottom:2rem}
+    #how>div{padding-top:1.75rem;padding-bottom:2rem}
+    .section-panel h2{font-size:1.55rem!important;line-height:1.2}
+    .section-panel .text-lg{font-size:.95rem}
+    #features .grid{grid-template-columns:1fr 1fr;gap:.7rem;margin-top:1.4rem}
+    #features article{padding:1rem;border-radius:1.15rem}
+    #features article>div{width:40px;height:40px;border-radius:.8rem}
+    #features h3{font-size:.92rem;margin-top:.7rem}
+    #features article p{font-size:.74rem;line-height:1.45;margin-top:.4rem}
+    #section-panel-estimator .text-center{margin-bottom:1.25rem}
+    #estimator{padding:1.1rem;border-radius:1.4rem}
+    #estimator .mt-7{margin-top:1.1rem}
+    #estimator .mt-6{margin-top:1rem}
+    #estimator .mt-5{margin-top:.85rem}
+    #estimator .mt-4{margin-top:.7rem}
+    #how .grid{gap:.7rem;margin-top:1.4rem}
+    #how article{padding:1.1rem;border-radius:1.15rem}
+    #how article>div{width:40px;height:40px;border-radius:.8rem}
+    #how h3{margin-top:.7rem;font-size:1rem}
+    #how article p{margin-top:.4rem}
+    #pricing .relative.mt-10{margin-top:1.25rem}
+    .pricing-track{margin-top:.75rem;padding-bottom:1rem}
+    .plan-card>div:last-child{padding:1.15rem}
+    .plan-card h3{font-size:1.25rem}
+    .plan-card ul{margin-top:1.1rem}
+    .plan-card li{font-size:.82rem}
+    #faq-list{margin-top:1.4rem}
+    #faq-list details{padding:.9rem 1.1rem;border-radius:1.1rem}
+    .cta-band{padding-bottom:1.75rem}
+    .cta-band>div{padding:1.75rem 1.1rem;border-radius:1.4rem}
+    .cta-band h2{font-size:1.5rem}
+    footer>div{padding-top:1.75rem;padding-bottom:1.75rem}
+  }
 </style>
 </head>
 <body class="bg-[#FAF6EE] text-[#0B3D2E] antialiased overflow-x-hidden">
@@ -242,25 +314,18 @@
         <button id="nav-cta-btn" class="btn-primary text-[13px] sm:text-sm font-bold px-3 sm:px-5 py-2.5 min-h-[42px] rounded-xl whitespace-nowrap shrink-0">Get started<span class="hidden min-[480px]:inline"> free</span></button>
       </div>
     </div>
-    <nav class="lg:hidden mt-2.5 glass rounded-2xl px-1.5 sm:px-3 py-1.5 flex flex-wrap justify-center gap-0.5 sm:gap-1 text-[13px] sm:text-sm font-semibold text-[#3D4F45]" aria-label="Sections">
-      <a href="#features" class="px-2.5 sm:px-3 py-2.5 rounded-lg hover:bg-[#F3EDE0] whitespace-nowrap">Features</a>
-      <a href="#estimator" class="px-2.5 sm:px-3 py-2.5 rounded-lg hover:bg-[#F3EDE0] whitespace-nowrap">Fee Estimator</a>
-      <a href="#how" class="px-2.5 sm:px-3 py-2.5 rounded-lg hover:bg-[#F3EDE0] whitespace-nowrap">How it works</a>
-      <a href="#pricing" class="px-2.5 sm:px-3 py-2.5 rounded-lg hover:bg-[#F3EDE0] whitespace-nowrap">Pricing</a>
-      <a href="#faq" class="px-2.5 sm:px-3 py-2.5 rounded-lg hover:bg-[#F3EDE0] whitespace-nowrap">FAQ</a>
-    </nav>
   </div>
 </header>
 
 <!-- ===================== HERO ===================== -->
-<section class="relative">
+<section class="hero-screen relative">
   <div class="absolute inset-0 grid-bg pointer-events-none" aria-hidden="true"></div>
   <div class="absolute inset-0 overflow-hidden pointer-events-none" aria-hidden="true">
     <div class="absolute -top-32 sm:-top-48 left-[8%] w-[340px] h-[340px] sm:w-[620px] sm:h-[620px] rounded-full bg-[#A7E8C5]/50 blur-[120px]"></div>
     <div class="absolute top-10 right-[-6%] w-[300px] h-[300px] sm:w-[560px] sm:h-[560px] rounded-full bg-[#FDE9B8]/60 blur-[120px]"></div>
     <div class="absolute bottom-[-10%] left-[38%] w-[260px] h-[260px] sm:w-[440px] sm:h-[440px] rounded-full bg-[#FBD9C0]/50 blur-[110px]"></div>
   </div>
-  <div class="relative max-w-7xl mx-auto px-4 sm:px-6 pt-10 sm:pt-20 pb-14 sm:pb-24 grid lg:grid-cols-[1.05fr_.95fr] gap-10 lg:gap-10 items-center">
+  <div class="relative max-w-4xl mx-auto px-4 sm:px-6 pt-10 sm:pt-20 pb-12 sm:pb-16 text-center">
     <div class="fade-up min-w-0 w-full">
       <span class="inline-flex items-center gap-2.5 text-[11px] font-bold tracking-[.14em] uppercase text-[#14532D] bg-[#DCFCE7] border border-[#BBF7D0] rounded-full pl-3 pr-4 py-1.5">
         <span class="relative flex w-2 h-2"><span class="absolute inline-flex h-full w-full rounded-full bg-[#22C55E] opacity-60 animate-ping"></span><span class="relative inline-flex rounded-full w-2 h-2 bg-[#22C55E]"></span></span>
@@ -269,30 +334,96 @@
       <h1 class="mt-6 sm:mt-7 text-[2.3rem] leading-[1.05] min-[400px]:text-[2.65rem] sm:text-6xl xl:text-[4.6rem] font-black tracking-[-0.03em]">
         Get paid from anywhere.<br><span class="grad-text">Track every taka.</span>
       </h1>
-      <p class="mt-5 sm:mt-7 text-base sm:text-lg text-[#3D4F45] leading-relaxed max-w-xl">
+      <p class="mt-5 sm:mt-7 text-base sm:text-lg text-[#3D4F45] leading-relaxed max-w-2xl mx-auto">
         The free wallet tracker and smart invoicing platform for freelancers, agencies and
         digital sellers. Hold USD, EUR and GBP in one beautiful view, send invoices with
         shareable payment links, and know exactly how much lands in your bank, bKash or
         Nagad — before you withdraw.
       </p>
-      <div class="mt-8 sm:mt-9 flex flex-col min-[480px]:flex-row flex-wrap gap-3 sm:gap-3.5">
+      <div class="hero-ctas mt-8 sm:mt-9 flex flex-col min-[480px]:flex-row flex-wrap justify-center gap-3 sm:gap-3.5">
         <button class="open-auth btn-primary font-bold px-7 py-4 rounded-2xl text-[15px] w-full min-[480px]:w-auto">Create free account
           <svg class="inline-block ml-1.5 -mt-0.5" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
         </button>
         <a href="#estimator" class="btn-ghost font-semibold px-7 py-4 rounded-2xl glass text-[15px] w-full min-[480px]:w-auto text-center">Try the fee estimator</a>
       </div>
-      <dl class="mt-10 sm:mt-12 grid grid-cols-2 sm:grid-cols-4 gap-y-5 sm:gap-y-0 max-w-xl sm:divide-x divide-[#E6DCC8] rounded-2xl glass py-5 sm:py-4">
+      <dl class="hero-stats mt-10 sm:mt-12 grid grid-cols-2 sm:grid-cols-4 gap-y-5 sm:gap-y-0 max-w-2xl mx-auto sm:divide-x divide-[#E6DCC8] rounded-2xl glass py-5 sm:py-4">
         <div class="px-2 sm:px-4 text-center"><dt class="sr-only">Currencies tracked</dt><dd class="text-xl font-black tnum">4</dd><dd class="text-[11px] uppercase tracking-wider text-[#5F7166] mt-0.5">Currencies</dd></div>
         <div class="px-2 sm:px-4 text-center"><dt class="sr-only">Platform fees</dt><dd class="text-xl font-black tnum">৳0</dd><dd class="text-[11px] uppercase tracking-wider text-[#5F7166] mt-0.5">Platform fees</dd></div>
         <div class="px-2 sm:px-4 text-center"><dt class="sr-only">Invoice PDF</dt><dd class="text-xl font-black">1-click</dd><dd class="text-[11px] uppercase tracking-wider text-[#5F7166] mt-0.5">PDF invoices</dd></div>
         <div class="px-2 sm:px-4 text-center"><dt class="sr-only">Exchange rates</dt><dd class="text-xl font-black text-[#15803D]">Live</dd><dd class="text-[11px] uppercase tracking-wider text-[#5F7166] mt-0.5">BDT rates</dd></div>
       </dl>
       <p class="mt-7 text-xs font-semibold tracking-[.18em] uppercase text-[#5F7166]">Works with the tools you already use</p>
-      <div class="mt-3 flex flex-wrap items-center gap-x-7 gap-y-2 text-[#5F7166] font-extrabold tracking-tight text-[15px]">
+      <div class="mt-3 flex flex-wrap items-center justify-center gap-x-7 gap-y-2 text-[#5F7166] font-extrabold tracking-tight text-[15px]">
         <span>Payoneer</span><span>Wise</span><span class="text-[#DB2777]">bKash</span><span class="text-[#EA580C]">Nagad</span><span>Local Bank</span>
       </div>
     </div>
 
+  </div>
+</section>
+
+<!-- ===================== SECTION SWIPE TABS ===================== -->
+<div id="section-tabs-wrap" class="section-tabbar">
+  <div class="max-w-3xl mx-auto px-3 sm:px-6">
+    <div id="section-tabs" role="tablist" aria-label="Page sections — swipe or tap a tab" class="section-tabs glass rounded-full p-1.5 shadow-card">
+      <span id="section-tab-indicator" aria-hidden="true"></span>
+      <button id="section-tab-features" role="tab" aria-selected="true" aria-controls="section-panel-features" data-section-tab="features" tabindex="0" class="section-tab is-active">Features</button>
+      <button id="section-tab-estimator" role="tab" aria-selected="false" aria-controls="section-panel-estimator" data-section-tab="estimator" tabindex="-1" class="section-tab">Fee Estimator</button>
+      <button id="section-tab-how" role="tab" aria-selected="false" aria-controls="section-panel-how" data-section-tab="how" tabindex="-1" class="section-tab">How it works</button>
+      <button id="section-tab-pricing" role="tab" aria-selected="false" aria-controls="section-panel-pricing" data-section-tab="pricing" tabindex="-1" class="section-tab">Pricing</button>
+      <button id="section-tab-faq" role="tab" aria-selected="false" aria-controls="section-panel-faq" data-section-tab="faq" tabindex="-1" class="section-tab">FAQ</button>
+    </div>
+  </div>
+</div>
+<div id="section-track" class="section-track" aria-label="Sections — swipe left or right">
+<div id="section-panel-features" role="tabpanel" aria-labelledby="section-tab-features" data-section-panel="features" class="section-panel">
+<!-- ===================== FEATURES ===================== -->
+<section id="features" class="relative max-w-7xl mx-auto px-4 sm:px-6 py-14 sm:py-24">
+  <div class="text-center max-w-2xl mx-auto">
+    <p class="text-[11px] font-bold tracking-[.22em] uppercase text-[#15803D]">Features</p>
+    <h2 class="mt-4 text-3xl sm:text-[2.6rem] leading-tight font-black tracking-tight">Everything a global earner<br class="hidden sm:block"> in Bangladesh needs</h2>
+    <p class="mt-4 text-[#5F7166] text-lg">One free dashboard instead of spreadsheets, screenshots and guesswork.</p>
+  </div>
+  <div class="mt-10 sm:mt-14 grid sm:grid-cols-2 lg:grid-cols-4 gap-5">
+    <article class="glass card-hover rounded-[1.6rem] p-7">
+      <div class="inline-grid place-items-center w-[52px] h-[52px] rounded-2xl bg-gradient-to-br from-[#DCFCE7] to-[#F0FDF4] border border-[#BBF7D0]">
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#16A34A" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h13l-3-3M20 17H7l3 3"/></svg>
+      </div>
+      <h3 class="mt-5 font-bold text-lg tracking-tight">Multi-Currency Balances</h3>
+      <p class="mt-2.5 text-sm text-[#5F7166] leading-relaxed">USD, EUR and GBP wallet cards with live BDT equivalents, so your true net worth in taka is always one glance away.</p>
+    </article>
+    <article class="glass card-hover rounded-[1.6rem] p-7">
+      <div class="inline-grid place-items-center w-[52px] h-[52px] rounded-2xl bg-gradient-to-br from-[#FEF3C7] to-[#FFFBEB] border border-[#FDE68A]">
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#D97706" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 2h9l5 5v15H6z"/><path d="M14 2v6h6M9 13h6M9 17h6"/></svg>
+      </div>
+      <h3 class="mt-5 font-bold text-lg tracking-tight">Smart Client Invoicing</h3>
+      <p class="mt-2.5 text-sm text-[#5F7166] leading-relaxed">Create a professional invoice in seconds — client, service, amount, due date and your payment instructions, prefilled automatically.</p>
+    </article>
+    <article class="glass card-hover rounded-[1.6rem] p-7">
+      <div class="inline-grid place-items-center w-[52px] h-[52px] rounded-2xl bg-gradient-to-br from-[#0B3D2E] to-[#14532D] border border-transparent">
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#A7E8C5" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 14a5 5 0 0 0 7.1 0l2.4-2.4a5 5 0 0 0-7.1-7.1L11 5.9"/><path d="M14 10a5 5 0 0 0-7.1 0L4.5 12.4a5 5 0 0 0 7.1 7.1L13 18.1"/></svg>
+      </div>
+      <h3 class="mt-5 font-bold text-lg tracking-tight">Shareable Payment Links</h3>
+      <p class="mt-2.5 text-sm text-[#5F7166] leading-relaxed">Every invoice gets a clean public link your client can open anywhere — with a one-click PDF download for their records.</p>
+    </article>
+    <article class="glass card-hover rounded-[1.6rem] p-7">
+      <div class="inline-grid place-items-center w-[52px] h-[52px] rounded-2xl bg-gradient-to-br from-[#FCE7F3] to-[#FDF2F8] border border-[#FBCFE8]">
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#DB2777" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 21h18M5 21v-8M9.5 21v-8M14.5 21v-8M19 21v-8M2.5 10 12 3l9.5 7z"/></svg>
+      </div>
+      <h3 class="mt-5 font-bold text-lg tracking-tight">Bank &amp; MFS Payout Tracking</h3>
+      <p class="mt-2.5 text-sm text-[#5F7166] leading-relaxed">Track withdrawals to your Bangladeshi bank, bKash or Nagad in a filterable ledger: pending, paid and withdrawn at a glance.</p>
+    </article>
+  </div>
+</section>
+</div>
+
+<div id="section-panel-estimator" role="tabpanel" aria-labelledby="section-tab-estimator" data-section-panel="estimator" class="section-panel">
+<section class="relative max-w-3xl mx-auto px-4 sm:px-6 py-14 sm:py-24">
+  <div class="text-center max-w-2xl mx-auto mb-10 sm:mb-12">
+    <p class="text-[11px] font-bold tracking-[.22em] uppercase text-[#15803D]">Fee Estimator</p>
+    <h2 class="mt-4 text-3xl sm:text-[2.6rem] leading-tight font-black tracking-tight">Know your take-home taka before you withdraw</h2>
+    <p class="mt-4 text-[#5F7166] text-lg">Live exchange rate, platform fees deducted — the exact amount that lands in Bangladesh.</p>
+  </div>
+  <div class="relative max-w-2xl mx-auto">
     <!-- Fee estimator card -->
     <div class="relative fade-up-2 min-w-0 w-full">
       <div class="absolute -inset-2 sm:-inset-6 bg-gradient-to-br from-[#BBF7D0]/70 via-transparent to-[#FDE68A]/60 rounded-[2.6rem] blur-2xl pointer-events-none" aria-hidden="true"></div>
@@ -355,46 +486,9 @@
     </div>
   </div>
 </section>
+</div>
 
-<!-- ===================== FEATURES ===================== -->
-<section id="features" class="relative max-w-7xl mx-auto px-4 sm:px-6 py-14 sm:py-24">
-  <div class="text-center max-w-2xl mx-auto">
-    <p class="text-[11px] font-bold tracking-[.22em] uppercase text-[#15803D]">Features</p>
-    <h2 class="mt-4 text-3xl sm:text-[2.6rem] leading-tight font-black tracking-tight">Everything a global earner<br class="hidden sm:block"> in Bangladesh needs</h2>
-    <p class="mt-4 text-[#5F7166] text-lg">One free dashboard instead of spreadsheets, screenshots and guesswork.</p>
-  </div>
-  <div class="mt-10 sm:mt-14 grid sm:grid-cols-2 lg:grid-cols-4 gap-5">
-    <article class="glass card-hover rounded-[1.6rem] p-7">
-      <div class="inline-grid place-items-center w-[52px] h-[52px] rounded-2xl bg-gradient-to-br from-[#DCFCE7] to-[#F0FDF4] border border-[#BBF7D0]">
-        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#16A34A" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h13l-3-3M20 17H7l3 3"/></svg>
-      </div>
-      <h3 class="mt-5 font-bold text-lg tracking-tight">Multi-Currency Balances</h3>
-      <p class="mt-2.5 text-sm text-[#5F7166] leading-relaxed">USD, EUR and GBP wallet cards with live BDT equivalents, so your true net worth in taka is always one glance away.</p>
-    </article>
-    <article class="glass card-hover rounded-[1.6rem] p-7">
-      <div class="inline-grid place-items-center w-[52px] h-[52px] rounded-2xl bg-gradient-to-br from-[#FEF3C7] to-[#FFFBEB] border border-[#FDE68A]">
-        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#D97706" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 2h9l5 5v15H6z"/><path d="M14 2v6h6M9 13h6M9 17h6"/></svg>
-      </div>
-      <h3 class="mt-5 font-bold text-lg tracking-tight">Smart Client Invoicing</h3>
-      <p class="mt-2.5 text-sm text-[#5F7166] leading-relaxed">Create a professional invoice in seconds — client, service, amount, due date and your payment instructions, prefilled automatically.</p>
-    </article>
-    <article class="glass card-hover rounded-[1.6rem] p-7">
-      <div class="inline-grid place-items-center w-[52px] h-[52px] rounded-2xl bg-gradient-to-br from-[#0B3D2E] to-[#14532D] border border-transparent">
-        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#A7E8C5" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 14a5 5 0 0 0 7.1 0l2.4-2.4a5 5 0 0 0-7.1-7.1L11 5.9"/><path d="M14 10a5 5 0 0 0-7.1 0L4.5 12.4a5 5 0 0 0 7.1 7.1L13 18.1"/></svg>
-      </div>
-      <h3 class="mt-5 font-bold text-lg tracking-tight">Shareable Payment Links</h3>
-      <p class="mt-2.5 text-sm text-[#5F7166] leading-relaxed">Every invoice gets a clean public link your client can open anywhere — with a one-click PDF download for their records.</p>
-    </article>
-    <article class="glass card-hover rounded-[1.6rem] p-7">
-      <div class="inline-grid place-items-center w-[52px] h-[52px] rounded-2xl bg-gradient-to-br from-[#FCE7F3] to-[#FDF2F8] border border-[#FBCFE8]">
-        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#DB2777" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 21h18M5 21v-8M9.5 21v-8M14.5 21v-8M19 21v-8M2.5 10 12 3l9.5 7z"/></svg>
-      </div>
-      <h3 class="mt-5 font-bold text-lg tracking-tight">Bank &amp; MFS Payout Tracking</h3>
-      <p class="mt-2.5 text-sm text-[#5F7166] leading-relaxed">Track withdrawals to your Bangladeshi bank, bKash or Nagad in a filterable ledger: pending, paid and withdrawn at a glance.</p>
-    </article>
-  </div>
-</section>
-
+<div id="section-panel-how" role="tabpanel" aria-labelledby="section-tab-how" data-section-panel="how" class="section-panel">
 <!-- ===================== HOW IT WORKS ===================== -->
 <section id="how" class="relative border-y border-[#E6DCC8] bg-[#F3EDE0]/70">
   <div class="max-w-7xl mx-auto px-4 sm:px-6 py-14 sm:py-24">
@@ -422,7 +516,9 @@
     </div>
   </div>
 </section>
+</div>
 
+<div id="section-panel-pricing" role="tabpanel" aria-labelledby="section-tab-pricing" data-section-panel="pricing" class="section-panel">
 <!-- ===================== PRICING ===================== -->
 <section id="pricing" class="max-w-7xl mx-auto px-4 sm:px-6 py-14 sm:py-24 overflow-hidden">
   <div class="text-center">
@@ -512,9 +608,11 @@
   </div>
   <p class="mt-5 text-center text-sm text-[#5F7166]">No card required. No hidden fees. Ever.</p>
 </section>
+</div>
 
+<div id="section-panel-faq" role="tabpanel" aria-labelledby="section-tab-faq" data-section-panel="faq" class="section-panel">
 <!-- ===================== FAQ ===================== -->
-<section id="faq" class="max-w-3xl mx-auto px-4 sm:px-6 pb-14 sm:pb-24">
+<section id="faq" class="max-w-3xl mx-auto px-4 sm:px-6 py-14 sm:py-24">
   <div class="text-center">
     <p class="text-[11px] font-bold tracking-[.22em] uppercase text-[#B45309]">FAQ</p>
     <h2 class="mt-4 text-3xl sm:text-[2.6rem] font-black tracking-tight">Frequently asked questions</h2>
@@ -542,9 +640,11 @@
     </details>
   </div>
 </section>
+</div>
+</div><!-- /#section-track -->
 
 <!-- ===================== CTA + FOOTER ===================== -->
-<section class="max-w-7xl mx-auto px-4 sm:px-6 pb-14 sm:pb-20">
+<section class="cta-band max-w-7xl mx-auto px-4 sm:px-6 pb-14 sm:pb-20">
   <div class="relative overflow-hidden rounded-[2rem] bg-gradient-to-br from-[#0B3D2E] via-[#0E4D39] to-[#14532D] px-5 py-12 sm:p-16 text-center shadow-card">
     <div class="absolute inset-0 grid-bg opacity-60 pointer-events-none" aria-hidden="true"></div>
     <div class="relative">
@@ -917,6 +1017,154 @@
   window.addEventListener("resize", function () { goTo(active, false); });
   /* Start on the recommended Pro plan, centred, without moving the page. */
   requestAnimationFrame(function () { goTo(1, false); });
+})();
+</script>
+<script>
+/* Section swipe tabs: Features / Fee Estimator / How it works / Pricing / FAQ
+   as Meta One-style pill tabs over a horizontal scroll-snap track.
+   Tabs, swipe position, container height and URL hash stay in sync. */
+(function () {
+  var track = document.getElementById("section-track");
+  var tablist = document.getElementById("section-tabs");
+  if (!track || !tablist) return;
+  var tabs = Array.prototype.slice.call(tablist.querySelectorAll("[data-section-tab]"));
+  var panels = Array.prototype.slice.call(track.querySelectorAll("[data-section-panel]"));
+  var indicator = document.getElementById("section-tab-indicator");
+  var reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  var names = panels.map(function (p) { return p.getAttribute("data-section-panel"); });
+  var active = 0, ticking = false, programmaticUntil = 0;
+
+  function panelHeight(i) { return panels[i] ? panels[i].offsetHeight : 0; }
+  function syncHeight() {
+    var h = panelHeight(active);
+    if (h > 0) track.style.height = h + "px";
+  }
+  function moveIndicator() {
+    var tab = tabs[active];
+    if (!tab || !indicator) return;
+    indicator.style.width = tab.offsetWidth + "px";
+    indicator.style.transform = "translateX(" + tab.offsetLeft + "px)";
+    /* Keep the active tab visible inside the scrollable pill bar. */
+    var left = tab.offsetLeft - (tablist.clientWidth - tab.offsetWidth) / 2;
+    tablist.scrollTo({ left: Math.max(0, left), behavior: reduceMotion ? "auto" : "smooth" });
+  }
+  function setActive(i, updateHash) {
+    if (i === active && track.classList.contains("is-enhanced")) { moveIndicator(); return; }
+    active = i;
+    tabs.forEach(function (tab, j) {
+      var on = j === i;
+      tab.classList.toggle("is-active", on);
+      tab.setAttribute("aria-selected", on ? "true" : "false");
+      tab.tabIndex = on ? 0 : -1;
+    });
+    panels.forEach(function (panel, j) {
+      var on = j === i;
+      panel.setAttribute("aria-hidden", on ? "false" : "true");
+      if ("inert" in panel) panel.inert = !on;
+      if (on) panel.scrollTop = 0;
+    });
+    moveIndicator();
+    syncHeight();
+    if (updateHash && names[i]) {
+      try { history.replaceState(null, "", "#" + names[i]); } catch (e) { /* file:// */ }
+    }
+  }
+  function goTo(i, animate, scrollPage) {
+    var panel = panels[i];
+    if (!panel) return;
+    programmaticUntil = Date.now() + 700;
+    track.scrollTo({ left: panel.offsetLeft, behavior: animate && !reduceMotion ? "smooth" : "auto" });
+    setActive(i, true);
+    if (scrollPage) {
+      var wrap = document.getElementById("section-tabs-wrap");
+      if (wrap) {
+        var y = wrap.getBoundingClientRect().top + window.pageYOffset - 92;
+        window.scrollTo({ top: Math.max(0, y), behavior: animate && !reduceMotion ? "smooth" : "auto" });
+      }
+    }
+  }
+
+  tabs.forEach(function (tab, i) {
+    tab.addEventListener("click", function () { goTo(i, true, false); });
+    tab.addEventListener("keydown", function (e) {
+      var next = null;
+      if (e.key === "ArrowRight") next = (i + 1) % tabs.length;
+      else if (e.key === "ArrowLeft") next = (i - 1 + tabs.length) % tabs.length;
+      else if (e.key === "Home") next = 0;
+      else if (e.key === "End") next = tabs.length - 1;
+      if (next !== null) { e.preventDefault(); goTo(next, true, false); tabs[next].focus(); }
+    });
+  });
+
+  /* Swipe: nearest panel to the track's left edge becomes active. */
+  track.addEventListener("scroll", function () {
+    if (ticking) return;
+    ticking = true;
+    requestAnimationFrame(function () {
+      ticking = false;
+      if (Date.now() < programmaticUntil) return;
+      var idx = Math.round(track.scrollLeft / Math.max(1, track.clientWidth));
+      idx = Math.max(0, Math.min(panels.length - 1, idx));
+      if (idx !== active) setActive(idx, true);
+    });
+  }, { passive: true });
+
+  /* Container height follows the active panel (FAQ open/close, fonts, resize). */
+  if ("ResizeObserver" in window) {
+    var ro = new ResizeObserver(function () { syncHeight(); });
+    panels.forEach(function (panel) { ro.observe(panel); });
+  }
+  window.addEventListener("resize", function () {
+    programmaticUntil = Date.now() + 300;
+    track.scrollTo({ left: panels[active].offsetLeft, behavior: "auto" });
+    moveIndicator();
+    syncHeight();
+  });
+  window.addEventListener("orientationchange", function () {
+    setTimeout(function () {
+      track.scrollTo({ left: panels[active].offsetLeft, behavior: "auto" });
+      moveIndicator(); syncHeight();
+    }, 250);
+  });
+
+  /* Deep links: #features #estimator #how #pricing #faq */
+  function indexFromHash() {
+    var h = (window.location.hash || "").replace("#", "");
+    var i = names.indexOf(h);
+    return i >= 0 ? i : -1;
+  }
+  document.querySelectorAll('a[href^="#"]').forEach(function (a) {
+    var name = (a.getAttribute("href") || "").slice(1);
+    var i = names.indexOf(name);
+    if (i < 0) return;
+    a.addEventListener("click", function (e) {
+      e.preventDefault();
+      goTo(i, true, true);
+    });
+  });
+  window.addEventListener("hashchange", function () {
+    var i = indexFromHash();
+    if (i >= 0 && i !== active) goTo(i, true, true);
+  });
+
+  /* Init: honour deep link, then lock height to the active panel. */
+  var start = indexFromHash();
+  track.classList.add("is-enhanced");
+  if (start > 0) {
+    active = -1; /* force setActive to apply */
+    track.scrollLeft = panels[start].offsetLeft;
+    setActive(start, false);
+    requestAnimationFrame(function () {
+      var wrap = document.getElementById("section-tabs-wrap");
+      if (wrap) window.scrollTo(0, Math.max(0, wrap.getBoundingClientRect().top + window.pageYOffset - 92));
+    });
+  } else {
+    active = -1;
+    setActive(0, false);
+  }
+  requestAnimationFrame(function () { moveIndicator(); syncHeight(); });
+  window.addEventListener("load", function () { moveIndicator(); syncHeight(); });
+  if (document.fonts && document.fonts.ready) document.fonts.ready.then(function () { moveIndicator(); syncHeight(); });
 })();
 </script>
 <script src="theme.js"></script>
