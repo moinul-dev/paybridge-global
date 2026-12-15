@@ -758,7 +758,7 @@
     var status = displayStatus(inv);
     var bdt = toBDT(inv.amount, inv.currency);
     return (
-      '<div style="background:#ffffff;color:#0f172a;font-family:Inter,system-ui,sans-serif;padding:clamp(20px,5vw,40px);border-radius:16px;max-width:760px;margin:0 auto">' +
+      '<div style="background:#ffffff;color:#0f172a;font-family:Inter,system-ui,sans-serif;padding:clamp(18px,5vw,40px);border-radius:16px;max-width:760px;width:100%;box-sizing:border-box;margin:0 auto;overflow-wrap:anywhere">' +
       '<div style="display:flex;justify-content:space-between;align-items:flex-start;flex-wrap:wrap;gap:16px;border-bottom:3px solid #059669;padding-bottom:20px">' +
       '<div><div style="font-size:26px;font-weight:800;color:#0B3D2E">PayBridge <span style="color:#059669">Global</span></div>' +
       '<div style="color:#64748b;font-size:13px;margin-top:2px">Global payments for Bangladeshi freelancers &amp; agencies</div></div>' +
