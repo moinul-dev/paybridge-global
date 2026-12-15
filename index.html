@@ -279,6 +279,25 @@
     .cta-band h2{font-size:1.5rem}
     footer>div{padding-top:1.75rem;padding-bottom:1.75rem}
   }
+
+  /* Desktop pricing: compact cards + mouse drag */
+  @media (min-width:769px){
+    #pricing{padding-top:2.5rem;padding-bottom:3.5rem;scroll-margin-top:170px}
+    .section-panel{scroll-margin-top:170px}
+    #pricing h2{font-size:2.1rem}
+    #pricing .relative.mt-10{margin-top:1.5rem}
+    .pricing-track{cursor:grab;padding-left:max(1rem,calc(50% - 190px))!important;padding-right:max(1rem,calc(50% - 190px))!important;gap:1.25rem}
+    .pricing-track.is-dragging{cursor:grabbing;scroll-behavior:auto;scroll-snap-type:none}
+    .pricing-track.is-dragging *{pointer-events:none}
+    .plan-card{width:360px!important;max-width:360px!important}
+    .plan-card>div:last-child{padding:1.6rem!important;border-radius:1.5rem}
+    .plan-card h3{font-size:1.35rem!important}
+    .plan-card .text-5xl{font-size:2.4rem!important}
+    .plan-card ul{margin-top:1.2rem!important;space-y:.65rem}
+    .plan-card li{font-size:.84rem}
+    .plan-card:hover{transform:translateY(-4px) scale(1)}
+    .plan-card:not(.is-active):hover{transform:translateY(-4px) scale(.98);opacity:.9}
+  }
 </style>
 <link rel="stylesheet" href="app-shell.css" />
 </head>
@@ -1014,6 +1033,34 @@
       if (best !== active) setActive(best);
     });
   }, { passive: true });
+
+  /* Mouse drag to move cards left/right (desktop); touch swipe unchanged */
+  var dragging=false,dragMoved=false,startX=0,startScroll=0;
+  track.addEventListener("pointerdown",function(e){
+    if(e.pointerType!=="mouse"||e.button!==0) return;
+    dragging=true;dragMoved=false;startX=e.clientX;startScroll=track.scrollLeft;
+    track.classList.add("is-dragging");
+  });
+  window.addEventListener("pointermove",function(e){
+    if(!dragging) return;
+    var dx=e.clientX-startX;
+    if(Math.abs(dx)>4) dragMoved=true;
+    track.scrollLeft=startScroll-dx;
+  });
+  window.addEventListener("pointerup",function(){
+    if(!dragging) return;
+    dragging=false;track.classList.remove("is-dragging");
+    goTo(active,true);
+    setTimeout(function(){dragMoved=false;},50);
+  });
+  track.addEventListener("click",function(e){
+    if(dragMoved){e.preventDefault();e.stopPropagation();}
+  },true);
+  track.addEventListener("wheel",function(e){
+    if(Math.abs(e.deltaX)>Math.abs(e.deltaY)){
+      e.preventDefault();track.scrollLeft+=e.deltaX;
+    }
+  },{passive:false});
   window.addEventListener("resize", function () { goTo(active, false); });
   /* Start on the recommended Pro plan, centred, without moving the page. */
   requestAnimationFrame(function () { goTo(1, false); });

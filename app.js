@@ -732,19 +732,55 @@
     if (!window.html2pdf) {
       throw new Error("PDF library failed to load — check your connection, or use Print instead.");
     }
+    if (!element) throw new Error("Invoice document not found.");
     var filename =
       String(invoiceNumber || "invoice").replace(/[^A-Za-z0-9._-]/g, "-") + ".pdf";
-    await window
-      .html2pdf()
-      .set({
-        margin: [10, 10, 10, 10],
-        filename: filename,
-        image: { type: "jpeg", quality: 0.98 },
-        html2canvas: { scale: 2, useCORS: true, backgroundColor: "#ffffff" },
-        jsPDF: { unit: "mm", format: "a4", orientation: "portrait" },
-      })
-      .from(element)
-      .save();
+    // html2canvas captures blank pages when the source is offscreen
+    // (left:-10000px), hidden, or scrolled out of view. Clone the invoice
+    // into a visible in-viewport overlay, let it lay out, then capture.
+    var overlay = document.createElement("div");
+    overlay.setAttribute("aria-hidden", "true");
+    overlay.style.cssText =
+      "position:fixed;inset:0;z-index:99999;background:#ffffff;overflow:auto;padding:16px;box-sizing:border-box";
+    var clone = element.cloneNode(true);
+    clone.style.width = "100%";
+    clone.style.maxWidth = "760px";
+    clone.style.margin = "0 auto";
+    overlay.appendChild(clone);
+    document.body.appendChild(overlay);
+    try {
+      if (document.fonts && document.fonts.ready) {
+        try { await document.fonts.ready; } catch (e) {}
+      }
+      await new Promise(function (resolve) {
+        requestAnimationFrame(function () {
+          requestAnimationFrame(function () { setTimeout(resolve, 200); });
+        });
+      });
+      var rect = clone.getBoundingClientRect();
+      if (!rect.width || !rect.height) throw new Error("Invoice layout is empty.");
+      await window
+        .html2pdf()
+        .set({
+          margin: [10, 10, 10, 10],
+          filename: filename,
+          image: { type: "jpeg", quality: 0.98 },
+          html2canvas: {
+            scale: 2,
+            useCORS: true,
+            backgroundColor: "#ffffff",
+            logging: false,
+            scrollX: 0,
+            scrollY: 0,
+            windowWidth: Math.max(document.documentElement.clientWidth, 800),
+          },
+          jsPDF: { unit: "mm", format: "a4", orientation: "portrait" },
+        })
+        .from(clone)
+        .save();
+    } finally {
+      overlay.remove();
+    }
   }
 
   /** Shared invoice document markup (used by dashboard preview + public page). */
