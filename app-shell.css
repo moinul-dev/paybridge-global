@@ -21,11 +21,26 @@ html.dark .grad-text{-webkit-text-fill-color:#4ADE80;color:#4ADE80!important}
 section.glass,article.glass,details.glass{border-radius:20px!important}
 .field{border-radius:14px!important}
 
-/* ---- App bar: flat, full-width, quiet ---- */
-header{backdrop-filter:saturate(1.4) blur(14px);-webkit-backdrop-filter:saturate(1.4) blur(14px)}
+/* ---- App bar: fixed in place while scrolling, transparent glass ----
+   overflow-x:clip (not hidden) keeps position:sticky working. */
+html,body{overflow-x:clip!important}
+header{
+  position:sticky!important;top:0;z-index:40;
+  padding-top:0!important;background:transparent;
+  backdrop-filter:saturate(1.5) blur(18px);-webkit-backdrop-filter:saturate(1.5) blur(18px);
+}
 header>div{padding-top:0!important}
-header>div>div{border-radius:0!important;border-left:0!important;border-right:0!important;border-top:0!important;box-shadow:none!important;background:rgba(250,246,238,.88)!important}
-html.dark header>div>div{background:rgba(10,31,24,.88)!important}
+header>div>div,header>div.glass{
+  border-radius:0!important;border-left:0!important;border-right:0!important;border-top:0!important;
+  border-bottom:1px solid rgba(230,220,200,.65)!important;box-shadow:none!important;
+  background:rgba(250,246,238,.55)!important;
+}
+html.dark header>div>div,html.dark header>div.glass{
+  background:rgba(10,31,24,.55)!important;border-bottom-color:rgba(35,68,52,.7)!important;
+}
+/* anchor targets land below the stuck app bar */
+section[id],main [id]{scroll-margin-top:84px}
+@media print{header{position:static!important;backdrop-filter:none;-webkit-backdrop-filter:none}}
 
 /* ---- Bottom app navigation (mobile only) ---- */
 .pb-bottomnav{display:none}
