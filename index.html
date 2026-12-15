@@ -936,7 +936,6 @@
   /* ---------- Reflect signed-in state in the nav ---------- */
   PB.getCurrentUser().then(function (user) {
     if (!user) {
-      if (new URLSearchParams(window.location.search).get("login") === "1") openAuth("login");
       return;
     }
     signedIn = true;

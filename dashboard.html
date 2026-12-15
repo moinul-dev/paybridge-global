@@ -1127,7 +1127,7 @@
 
     if (!user && !PB.isDemo) {
       // Live mode with no session: send them to the login modal.
-      window.location.href = "index.html?login=1";
+      window.location.href = "index.html";
       return;
     }
     if (!user && PB.isDemo) {
@@ -1140,7 +1140,7 @@
     document.getElementById("user-email").textContent = user.email || "";
 
     PB.onAuthChange(function (event) {
-      if (event === "SIGNED_OUT") window.location.href = "index.html?login=1";
+      if (event === "SIGNED_OUT") window.location.href = "index.html";
     });
 
     async function loadData() {

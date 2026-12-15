@@ -420,7 +420,7 @@
     requireSupabase();
     if (DEMO) return { demo: true };
     var redirectTo =
-      window.location.href.split(/[?#]/)[0].replace(/[^/]*$/, "") + "index.html?login=1";
+      window.location.href.split(/[?#]/)[0].replace(/[^/]*$/, "") + "index.html";
     var res = await supabaseClient.auth.resetPasswordForEmail(email, { redirectTo: redirectTo });
     if (res.error) throw res.error;
     return { sent: true };
