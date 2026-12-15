@@ -280,6 +280,7 @@
     footer>div{padding-top:1.75rem;padding-bottom:1.75rem}
   }
 </style>
+<link rel="stylesheet" href="app-shell.css" />
 </head>
 <body class="bg-[#FAF6EE] text-[#0B3D2E] antialiased overflow-x-hidden">
 <noscript><div style="background:#FEF3C7;color:#92400E;text-align:center;padding:14px 16px;font-family:system-ui,sans-serif;font-weight:600">PayBridge Global needs JavaScript enabled to work. Please enable it in your browser settings.</div></noscript>
@@ -1168,5 +1169,14 @@
 })();
 </script>
 <script src="theme.js"></script>
+<!-- Mobile app bottom navigation -->
+<nav class="pb-bottomnav" aria-label="App navigation">
+  <a href="#" data-pb-nav="home" class=""><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 10.5 12 3l9 7.5"/><path d="M5 9.5V21h14V9.5"/></svg><span>Home</span></a>
+  <a href="#features" data-pb-nav="features" class=""><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="3" width="8" height="8" rx="2"/><rect x="13" y="3" width="8" height="8" rx="2"/><rect x="3" y="13" width="8" height="8" rx="2"/><rect x="13" y="13" width="8" height="8" rx="2"/></svg><span>Features</span></a>
+  <a href="#estimator" data-pb-nav="estimator" class=""><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><rect x="5" y="2" width="14" height="20" rx="2"/><path d="M8 6h8M8 11h.01M12 11h.01M16 11h.01M8 15h.01M12 15h.01M16 15h.01M8 19h.01M12 19h.01M16 19h.01"/></svg><span>Estimator</span></a>
+  <a href="#pricing" data-pb-nav="pricing" class=""><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M12 2v20M17 6.5c-.8-1.4-2.6-2-5-2-3 0-5 1.6-5 4 0 5.5 10 3.4 10 8 0 2.4-2 4-5 4-2.4 0-4.2-.7-5-2"/></svg><span>Pricing</span></a>
+  <a href="#faq" data-pb-nav="faq" class=""><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M9.5 9a2.5 2.5 0 1 1 3.4 2.3c-.8.3-.9 1-.9 1.7"/><path d="M12 17h.01"/></svg><span>FAQ</span></a>
+</nav>
+<script src="app-shell.js"></script>
 </body>
 </html>

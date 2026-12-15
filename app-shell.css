@@ -1,0 +1,78 @@
+/* PayBridge Global — unified app design system (calm layer over page styles).
+   One spacing/typography/card language on every page; mobile = app shell
+   with a bottom navigation bar, desktop = clean top navigation. */
+
+/* ---- Calm surfaces: remove decorative noise ---- */
+.grid-bg{display:none!important}
+.hero-screen>div[aria-hidden="true"],
+.float-slow{display:none!important}
+div[aria-hidden="true"][class*="blur-"]{display:none!important}
+.animate-ping{animation:none!important;opacity:.35}
+.glass{box-shadow:0 1px 2px rgba(11,61,46,.05),0 10px 28px -22px rgba(11,61,46,.35)!important}
+html.dark .glass{box-shadow:0 1px 2px rgba(0,0,0,.35)!important}
+.btn-primary{box-shadow:none!important}
+.btn-primary:hover{transform:none!important}
+.card-hover:hover{transform:none!important}
+.grad-text{background:none!important;-webkit-text-fill-color:#16A34A;color:#16A34A!important}
+html.dark .grad-text{-webkit-text-fill-color:#4ADE80;color:#4ADE80!important}
+.fade-up,.fade-up-2{animation-duration:.45s!important}
+
+/* ---- One card / radius language ---- */
+section.glass,article.glass,details.glass{border-radius:20px!important}
+.field{border-radius:14px!important}
+
+/* ---- App bar: flat, full-width, quiet ---- */
+header{backdrop-filter:saturate(1.4) blur(14px);-webkit-backdrop-filter:saturate(1.4) blur(14px)}
+header>div{padding-top:0!important}
+header>div>div{border-radius:0!important;border-left:0!important;border-right:0!important;border-top:0!important;box-shadow:none!important;background:rgba(250,246,238,.88)!important}
+html.dark header>div>div{background:rgba(10,31,24,.88)!important}
+
+/* ---- Bottom app navigation (mobile only) ---- */
+.pb-bottomnav{display:none}
+@media (max-width:1023px){
+  body{padding-bottom:calc(64px + env(safe-area-inset-bottom))}
+  /* one navigation pattern on mobile: the bottom bar.
+     The sticky pill tab bar and dashboard chip nav are desktop/tablet only. */
+  #section-tabs-wrap{display:none!important}
+  .pb-dash-chipnav{display:none!important}
+  .pb-bottomnav{
+    display:flex;position:fixed;left:0;right:0;bottom:0;z-index:45;
+    padding:6px 8px calc(6px + env(safe-area-inset-bottom));
+    background:rgba(255,255,255,.94);border-top:1px solid #E6DCC8;
+    backdrop-filter:saturate(1.4) blur(16px);-webkit-backdrop-filter:saturate(1.4) blur(16px);
+  }
+  html.dark .pb-bottomnav{background:rgba(13,36,27,.94);border-top-color:#234434}
+  .pb-bottomnav a,.pb-bottomnav button{
+    flex:1;display:flex;flex-direction:column;align-items:center;gap:2px;
+    padding:6px 2px 4px;border-radius:14px;background:none;border:0;cursor:pointer;
+    font:600 11px/1.2 Inter,system-ui,sans-serif;color:#5F7166;text-decoration:none;
+    -webkit-tap-highlight-color:transparent;transition:color .15s ease,background .15s ease;
+  }
+  html.dark .pb-bottomnav a,html.dark .pb-bottomnav button{color:#9FB3A6}
+  .pb-bottomnav svg{width:22px;height:22px}
+  .pb-bottomnav .is-active{color:#0B3D2E;background:#E7EFE9}
+  html.dark .pb-bottomnav .is-active{color:#A7E8C5;background:#173D2B}
+  .pb-bottomnav .pb-fab{color:#FAF6EE}
+  .pb-bottomnav .pb-fab svg{
+    width:26px;height:26px;padding:9px;box-sizing:content-box;margin-top:-18px;
+    background:#0B3D2E;color:#FAF6EE;border-radius:16px;
+    box-shadow:0 10px 22px -10px rgba(11,61,46,.65);
+  }
+  html.dark .pb-bottomnav .pb-fab svg{background:#16A34A;color:#fff}
+  .pb-bottomnav .pb-fab span{color:#0B3D2E}
+  html.dark .pb-bottomnav .pb-fab span{color:#A7E8C5}
+
+  /* ---- Mobile screens: generous whitespace, one idea per screen ---- */
+  .hero-screen{min-height:auto!important}
+  .hero-screen h1{font-size:2.35rem!important;line-height:1.08!important}
+  .section-panel section{padding-top:2.25rem!important;padding-bottom:2.75rem!important}
+  #section-track{margin-top:.5rem}
+  footer{padding-bottom:1.5rem}
+}
+@media (min-width:1024px){
+  .pb-bottomnav{display:none!important}
+}
+@media (prefers-reduced-motion:reduce){
+  .pb-bottomnav a,.pb-bottomnav button{transition:none}
+}
+@media print{.pb-bottomnav{display:none!important}body{padding-bottom:0!important}}
