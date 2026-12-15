@@ -616,6 +616,7 @@
     list.innerHTML = filtered.slice(0, state.invLimit).map(function (inv) {
       var actions =
         '<button class="row-btn" data-action="preview" data-id="' + PB.esc(inv.id) + '">Preview</button>' +
+        '<button class="row-btn !bg-[#16A34A] !text-white !border-transparent font-bold" data-action="pdf" data-id="' + PB.esc(inv.id) + '">⬇ PDF</button>' +
         '<button class="row-btn" data-action="copy" data-id="' + PB.esc(inv.id) + '">Copy link</button>';
       if (inv.status === "pending" || inv.status === "overdue") {
         actions += '<button class="row-btn !bg-[#BBF7D0]/60 text-[#15803D]" data-action="paid" data-id="' + PB.esc(inv.id) + '">Mark paid</button>';
@@ -935,6 +936,18 @@
     state.busy[id] = true;
     try {
       if (action === "preview") { openPreview(inv); return; }
+      if (action === "pdf") {
+        PB.toast("Generating PDF…", "info");
+        var holder = document.createElement("div");
+        holder.style.cssText = "position:fixed;left:-10000px;top:0;width:800px;background:#fff";
+        holder.innerHTML = PB.invoiceDocumentHTML(inv, state.profile.full_name);
+        document.body.appendChild(holder);
+        try {
+          await PB.downloadInvoicePDF(holder.firstElementChild, inv.invoice_number);
+          PB.toast("PDF downloaded.", "success");
+        } finally { holder.remove(); }
+        return;
+      }
       if (action === "copy") {
         var ok = await PB.copyText(PB.shareLink(inv.id));
         PB.toast(ok ? "Shareable invoice link copied!" : "Copy failed — link: " + PB.shareLink(inv.id), ok ? "success" : "error");
