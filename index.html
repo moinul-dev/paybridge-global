@@ -185,6 +185,28 @@
     .filter-btn{padding:.65rem 1rem;min-height:42px}
     .row-btn{padding:.6rem .9rem;min-height:40px}
   }
+
+  /* ================= Swipe pricing (Meta One-style, PayBridge identity) ================= */
+  .pricing-track{scroll-behavior:smooth;overscroll-behavior-x:contain;-webkit-overflow-scrolling:touch}
+  .plan-card{transition:transform .35s cubic-bezier(.22,.8,.32,1),opacity .35s ease;opacity:.72;transform:scale(.965)}
+  .plan-card.is-active{opacity:1;transform:scale(1)}
+  .plan-tab{position:relative;z-index:1;min-height:44px;border-radius:999px;font-weight:700;font-size:.95rem;color:#3D4F45;transition:color .25s ease}
+  .plan-tab:hover{color:#0B3D2E}
+  .plan-tab.is-active{color:#FAF6EE}
+  #pricing-tab-indicator{position:absolute;top:6px;bottom:6px;left:6px;width:calc((100% - 12px)/3);border-radius:999px;background:#0B3D2E;box-shadow:0 10px 24px -12px rgba(11,61,46,.6);transition:transform .38s cubic-bezier(.22,.8,.32,1)}
+  .plan-dot{width:8px;height:8px;border-radius:999px;background:#D8CBAE;transition:width .3s ease,background .3s ease}
+  .plan-dot.is-active{width:26px;background:#16A34A}
+  html.dark .plan-tab{color:#9FB3A6}
+  html.dark .plan-tab:hover{color:#F3EDE0}
+  html.dark .plan-tab.is-active{color:#FFFFFF}
+  html.dark #pricing-tab-indicator{background:#16A34A;box-shadow:0 10px 24px -12px rgba(22,163,74,.65)}
+  html.dark .plan-dot{background:#2A4A38}
+  html.dark .plan-dot.is-active{background:#4ADE80}
+  @media (prefers-reduced-motion:reduce){
+    .pricing-track{scroll-behavior:auto}
+    .plan-card,#pricing-tab-indicator,.plan-dot{transition:none}
+    .plan-card{transform:none;opacity:1}
+  }
 </style>
 </head>
 <body class="bg-[#FAF6EE] text-[#0B3D2E] antialiased overflow-x-hidden">
@@ -402,32 +424,93 @@
 </section>
 
 <!-- ===================== PRICING ===================== -->
-<section id="pricing" class="max-w-7xl mx-auto px-4 sm:px-6 py-14 sm:py-24">
+<section id="pricing" class="max-w-7xl mx-auto px-4 sm:px-6 py-14 sm:py-24 overflow-hidden">
   <div class="text-center">
     <p class="text-[11px] font-bold tracking-[.22em] uppercase text-[#15803D]">Pricing</p>
     <h2 class="mt-4 text-3xl sm:text-[2.6rem] font-black tracking-tight">Free. Genuinely free.</h2>
-    <p class="mt-4 text-[#5F7166] text-lg max-w-xl mx-auto">PayBridge Global runs on free tiers (Cloudflare Pages + Supabase), so there is nothing to charge you for.</p>
+    <p class="mt-4 text-[#5F7166] text-lg max-w-xl mx-auto">PayBridge Global runs on free tiers (Cloudflare Pages + Supabase), so there is nothing to charge you for. Swipe to compare plans — every one is the full product.</p>
   </div>
-  <div class="relative mt-10 sm:mt-14 max-w-md mx-auto">
-    <div class="absolute -inset-2 sm:-inset-5 bg-gradient-to-br from-[#BBF7D0]/80 to-[#FDE68A]/70 rounded-[2.4rem] blur-2xl pointer-events-none" aria-hidden="true"></div>
-    <div class="relative glass rounded-[1.9rem] p-8 sm:p-10 !border-[#86EFAC]">
-      <span class="absolute -top-3.5 left-1/2 -translate-x-1/2 bg-[#16A34A] text-white text-[11px] font-black tracking-wider px-4 py-1.5 rounded-full shadow-glow">MOST POPULAR</span>
-      <div class="text-center">
-        <div class="font-bold text-[#3D4F45]">Freelancer &amp; Agency</div>
-        <div class="mt-4 text-6xl font-black tracking-tight tnum">৳0<span class="text-lg text-[#5F7166] font-semibold tracking-normal"> / forever</span></div>
-        <p class="mt-2 text-sm text-[#5F7166]">No card required. No hidden fees. Ever.</p>
-      </div>
-      <ul class="mt-8 space-y-3.5 text-sm text-[#33463C]">
-        <li class="flex gap-3"><svg class="shrink-0 mt-0.5" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="#16A34A" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>Unlimited invoices &amp; payment links</li>
-        <li class="flex gap-3"><svg class="shrink-0 mt-0.5" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="#16A34A" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>USD · EUR · GBP · BDT wallet tracking</li>
-        <li class="flex gap-3"><svg class="shrink-0 mt-0.5" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="#16A34A" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>Live exchange rates &amp; fee estimator</li>
-        <li class="flex gap-3"><svg class="shrink-0 mt-0.5" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="#16A34A" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>PDF invoice downloads</li>
-        <li class="flex gap-3"><svg class="shrink-0 mt-0.5" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="#16A34A" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>Bank, bKash &amp; Nagad payout ledger</li>
-        <li class="flex gap-3"><svg class="shrink-0 mt-0.5" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="#16A34A" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>Your data locked to your account (Row Level Security)</li>
-      </ul>
-      <button class="open-auth btn-primary mt-9 w-full font-bold py-4 rounded-2xl">Start tracking free</button>
+
+  <div class="relative mt-10 sm:mt-12 max-w-xl mx-auto">
+    <div id="pricing-tabs" role="tablist" aria-label="Pricing plans" class="relative grid grid-cols-3 rounded-full bg-[#F3EDE0] border border-[#E6DCC8] p-1.5">
+      <span id="pricing-tab-indicator" aria-hidden="true"></span>
+      <button id="plan-tab-0" role="tab" aria-selected="false" aria-controls="plan-panel-0" data-plan-tab="0" tabindex="-1" class="plan-tab">Free</button>
+      <button id="plan-tab-1" role="tab" aria-selected="true" aria-controls="plan-panel-1" data-plan-tab="1" tabindex="0" class="plan-tab is-active">Pro</button>
+      <button id="plan-tab-2" role="tab" aria-selected="false" aria-controls="plan-panel-2" data-plan-tab="2" tabindex="-1" class="plan-tab">Agency</button>
     </div>
   </div>
+
+  <div id="pricing-track" style="overflow-y:clip" class="pricing-track no-scrollbar mt-6 sm:mt-8 flex items-stretch gap-4 sm:gap-6 overflow-x-auto snap-x snap-mandatory pb-6 pt-2 px-[7%] min-[480px]:px-[11%] sm:px-[14%] lg:px-[19%]" aria-label="Pricing plan cards — swipe or use the tabs above">
+      <article id="plan-panel-0" role="tabpanel" aria-labelledby="plan-tab-0" data-plan-card="0" class="plan-card relative shrink-0 snap-center flex flex-col w-[86%] min-[480px]:w-[78%] sm:w-[72%] lg:w-[62%] max-w-[560px] pt-4">
+        
+        <div class="relative glass rounded-[1.9rem] p-6 sm:p-10 flex-1 flex flex-col">
+          
+          <div class="text-center">
+            <div class="font-bold text-[#3D4F45]">Free</div>
+            <h3 class="mt-3 text-2xl sm:text-[2rem] leading-tight font-black tracking-tight">Everything you need to get paid.</h3>
+            <div class="mt-4 text-5xl sm:text-6xl font-black tracking-tight tnum">৳0<span class="text-base sm:text-lg text-[#5F7166] font-semibold tracking-normal"> / forever</span></div>
+            <p class="mt-2 text-sm text-[#5F7166]">No card required. No hidden fees. Ever.</p>
+          </div>
+          <ul class="mt-7 sm:mt-8 space-y-3.5 text-sm text-[#33463C]">
+          <li class="flex gap-3"><svg class="shrink-0 mt-0.5" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="#16A34A" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>Unlimited invoices &amp; payment links</li>
+          <li class="flex gap-3"><svg class="shrink-0 mt-0.5" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="#16A34A" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>USD · EUR · GBP · BDT wallet tracking</li>
+          <li class="flex gap-3"><svg class="shrink-0 mt-0.5" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="#16A34A" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>Live exchange rates &amp; fee estimator</li>
+          <li class="flex gap-3"><svg class="shrink-0 mt-0.5" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="#16A34A" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>PDF invoice downloads</li>
+          </ul>
+          <div class="flex-1 min-h-8" aria-hidden="true"></div>
+          <button class="open-auth btn-primary w-full font-bold py-4 rounded-2xl">Start tracking free</button>
+        </div>
+      </article>
+      <article id="plan-panel-1" role="tabpanel" aria-labelledby="plan-tab-1" data-plan-card="1" class="plan-card relative shrink-0 snap-center flex flex-col w-[86%] min-[480px]:w-[78%] sm:w-[72%] lg:w-[62%] max-w-[560px] pt-4">
+        <div class="absolute -inset-2 sm:-inset-4 bg-gradient-to-br from-[#BBF7D0]/80 to-[#FDE68A]/70 rounded-[2.4rem] blur-2xl pointer-events-none" aria-hidden="true"></div>
+        <div class="relative glass rounded-[1.9rem] p-6 sm:p-10 flex-1 flex flex-col !border-[#86EFAC]">
+          <span class="absolute -top-3.5 left-1/2 -translate-x-1/2 bg-[#16A34A] text-white text-[11px] font-black tracking-wider px-4 py-1.5 rounded-full shadow-glow whitespace-nowrap z-10">MOST POPULAR</span>
+          <div class="text-center">
+            <div class="font-bold text-[#3D4F45]">Pro</div>
+            <h3 class="mt-3 text-2xl sm:text-[2rem] leading-tight font-black tracking-tight">For freelancers who invoice every week.</h3>
+            <div class="mt-4 text-5xl sm:text-6xl font-black tracking-tight tnum">৳0<span class="text-base sm:text-lg text-[#5F7166] font-semibold tracking-normal"> / forever</span></div>
+            <p class="mt-2 text-sm text-[#5F7166]">No card required. No hidden fees. Ever.</p>
+          </div>
+          <ul class="mt-7 sm:mt-8 space-y-3.5 text-sm text-[#33463C]">
+          <li class="flex gap-3"><svg class="shrink-0 mt-0.5" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="#16A34A" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>Unlimited invoices &amp; payment links</li>
+          <li class="flex gap-3"><svg class="shrink-0 mt-0.5" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="#16A34A" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>USD · EUR · GBP · BDT wallet tracking</li>
+          <li class="flex gap-3"><svg class="shrink-0 mt-0.5" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="#16A34A" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>Live exchange rates &amp; fee estimator</li>
+          <li class="flex gap-3"><svg class="shrink-0 mt-0.5" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="#16A34A" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>PDF invoice downloads</li>
+          <li class="flex gap-3"><svg class="shrink-0 mt-0.5" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="#16A34A" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>Bank, bKash &amp; Nagad payout ledger</li>
+          <li class="flex gap-3"><svg class="shrink-0 mt-0.5" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="#16A34A" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>Your data locked to your account (Row Level Security)</li>
+          </ul>
+          <div class="flex-1 min-h-8" aria-hidden="true"></div>
+          <button class="open-auth btn-primary w-full font-bold py-4 rounded-2xl">Start tracking free</button>
+        </div>
+      </article>
+      <article id="plan-panel-2" role="tabpanel" aria-labelledby="plan-tab-2" data-plan-card="2" class="plan-card relative shrink-0 snap-center flex flex-col w-[86%] min-[480px]:w-[78%] sm:w-[72%] lg:w-[62%] max-w-[560px] pt-4">
+        
+        <div class="relative glass rounded-[1.9rem] p-6 sm:p-10 flex-1 flex flex-col">
+          
+          <div class="text-center">
+            <div class="font-bold text-[#3D4F45]">Agency</div>
+            <h3 class="mt-3 text-2xl sm:text-[2rem] leading-tight font-black tracking-tight">For agencies &amp; digital sellers.</h3>
+            <div class="mt-4 text-5xl sm:text-6xl font-black tracking-tight tnum">৳0<span class="text-base sm:text-lg text-[#5F7166] font-semibold tracking-normal"> / forever</span></div>
+            <p class="mt-2 text-sm text-[#5F7166]">No card required. No hidden fees. Ever.</p>
+          </div>
+          <ul class="mt-7 sm:mt-8 space-y-3.5 text-sm text-[#33463C]">
+          <li class="flex gap-3"><svg class="shrink-0 mt-0.5" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="#16A34A" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>Unlimited invoices &amp; payment links</li>
+          <li class="flex gap-3"><svg class="shrink-0 mt-0.5" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="#16A34A" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>USD · EUR · GBP · BDT wallet tracking</li>
+          <li class="flex gap-3"><svg class="shrink-0 mt-0.5" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="#16A34A" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>Bank, bKash &amp; Nagad payout ledger</li>
+          <li class="flex gap-3"><svg class="shrink-0 mt-0.5" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="#16A34A" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>Your data locked to your account (Row Level Security)</li>
+          </ul>
+          <div class="flex-1 min-h-8" aria-hidden="true"></div>
+          <button class="open-auth btn-primary w-full font-bold py-4 rounded-2xl">Start tracking free</button>
+        </div>
+      </article>
+  </div>
+
+  <div class="flex items-center justify-center gap-2" aria-hidden="true">
+    <span class="plan-dot" data-plan-dot="0"></span>
+    <span class="plan-dot is-active" data-plan-dot="1"></span>
+    <span class="plan-dot" data-plan-dot="2"></span>
+  </div>
+  <p class="mt-5 text-center text-sm text-[#5F7166]">No card required. No hidden fees. Ever.</p>
 </section>
 
 <!-- ===================== FAQ ===================== -->
@@ -773,6 +856,67 @@
       if (/create|start/i.test(btn.textContent)) btn.textContent = "Open your dashboard →";
     });
   }).catch(function () { /* stay on landing page */ });
+})();
+</script>
+
+<script>
+/* Swipe pricing: tabs <-> scroll-snap cards stay in sync. */
+(function () {
+  var track = document.getElementById("pricing-track");
+  if (!track) return;
+  var tabs = Array.prototype.slice.call(document.querySelectorAll("[data-plan-tab]"));
+  var cards = Array.prototype.slice.call(document.querySelectorAll("[data-plan-card]"));
+  var dots = Array.prototype.slice.call(document.querySelectorAll("[data-plan-dot]"));
+  var indicator = document.getElementById("pricing-tab-indicator");
+  var reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  var active = 1, ticking = false;
+
+  function setActive(i) {
+    active = i;
+    tabs.forEach(function (tab, j) {
+      var on = j === i;
+      tab.classList.toggle("is-active", on);
+      tab.setAttribute("aria-selected", on ? "true" : "false");
+      tab.tabIndex = on ? 0 : -1;
+    });
+    cards.forEach(function (card, j) { card.classList.toggle("is-active", j === i); });
+    dots.forEach(function (dot, j) { dot.classList.toggle("is-active", j === i); });
+    if (indicator) indicator.style.transform = "translateX(" + (i * 100) + "%)";
+  }
+  function goTo(i, animate) {
+    var card = cards[i];
+    if (!card) return;
+    var left = card.offsetLeft - (track.clientWidth - card.clientWidth) / 2;
+    track.scrollTo({ left: left, behavior: animate && !reduceMotion ? "smooth" : "auto" });
+    setActive(i);
+  }
+  tabs.forEach(function (tab, i) {
+    tab.addEventListener("click", function () { goTo(i, true); });
+    tab.addEventListener("keydown", function (e) {
+      var next = null;
+      if (e.key === "ArrowRight") next = (i + 1) % tabs.length;
+      else if (e.key === "ArrowLeft") next = (i - 1 + tabs.length) % tabs.length;
+      else if (e.key === "Home") next = 0;
+      else if (e.key === "End") next = tabs.length - 1;
+      if (next !== null) { e.preventDefault(); goTo(next, true); tabs[next].focus(); }
+    });
+  });
+  track.addEventListener("scroll", function () {
+    if (ticking) return;
+    ticking = true;
+    requestAnimationFrame(function () {
+      ticking = false;
+      var center = track.scrollLeft + track.clientWidth / 2, best = 0, bestDist = Infinity;
+      cards.forEach(function (card, j) {
+        var dist = Math.abs(card.offsetLeft + card.clientWidth / 2 - center);
+        if (dist < bestDist) { bestDist = dist; best = j; }
+      });
+      if (best !== active) setActive(best);
+    });
+  }, { passive: true });
+  window.addEventListener("resize", function () { goTo(active, false); });
+  /* Start on the recommended Pro plan, centred, without moving the page. */
+  requestAnimationFrame(function () { goTo(1, false); });
 })();
 </script>
 <script src="theme.js"></script>
