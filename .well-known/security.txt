@@ -1,0 +1,4 @@
+Contact: https://paybridge-global.pages.dev/privacy
+Expires: 2027-12-16T00:00:00.000Z
+Preferred-Languages: en, bn
+Canonical: https://paybridge-global.pages.dev/.well-known/security.txt
