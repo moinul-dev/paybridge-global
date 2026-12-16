@@ -280,10 +280,14 @@
     footer>div{padding-top:1.75rem;padding-bottom:1.75rem}
   }
 
-  /* Desktop pricing: compact cards + mouse drag */
+  /* Desktop pricing: all three plans side by side, fully visible.
+     Swipe/drag carousel remains on mobile and tablet (<1024px). */
   @media (min-width:769px){
-    #pricing{padding-top:2.5rem;padding-bottom:3.5rem;scroll-margin-top:170px}
-    .section-panel{scroll-margin-top:170px}
+    /* Section pill tabs sit in normal flow on desktop so they never
+       float over pricing cards or headlines while scrolling. */
+    .section-tabbar{position:static;margin-top:1.25rem}
+    #pricing{padding-top:2.5rem;padding-bottom:3.5rem;scroll-margin-top:110px}
+    .section-panel{scroll-margin-top:110px}
     #pricing h2{font-size:2.1rem}
     #pricing .relative.mt-10{margin-top:1.5rem}
     .pricing-track{cursor:grab;padding-left:max(1rem,calc(50% - 190px))!important;padding-right:max(1rem,calc(50% - 190px))!important;gap:1.25rem}
@@ -297,6 +301,15 @@
     .plan-card li{font-size:.84rem}
     .plan-card:hover{transform:translateY(-4px) scale(1)}
     .plan-card:not(.is-active):hover{transform:translateY(-4px) scale(.98);opacity:.9}
+  }
+  @media (min-width:1024px){
+    /* 3 equal columns inside max-w-7xl (1280px) with px-6:
+       (1232 - 2*20 gap) / 3 = 397px per card at full width,
+       (976 - 40) / 3 = 312px at 1024px viewport. No cut-off. */
+    .pricing-track{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1.25rem;overflow:visible;cursor:default;padding-left:0!important;padding-right:0!important;scroll-snap-type:none}
+    .plan-card{width:auto!important;max-width:none!important;min-width:0;opacity:1;transform:none}
+    .plan-card:hover,.plan-card:not(.is-active):hover{transform:translateY(-4px);opacity:1}
+    .plan-dot{display:none}
   }
 </style>
 <link rel="stylesheet" href="app-shell.css" />
