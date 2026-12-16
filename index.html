@@ -217,7 +217,7 @@
   .section-tab:hover{color:#0B3D2E}
   .section-tab.is-active{color:#FAF6EE}
   #section-tab-indicator{position:absolute;top:6px;bottom:6px;left:0;width:0;border-radius:999px;background:#0B3D2E;box-shadow:0 10px 24px -12px rgba(11,61,46,.6);transition:transform .38s cubic-bezier(.22,.8,.32,1),width .38s cubic-bezier(.22,.8,.32,1);pointer-events:none}
-  .section-track{display:flex;align-items:flex-start;overflow-x:auto;scroll-snap-type:x mandatory;scroll-behavior:smooth;overscroll-behavior-x:contain;-webkit-overflow-scrolling:touch;scrollbar-width:none}
+  .section-track{position:relative;display:flex;align-items:flex-start;overflow-x:auto;scroll-snap-type:x mandatory;scroll-behavior:smooth;overscroll-behavior-x:contain;-webkit-overflow-scrolling:touch;scrollbar-width:none}
   .section-track::-webkit-scrollbar{display:none}
   .section-track.is-enhanced{overflow-y:clip;transition:height .45s cubic-bezier(.22,.8,.32,1)}
   .section-panel{flex:0 0 100%;min-width:0;scroll-snap-align:start;scroll-snap-stop:always}
@@ -266,12 +266,30 @@
     #how article>div{width:40px;height:40px;border-radius:.8rem}
     #how h3{margin-top:.7rem;font-size:1rem}
     #how article p{margin-top:.4rem}
-    #pricing .relative.mt-10{margin-top:1.25rem}
-    .pricing-track{margin-top:.75rem;padding-bottom:1rem}
-    .plan-card>div:last-child{padding:1.15rem}
-    .plan-card h3{font-size:1.25rem}
-    .plan-card ul{margin-top:1.1rem}
-    .plan-card li{font-size:.82rem}
+    /* Compact mobile pricing: whole card fits one phone screen (~2/3 size) */
+    #pricing{padding-top:1rem;padding-bottom:1.25rem}
+    #pricing h2{font-size:1.35rem!important;margin-top:.35rem}
+    #pricing .text-center>p:last-child{font-size:.82rem;margin-top:.45rem;line-height:1.45}
+    #pricing .relative.mt-10{margin-top:.85rem}
+    .plan-tab{min-height:38px;font-size:.85rem}
+    .pricing-track{margin-top:.5rem;padding-bottom:.7rem;gap:.75rem}
+    .plan-card{padding-top:.8rem}
+    .plan-card>div:last-child{padding:.95rem 1rem;border-radius:1.3rem}
+    .plan-card .text-center>div:first-child{font-size:.85rem}
+    .plan-card h3{font-size:1.05rem;margin-top:.35rem;line-height:1.25}
+    .plan-card .text-5xl{font-size:1.9rem;margin-top:.5rem;line-height:1.1}
+    .plan-card .text-5xl span{font-size:.8rem}
+    .plan-card .text-center>p{font-size:.72rem;margin-top:.25rem}
+    .plan-card ul{margin-top:.8rem}
+    .plan-card ul>*+*{margin-top:.45rem!important}
+    .plan-card li{font-size:.78rem;line-height:1.35;gap:.5rem}
+    .plan-card li svg{width:14px;height:14px;margin-top:.1rem}
+    .plan-card .min-h-8{min-height:.6rem}
+    .plan-card button{padding:.7rem 1rem;font-size:.88rem;border-radius:.9rem}
+    .plan-dot{width:6px;height:6px}
+    .plan-dot.is-active{width:20px}
+    #pricing>div:last-of-type{margin-top:0}
+    #pricing>p{margin-top:.6rem;font-size:.75rem}
     #faq-list{margin-top:1.4rem}
     #faq-list details{padding:.9rem 1.1rem;border-radius:1.1rem}
     .cta-band{padding-bottom:1.75rem}
@@ -306,8 +324,10 @@
     /* 3 equal columns inside max-w-7xl (1280px) with px-6:
        (1232 - 2*20 gap) / 3 = 397px per card at full width,
        (976 - 40) / 3 = 312px at 1024px viewport. No cut-off. */
-    .pricing-track{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1.25rem;overflow:visible;cursor:default;padding-left:0!important;padding-right:0!important;scroll-snap-type:none}
-    .plan-card{width:auto!important;max-width:none!important;min-width:0;opacity:1;transform:none}
+    #pricing{width:100%;max-width:80rem;margin-inline:auto;padding-left:2rem;padding-right:2rem;box-sizing:border-box}
+    .pricing-track{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1.25rem;overflow:visible;cursor:default;padding-left:0!important;padding-right:0!important;scroll-snap-type:none;width:100%;max-width:1180px;margin-inline:auto;box-sizing:border-box}
+    .plan-card{width:auto!important;max-width:none!important;min-width:0;opacity:1;transform:none;box-sizing:border-box}
+    .plan-card>div:last-child{min-width:0;overflow-wrap:break-word}
     .plan-card:hover,.plan-card:not(.is-active):hover{transform:translateY(-4px);opacity:1}
     .plan-dot{display:none}
   }
