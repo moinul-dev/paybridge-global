@@ -2,7 +2,7 @@
 <html lang="en" class="scroll-smooth">
 <head>
 <meta charset="UTF-8" />
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' 'unsafe-eval' https://cdn.tailwindcss.com https://cdn.jsdelivr.net https://cdnjs.cloudflare.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: blob:; connect-src 'self' https://sjgmvzqpwklniqscpjso.supabase.co wss://sjgmvzqpwklniqscpjso.supabase.co https://open.er-api.com; worker-src 'self' blob:; object-src 'none'; base-uri 'self'; form-action 'self'" />
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' 'unsafe-eval' https://cdn.tailwindcss.com https://cdn.jsdelivr.net https://cdnjs.cloudflare.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: blob:; connect-src 'self' https://sjgmvzqpwklniqscpjso.supabase.co wss://sjgmvzqpwklniqscpjso.supabase.co https://open.er-api.com; worker-src 'self' blob:; frame-src 'none'; manifest-src 'self'; media-src 'none'; object-src 'none'; upgrade-insecure-requests; base-uri 'self'; form-action 'self'" />
 <meta name="referrer" content="strict-origin-when-cross-origin" />
 <meta name="google-site-verification" content="nqCbegfao3NPFhlp2TiAziaG8cmfxYkfELLgqyzS8A8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
@@ -39,7 +39,7 @@
 <link rel="icon" type="image/png" sizes="128x128" href="favicon.png" />
 <link rel="manifest" href="manifest.webmanifest" />
 <link rel="apple-touch-icon" href="logo.png" />
-<script src="https://cdn.tailwindcss.com"></script>
+<script src="https://cdn.tailwindcss.com/3.4.17"></script>
 <script>
   tailwind.config = { darkMode: 'class', theme: { extend: {
     colors: { cream:'#FAF6EE', creamdeep:'#F3EDE0', forest:{950:'#072A20',900:'#0B3D2E',800:'#0E4D39',700:'#14532D'}, leaf:'#16A34A', sandline:'#E6DCC8' },
@@ -50,7 +50,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
-<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.120.0"></script>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.120.0" integrity="sha384-WNkkpSDVun++lc5olg6hk3UJoG6WIndnfdfLtjOTYBJYWqroRMUETn46wGgXAmM5" crossorigin="anonymous"></script>
 <style>
   html{scroll-padding-top:96px}
   body{font-family:'Inter',system-ui,sans-serif;font-feature-settings:"cv11","ss01";-webkit-font-smoothing:antialiased;background:#FAF6EE;color:#0B3D2E}
@@ -730,7 +730,7 @@
       <div>
         <label class="block text-[11px] font-bold tracking-[.14em] uppercase text-[#5F7166]" for="auth-password">Password</label>
         <div class="relative mt-2">
-          <input id="auth-password" type="password" required minlength="6" autocomplete="current-password" placeholder="Minimum 6 characters" class="field !pr-16" />
+          <input id="auth-password" type="password" required minlength="8" autocomplete="current-password" placeholder="Minimum 8 characters" class="field !pr-16" />
           <button type="button" id="auth-pw-toggle" class="absolute right-2 top-1/2 -translate-y-1/2 text-xs font-bold px-2.5 py-1.5 rounded-lg text-[#3D4F45] hover:bg-[#F3EDE0] transition" aria-label="Show or hide password">Show</button>
         </div>
       </div>
@@ -850,6 +850,17 @@
       : "Create your free account in under a minute.";
     document.getElementById("auth-password").autocomplete = isLogin ? "current-password" : "new-password";
     document.getElementById("auth-forgot-row").classList.toggle("hidden", !isLogin);
+    if (mode === "recovery") {
+      document.getElementById("field-name").classList.add("hidden");
+      document.getElementById("auth-email").closest("div").classList.add("hidden");
+      document.getElementById("auth-email").required = false;
+      document.getElementById("auth-submit").textContent = "Set new password";
+      document.getElementById("auth-subtitle").textContent = "Choose a new password for your account.";
+      document.getElementById("auth-password").autocomplete = "new-password";
+    } else {
+      document.getElementById("auth-email").closest("div").classList.remove("hidden");
+      document.getElementById("auth-email").required = true;
+    }
     hideError();
   }
   function openAuth(nextMode) {
@@ -916,7 +927,11 @@
     try {
       var email = document.getElementById("auth-email").value.trim();
       var password = document.getElementById("auth-password").value;
-      if (mode === "signup") {
+      if (mode === "recovery") {
+        await PB.updatePassword(password);
+        PB.toast("Password updated. Welcome back!", "success");
+        history.replaceState(null, "", window.location.pathname);
+      } else if (mode === "signup") {
         var name = document.getElementById("auth-name").value.trim();
         var result = await PB.signUp(email, password, name);
         if (result.needsEmailConfirm) {
@@ -931,10 +946,15 @@
       }
       window.location.href = "dashboard.html";
     } catch (err) {
-      showError((err && err.message) || "Something went wrong. Please try again.");
+      var msg = (err && err.message) || "";
+      if (/invalid login credentials/i.test(msg)) msg = "Email or password is incorrect.";
+      else if (/already registered|already exists/i.test(msg)) msg = "Could not create the account. Try logging in, or use Forgot password.";
+      else if (/email not confirmed/i.test(msg)) msg = "Please confirm your email first — check your inbox for the confirmation link.";
+      else if (/rate limit|too many/i.test(msg)) msg = "Too many attempts. Please wait a few minutes and try again.";
+      showError(msg || "Something went wrong. Please try again.");
     } finally {
       submit.disabled = false;
-      submit.textContent = mode === "login" ? "Log in" : "Create free account";
+      submit.textContent = mode === "login" ? "Log in" : mode === "recovery" ? "Set new password" : "Create free account";
     }
   });
 
@@ -951,6 +971,8 @@
       showError((err && err.message) || "Google sign-in failed. Is the Google provider enabled in Supabase?");
     }
   });
+
+  if (/type=recovery/.test(window.location.hash)) openAuth("recovery");
 
   /* ---------- Reflect signed-in state in the nav ---------- */
   PB.getCurrentUser().then(function (user) {

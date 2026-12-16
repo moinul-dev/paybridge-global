@@ -250,3 +250,53 @@ grant execute on function public.get_public_invoice(uuid) to anon, authenticated
 --   3. Authentication -> URL Configuration: add your site URL(s) as
 --      redirect URLs (see README.md).
 -- ============================================================================
+
+-- ============================================================================
+-- SECURITY HARDENING MIGRATION (2026-12-16) — safe to re-run.
+-- Run this whole file again in Supabase SQL Editor to apply.
+-- ============================================================================
+
+-- 1) Length / size limits at the database level (client checks can be bypassed
+--    by calling the API directly, so the DB must enforce them too).
+alter table public.invoices drop constraint if exists invoices_lengths;
+alter table public.invoices add constraint invoices_lengths check (
+  char_length(invoice_number) <= 40 and char_length(client_name) <= 120 and
+  char_length(client_email) <= 254 and char_length(description) <= 2000 and
+  char_length(payment_instructions) <= 4000 and amount <= 999999999
+);
+alter table public.transactions drop constraint if exists transactions_lengths;
+alter table public.transactions add constraint transactions_lengths check (
+  char_length(method) <= 60 and char_length(note) <= 300 and amount <= 999999999
+);
+alter table public.profiles drop constraint if exists profiles_lengths;
+alter table public.profiles add constraint profiles_lengths check (
+  char_length(full_name) <= 120 and char_length(email) <= 254 and
+  char_length(payoneer_email) <= 254 and char_length(wise_email) <= 254 and
+  char_length(bank_name) <= 120 and char_length(bank_account) <= 60 and
+  char_length(bkash_number) <= 20 and char_length(nagad_number) <= 20
+);
+
+-- 2) Anonymous role gets NO direct table access at all (defense in depth;
+--    RLS already returned zero rows, this removes the privilege entirely).
+revoke all on public.profiles, public.invoices, public.transactions from anon;
+
+-- 3) Public invoice RPC no longer exposes the client's email address to
+--    anyone holding the link. (Return type changes, so drop + recreate.)
+drop function if exists public.get_public_invoice(uuid);
+create function public.get_public_invoice(invoice_id uuid)
+returns table (
+  id uuid, invoice_number text, client_name text, description text,
+  amount numeric, currency text, status text, due_date date,
+  payment_instructions text, created_at timestamptz, issuer_name text
+)
+language sql security definer set search_path = public stable
+as $$
+  select i.id, i.invoice_number, i.client_name, i.description, i.amount,
+         i.currency, i.status, i.due_date, i.payment_instructions, i.created_at,
+         coalesce(nullif(p.full_name, ''), 'PayBridge Global user')
+  from public.invoices i
+  left join public.profiles p on p.id = i.user_id
+  where i.id = invoice_id;
+$$;
+revoke all on function public.get_public_invoice(uuid) from public;
+grant execute on function public.get_public_invoice(uuid) to anon, authenticated;

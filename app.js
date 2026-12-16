@@ -349,6 +349,8 @@
 
   async function signUp(email, password, fullName) {
     requireSupabase();
+    validateEmail(email, true);
+    if (String(password || "").length < 8) throw new Error("Password must be at least 8 characters.");
     if (DEMO) {
       var user = { id: "demo-user", email: email, full_name: fullName || "" };
       lsSet(LS.user, user);
@@ -413,7 +415,7 @@
       localStorage.removeItem(LS.user);
       return;
     }
-    if (supabaseClient) await supabaseClient.auth.signOut();
+    if (supabaseClient) await supabaseClient.auth.signOut({ scope: "global" });
   }
 
   async function resetPassword(email) {
@@ -424,6 +426,15 @@
     var res = await supabaseClient.auth.resetPasswordForEmail(email, { redirectTo: redirectTo });
     if (res.error) throw res.error;
     return { sent: true };
+  }
+
+  async function updatePassword(newPassword) {
+    requireSupabase();
+    if (String(newPassword || "").length < 8) throw new Error("Password must be at least 8 characters.");
+    if (DEMO) return { demo: true };
+    var res = await supabaseClient.auth.updateUser({ password: newPassword });
+    if (res.error) throw res.error;
+    return { updated: true };
   }
 
   /** Notify when the session ends elsewhere (expiry, another tab, logout). */
@@ -463,6 +474,22 @@
     if (CFG.SUPPORTED_CURRENCIES.indexOf(c) === -1) throw new Error("Unsupported currency: " + c);
     return c;
   }
+  function validateEmail(email, required) {
+    var e = cleanText(email, 254);
+    if (!e) { if (required) throw new Error("Email is required."); return ""; }
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(e)) throw new Error("Enter a valid email address.");
+    return e;
+  }
+  function validateDueDate(value) {
+    if (!value) return null;
+    var m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(String(value));
+    if (!m) throw new Error("Due date is invalid.");
+    var d = new Date(Number(m[1]), Number(m[2]) - 1, Number(m[3]));
+    if (d.getFullYear() !== Number(m[1]) || d.getMonth() !== Number(m[2]) - 1 || d.getDate() !== Number(m[3]))
+      throw new Error("Due date is invalid.");
+    if (Number(m[1]) < 2020 || Number(m[1]) > 2100) throw new Error("Due date is out of range.");
+    return String(value);
+  }
   function cleanText(value, maxLen) {
     return String(value == null ? "" : value).trim().slice(0, maxLen);
   }
@@ -474,12 +501,12 @@
     var record = {
       invoice_number: generateInvoiceNumber(existing),
       client_name: cleanText(payload.client_name, 120),
-      client_email: cleanText(payload.client_email, 254),
+      client_email: validateEmail(payload.client_email, false),
       description: cleanText(payload.description, 2000),
       amount: validateAmount(payload.amount),
       currency: validateCurrency(payload.currency),
       status: "pending",
-      due_date: payload.due_date || null,
+      due_date: validateDueDate(payload.due_date),
       payment_instructions: cleanText(payload.payment_instructions, 4000),
     };
     if (DEMO) {
@@ -499,6 +526,7 @@
   }
 
   async function updateInvoiceStatus(id, status) {
+    if (["pending", "paid", "withdrawn"].indexOf(status) === -1) throw new Error("Invalid invoice status.");
     if (DEMO) {
       var all = lsGet(LS.invoices, []) || [];
       var found = null;
@@ -521,11 +549,11 @@
   async function updateInvoice(id, payload) {
     var patch = {
       client_name: cleanText(payload.client_name, 120),
-      client_email: cleanText(payload.client_email, 254),
+      client_email: validateEmail(payload.client_email, false),
       description: cleanText(payload.description, 2000),
       amount: validateAmount(payload.amount),
       currency: validateCurrency(payload.currency),
-      due_date: payload.due_date || null,
+      due_date: validateDueDate(payload.due_date),
       payment_instructions: cleanText(payload.payment_instructions, 4000),
     };
     if (!patch.client_name) throw new Error("Client name is required.");
@@ -666,6 +694,15 @@
       bkash_number: cleanText(profile.bkash_number, 20),
       nagad_number: cleanText(profile.nagad_number, 20),
     };
+    clean.payoneer_email = validateEmail(clean.payoneer_email, false);
+    clean.wise_email = validateEmail(clean.wise_email, false);
+    ["bkash_number", "nagad_number"].forEach(function (k) {
+      if (clean[k] && !/^01[3-9]\d{8}$/.test(clean[k].replace(/[\s-]/g, "")))
+        throw new Error("Enter a valid Bangladeshi mobile number (01XXXXXXXXX).");
+      clean[k] = clean[k].replace(/[\s-]/g, "");
+    });
+    if (clean.bank_account && !/^[0-9A-Za-z -]{4,60}$/.test(clean.bank_account))
+      throw new Error("Bank account number looks invalid.");
     if (DEMO) {
       var existing = lsGet(LS.profile, {}) || {};
       var merged = Object.assign({}, existing, clean);
@@ -872,6 +909,7 @@
     signInWithGoogle: signInWithGoogle,
     signOut: signOut,
     resetPassword: resetPassword,
+    updatePassword: updatePassword,
     onAuthChange: onAuthChange,
     listInvoices: listInvoices,
     createInvoice: createInvoice,
