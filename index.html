@@ -325,12 +325,47 @@
        (1232 - 2*20 gap) / 3 = 397px per card at full width,
        (976 - 40) / 3 = 312px at 1024px viewport. No cut-off. */
     #pricing{width:100%;max-width:80rem;margin-inline:auto;padding-left:2rem;padding-right:2rem;box-sizing:border-box}
-    .pricing-track{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1.25rem;overflow:visible;cursor:default;padding-left:0!important;padding-right:0!important;scroll-snap-type:none;width:100%;max-width:1180px;margin-inline:auto;box-sizing:border-box}
+    .pricing-track{display:grid!important;grid-template-columns:repeat(3,minmax(0,1fr));gap:1.25rem;overflow:visible!important;cursor:default;padding-left:0!important;padding-right:0!important;scroll-snap-type:none;width:100%;max-width:1180px;margin-inline:auto;box-sizing:border-box}
     .plan-card{width:auto!important;max-width:none!important;min-width:0;opacity:1;transform:none;box-sizing:border-box}
     .plan-card>div:last-child{min-width:0;overflow-wrap:break-word}
     .plan-card:hover,.plan-card:not(.is-active):hover{transform:translateY(-4px);opacity:1}
     .plan-dot{display:none}
   }
+
+  /* ===== Auth: diagonal sliding panel (reference Reel style, PayBridge green) ===== */
+  #auth-card{position:relative;overflow:hidden;background:#07231A;color:#FAF6EE;border:2px solid #16A34A;border-radius:1.4rem;box-shadow:0 0 34px rgba(22,163,74,.55),0 30px 70px -30px rgba(0,0,0,.8);width:100%;max-width:820px;min-height:560px;max-height:94vh;overflow-y:auto;padding:2.4rem 54% 2.2rem 3rem;transition:padding .7s cubic-bezier(.65,0,.25,1)}
+  #auth-card.mode-signup{padding:2.4rem 3rem 2.2rem 54%}
+  #auth-panel{position:absolute;top:0;right:0;width:58%;height:100%;background:linear-gradient(135deg,#22C55E,#0E7A4D 55%,#0B3D2E);clip-path:polygon(38% 0,100% 0,100% 100%,0 100%);transition:transform .7s cubic-bezier(.65,0,.25,1),clip-path .7s cubic-bezier(.65,0,.25,1);display:flex;align-items:center;justify-content:flex-end;padding-right:9%;pointer-events:none}
+  #auth-card.mode-signup #auth-panel{transform:translateX(-72%);clip-path:polygon(0 0,62% 0,100% 100%,0 100%);justify-content:flex-start;padding-right:0;padding-left:9%}
+  #auth-panel-text{font-weight:900;font-size:1.9rem;line-height:1.15;letter-spacing:.01em;text-align:right;color:#fff;text-transform:uppercase}
+  #auth-card.mode-signup #auth-panel-text{text-align:left}
+  #auth-card .auth-inner{position:relative;z-index:2}
+  #auth-title{color:#FAF6EE}
+  #auth-subtitle{color:#A7C4B2!important}
+  #auth-card label{color:#8FB79E!important}
+  #auth-card .field{background:transparent!important;border:0!important;border-bottom:2px solid rgba(167,232,197,.45)!important;border-radius:0!important;color:#FAF6EE!important;padding:.65rem .1rem!important;box-shadow:none!important}
+  #auth-card .field::placeholder{color:#6E8F7C}
+  #auth-card .field:focus{border-bottom-color:#4ADE80!important;box-shadow:0 12px 18px -14px rgba(74,222,128,.8)!important}
+  #auth-submit{border-radius:999px!important;background:linear-gradient(90deg,#16A34A,#22C55E)!important;box-shadow:0 12px 26px -10px rgba(34,197,94,.75)}
+  #auth-google{border-radius:999px!important;background:rgba(250,246,238,.08)!important;color:#FAF6EE!important;border:1px solid rgba(167,232,197,.4)}
+  #auth-google:hover{background:rgba(250,246,238,.16)!important}
+  #auth-close{position:absolute;top:1rem;right:1rem;z-index:5;background:rgba(7,35,26,.45)!important;color:#FAF6EE!important}
+  #auth-card.mode-signup #auth-close{right:auto;left:1rem}
+  #auth-tabs{background:transparent!important;border:0!important;padding:0!important;gap:.5rem}
+  #auth-tabs button{border-radius:999px!important;border:1px solid rgba(167,232,197,.45);color:#C9E8D4;background:transparent}
+  #auth-tabs button.auth-tab-on{background:#FAF6EE;color:#0B3D2E;border-color:#FAF6EE}
+  #auth-forgot{color:#4ADE80!important}
+  #auth-card .auth-privacy{color:#8FB79E!important}
+  #auth-card .auth-privacy a{color:#C9E8D4!important}
+  #auth-error{background:rgba(159,18,57,.25)!important;border-color:rgba(253,164,175,.5)!important;color:#FDA4AF!important}
+  @media (max-width:700px){
+    #auth-card{min-height:0;padding:9.5rem 1.4rem 1.6rem!important;max-height:94vh}
+    #auth-panel{width:100%;height:8.2rem;clip-path:polygon(0 0,100% 0,100% 62%,0 100%);justify-content:center;padding:0 1rem 1.6rem;transform:none!important}
+    #auth-card.mode-signup #auth-panel{clip-path:polygon(0 0,100% 0,100% 100%,0 62%)}
+    #auth-panel-text{font-size:1.45rem;text-align:center!important}
+    #auth-close{top:.7rem;right:.7rem;left:auto!important}
+  }
+  @media (prefers-reduced-motion:reduce){#auth-card,#auth-panel{transition:none}}
 </style>
 <link rel="stylesheet" href="app-shell.css" />
 </head>
@@ -731,8 +766,9 @@
 
 <!-- ===================== AUTH MODAL ===================== -->
 <div id="auth-modal" class="hidden fixed inset-0 z-50 items-center justify-center p-4 bg-[#0B3D2E]/60 backdrop-blur-md" role="dialog" aria-modal="true" aria-labelledby="auth-title">
-  <div class="relative w-full max-w-md bg-white border border-[#E6DCC8] rounded-[1.9rem] p-5 sm:p-9 shadow-card max-h-[92vh] overflow-y-auto">
-    <div class="absolute -top-24 left-1/2 -translate-x-1/2 w-56 sm:w-72 h-48 bg-[#BBF7D0]/60 blur-3xl rounded-full pointer-events-none" aria-hidden="true"></div>
+  <div id="auth-card">
+    <div id="auth-panel" aria-hidden="true"><div id="auth-panel-text">Welcome<br>back!</div></div>
+    <div class="auth-inner">
     <div class="relative flex items-start justify-between gap-4">
       <div>
         <img src="logo.png" alt="PayBridge Global logo" class="w-11 h-11 object-cover rounded-xl ring-1 ring-[#E6DCC8] shadow-sm" />
@@ -746,7 +782,7 @@
       <strong>Demo Mode:</strong> any email works — your demo account and data stay in this browser only.
     </div>
 
-    <div class="relative mt-7 grid grid-cols-2 rounded-2xl bg-[#F3EDE0] border border-[#E6DCC8] p-1.5 text-sm font-bold">
+    <div id="auth-tabs" class="relative mt-7 grid grid-cols-2 rounded-2xl bg-[#F3EDE0] border border-[#E6DCC8] p-1.5 text-sm font-bold">
       <button id="tab-login" class="py-2.5 rounded-lg bg-[#0B3D2E] text-white">Log in</button>
       <button id="tab-signup" class="py-2.5 rounded-lg text-[#3D4F45]">Sign up</button>
     </div>
@@ -781,7 +817,8 @@
       <svg width="18" height="18" viewBox="0 0 48 48" aria-hidden="true"><path fill="#FFC107" d="M43.6 20.1H42V20H24v8h11.3C33.7 32.7 29.2 36 24 36c-6.6 0-12-5.4-12-12s5.4-12 12-12c3.1 0 5.8 1.2 8 3l5.7-5.7C34.3 6.1 29.3 4 24 4 13 4 4 13 4 24s9 20 20 20 20-9 20-20c0-1.3-.1-2.6-.4-3.9z"/><path fill="#FF3D00" d="m6.3 14.7 6.6 4.8C14.7 15.1 19 12 24 12c3.1 0 5.8 1.2 8 3l5.7-5.7C34.3 6.1 29.3 4 24 4 16.3 4 9.7 8.3 6.3 14.7z"/><path fill="#4CAF50" d="M24 44c5.2 0 9.9-2 13.4-5.2l-6.2-5.2C29.2 35.1 26.7 36 24 36c-5.2 0-9.6-3.3-11.3-8l-6.5 5C9.5 39.6 16.2 44 24 44z"/><path fill="#1976D2" d="M43.6 20.1H42V20H24v8h11.3c-.8 2.2-2.2 4.2-4.1 5.6l6.2 5.2C36.9 39.2 44 34 44 24c0-1.3-.1-2.6-.4-3.9z"/></svg>
       Continue with Google
     </button>
-    <p class="relative mt-6 text-xs text-[#5F7166] text-center">By continuing you agree to our <a href="privacy.html" class="text-[#3D4F45] underline underline-offset-2 hover:text-[#16A34A]">Privacy Policy</a>.</p>
+    <p class="auth-privacy relative mt-6 text-xs text-[#5F7166] text-center">By continuing you agree to our <a href="privacy.html" class="text-[#3D4F45] underline underline-offset-2 hover:text-[#16A34A]">Privacy Policy</a>.</p>
+    </div>
   </div>
 </div>
 
@@ -874,8 +911,11 @@
   function setMode(next) {
     mode = next;
     var isLogin = mode === "login";
-    tabLogin.className = "py-2.5 rounded-lg " + (isLogin ? "bg-[#0B3D2E] text-white" : "text-[#3D4F45]");
-    tabSignup.className = "py-2.5 rounded-lg " + (!isLogin ? "bg-[#0B3D2E] text-white" : "text-[#3D4F45]");
+    tabLogin.className = "py-2.5 " + (isLogin ? "auth-tab-on" : "");
+    tabSignup.className = "py-2.5 " + (!isLogin ? "auth-tab-on" : "");
+    document.getElementById("auth-card").classList.toggle("mode-signup", !isLogin);
+    document.getElementById("auth-panel-text").innerHTML = isLogin ? "Welcome<br>back!" : "Welcome!";
+    document.getElementById("auth-title").textContent = isLogin ? "Login" : "Register";
     document.getElementById("field-name").classList.toggle("hidden", isLogin);
     document.getElementById("auth-submit").textContent = isLogin ? "Log in" : "Create free account";
     document.getElementById("auth-subtitle").textContent = isLogin
@@ -1060,6 +1100,10 @@
   function goTo(i, animate) {
     var card = cards[i];
     if (!card) return;
+    /* Desktop (>=1024px): all three cards sit in a grid, fully visible.
+       Never scroll the track here — scrolling to centre the Pro card is
+       what clipped the Free card's left edge on wide screens. */
+    if (window.innerWidth >= 1024) { track.scrollLeft = 0; setActive(i); return; }
     var left = card.offsetLeft - (track.clientWidth - card.clientWidth) / 2;
     track.scrollTo({ left: left, behavior: animate && !reduceMotion ? "smooth" : "auto" });
     setActive(i);
@@ -1092,6 +1136,7 @@
   /* Mouse drag to move cards left/right (desktop); touch swipe unchanged */
   var dragging=false,dragMoved=false,startX=0,startScroll=0;
   track.addEventListener("pointerdown",function(e){
+    if(window.innerWidth>=1024) return; /* desktop grid: no drag-scroll */
     if(e.pointerType!=="mouse"||e.button!==0) return;
     dragging=true;dragMoved=false;startX=e.clientX;startScroll=track.scrollLeft;
     track.classList.add("is-dragging");
@@ -1112,6 +1157,7 @@
     if(dragMoved){e.preventDefault();e.stopPropagation();}
   },true);
   track.addEventListener("wheel",function(e){
+    if(window.innerWidth>=1024) return; /* desktop grid: no wheel-scroll */
     if(Math.abs(e.deltaX)>Math.abs(e.deltaY)){
       e.preventDefault();track.scrollLeft+=e.deltaX;
     }
