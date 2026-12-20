@@ -339,23 +339,23 @@
   #auth-card.mode-signup #auth-panel{transform:translateX(-100%);clip-path:polygon(0 0,74% 0,100% 100%,0 100%);justify-content:flex-start;padding-right:0;padding-left:2.6rem}
   #auth-panel-text{font-weight:900;font-size:2rem;line-height:1.15;letter-spacing:.01em;text-align:right;color:#fff;text-transform:uppercase;white-space:nowrap}
   #auth-card.mode-signup #auth-panel-text{text-align:left}
-  #auth-card .auth-inner{position:relative;z-index:2;width:53%;box-sizing:border-box;padding:1.9rem 2.6rem 1.7rem;transition:transform .7s cubic-bezier(.65,0,.25,1)}
+  #auth-card .auth-inner{position:relative;z-index:2;width:53%;box-sizing:border-box;padding:1.35rem 2.6rem 1.15rem;transition:transform .7s cubic-bezier(.65,0,.25,1)}
   #auth-card.mode-signup .auth-inner{transform:translateX(88.68%)}
-  #auth-card .auth-inner img{width:2.5rem;height:2.5rem}
-  #auth-title{margin-top:.8rem;font-size:1.55rem;white-space:nowrap}
+  #auth-card .auth-inner img{width:2.15rem;height:2.15rem}
+  #auth-title{margin-top:.5rem;font-size:1.4rem;white-space:nowrap}
   #auth-subtitle{white-space:nowrap}
-  #auth-tabs{margin-top:1.15rem}
-  #auth-tabs button{white-space:nowrap;padding:.65rem .5rem}
-  #auth-form{margin-top:1.15rem}
-  #auth-form>*+*{margin-top:.85rem}
-  #auth-submit,#auth-google{white-space:nowrap;padding-top:.85rem;padding-bottom:.85rem}
-  #auth-card .auth-divider{margin-top:1rem;margin-bottom:1rem}
-  #auth-card .auth-privacy{margin-top:1rem}
+  #auth-tabs{margin-top:.85rem}
+  #auth-tabs button{white-space:nowrap;padding:.55rem .5rem}
+  #auth-form{margin-top:.85rem}
+  #auth-form>*+*{margin-top:.62rem}
+  #auth-submit,#auth-google{white-space:nowrap;padding-top:.7rem;padding-bottom:.7rem}
+  #auth-card .auth-divider{margin-top:.68rem;margin-bottom:.68rem}
+  #auth-card .auth-privacy{margin-top:.68rem;font-size:.72rem}
   #auth-pw-toggle{color:#A7C4B2!important;background:transparent!important;white-space:nowrap}
   #auth-title{color:#FAF6EE}
   #auth-subtitle{color:#A7C4B2!important}
   #auth-card label{color:#8FB79E!important}
-  #auth-card .field{background:transparent!important;border:0!important;border-bottom:2px solid rgba(167,232,197,.45)!important;border-radius:0!important;color:#FAF6EE!important;padding:.65rem .1rem!important;box-shadow:none!important}
+  #auth-card .field{background:transparent!important;border:0!important;border-bottom:2px solid rgba(167,232,197,.45)!important;border-radius:0!important;color:#FAF6EE!important;padding:.5rem .1rem!important;box-shadow:none!important}
   #auth-card .field::placeholder{color:#6E8F7C}
   #auth-card .field:focus{border-bottom-color:#4ADE80!important;box-shadow:0 12px 18px -14px rgba(74,222,128,.8)!important}
   #auth-submit{border-radius:999px!important;background:linear-gradient(90deg,#16A34A,#22C55E)!important;box-shadow:0 12px 26px -10px rgba(34,197,94,.75)}
@@ -388,6 +388,25 @@
     #auth-card .auth-divider{margin-top:.7rem;margin-bottom:.7rem}
     #auth-card .auth-privacy{margin-top:.7rem;font-size:.68rem}
     #auth-close{top:.6rem;right:.6rem;left:auto!important}
+  }
+  @media (max-height:740px){
+    #auth-card .auth-inner{padding-top:1rem;padding-bottom:.9rem}
+    #auth-card .auth-inner img{width:1.85rem;height:1.85rem}
+    #auth-title{margin-top:.35rem;font-size:1.28rem}
+    #auth-subtitle{font-size:.8rem}
+    #auth-tabs{margin-top:.6rem}
+    #auth-tabs button{padding-top:.48rem;padding-bottom:.48rem}
+    #auth-form{margin-top:.6rem}
+    #auth-form>*+*{margin-top:.48rem}
+    #auth-card .field{padding-top:.42rem!important;padding-bottom:.42rem!important}
+    #auth-submit,#auth-google{padding-top:.6rem;padding-bottom:.6rem}
+    #auth-card .auth-divider{margin-top:.5rem;margin-bottom:.5rem}
+    #auth-card .auth-privacy{margin-top:.5rem}
+  }
+  @media (max-width:700px) and (max-height:820px){
+    #auth-panel{height:5.2rem;padding-bottom:1rem}
+    #auth-panel-text{font-size:1.15rem}
+    #auth-card .auth-inner{padding:5.65rem 1.25rem .85rem}
   }
   @media (prefers-reduced-motion:reduce){#auth-card,#auth-panel{transition:none}}
 </style>
