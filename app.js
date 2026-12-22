@@ -823,57 +823,58 @@
   /** Shared invoice document markup (used by dashboard preview + public page). */
   function invoiceDocumentHTML(inv, issuerName) {
     var statusStyles = {
-      pending: "background:#fef3c7;color:#92400e",
-      paid: "background:#d1fae5;color:#065f46",
-      withdrawn: "background:#e0e7ff;color:#3730a3",
-      overdue: "background:#ffe4e6;color:#9f1239",
+      pending: "background:#FEF3C7;color:#92400E",
+      paid: "background:#DCFCE7;color:#166534",
+      withdrawn: "background:#E7EFE9;color:#0E4D39",
+      overdue: "background:#FFE4E6;color:#9F1239",
     };
     var status = displayStatus(inv);
     var bdt = toBDT(inv.amount, inv.currency);
     return (
-      '<div style="background:#ffffff;color:#0f172a;font-family:Inter,system-ui,sans-serif;padding:clamp(18px,5vw,40px);border-radius:16px;max-width:760px;width:100%;box-sizing:border-box;margin:0 auto;overflow-wrap:anywhere">' +
-      '<div style="display:flex;justify-content:space-between;align-items:flex-start;flex-wrap:wrap;gap:16px;border-bottom:3px solid #059669;padding-bottom:20px">' +
-      '<div><div style="font-size:26px;font-weight:800;color:#0B3D2E">PayBridge <span style="color:#059669">Global</span></div>' +
-      '<div style="color:#64748b;font-size:13px;margin-top:2px">Global payments for Bangladeshi freelancers &amp; agencies</div></div>' +
+      '<div style="background:#ffffff;color:#0B3D2E;font-family:Inter,system-ui,sans-serif;padding:clamp(18px,5vw,40px);border-radius:16px;max-width:760px;width:100%;box-sizing:border-box;margin:0 auto;overflow-wrap:anywhere">' +
+      '<div style="display:flex;justify-content:space-between;align-items:flex-start;flex-wrap:wrap;gap:16px;border-bottom:3px solid #16A34A;padding-bottom:20px">' +
+      '<div style="display:flex;align-items:center;gap:12px"><img src="logo.png" alt="" style="width:44px;height:44px;object-fit:cover;border-radius:12px;border:1px solid #E6DCC8">' +
+      '<div><div style="font-size:26px;font-weight:800;color:#0B3D2E">PayBridge <span style="color:#16A34A">Global</span></div>' +
+      '<div style="color:#5F7166;font-size:13px;margin-top:2px">Global payments for Bangladeshi freelancers &amp; agencies</div></div></div>' +
       '<div style="text-align:right"><div style="font-size:22px;font-weight:800;letter-spacing:.04em">INVOICE</div>' +
-      '<div style="color:#64748b;font-size:13px">' + esc(inv.invoice_number || "") + "</div>" +
+      '<div style="color:#5F7166;font-size:13px">' + esc(inv.invoice_number || "") + "</div>" +
       '<span style="display:inline-block;margin-top:8px;padding:3px 12px;border-radius:999px;font-size:12px;font-weight:700;text-transform:uppercase;' +
       (statusStyles[status] || statusStyles.pending) + '">' + esc(status) + "</span></div></div>" +
 
       '<div style="display:flex;justify-content:space-between;flex-wrap:wrap;gap:20px;margin-top:24px">' +
-      '<div><div style="font-size:11px;font-weight:700;letter-spacing:.12em;color:#94a3b8">BILLED TO</div>' +
+      '<div><div style="font-size:11px;font-weight:700;letter-spacing:.12em;color:#8A9A8F">BILLED TO</div>' +
       '<div style="font-weight:700;margin-top:4px">' + esc(inv.client_name || "") + "</div>" +
-      '<div style="color:#64748b;font-size:14px">' + esc(inv.client_email || "") + "</div></div>" +
-      '<div style="text-align:right"><div style="font-size:11px;font-weight:700;letter-spacing:.12em;color:#94a3b8">FROM</div>' +
+      '<div style="color:#5F7166;font-size:14px">' + esc(inv.client_email || "") + "</div></div>" +
+      '<div style="text-align:right"><div style="font-size:11px;font-weight:700;letter-spacing:.12em;color:#8A9A8F">FROM</div>' +
       '<div style="font-weight:700;margin-top:4px">' + esc(issuerName || inv.issuer_name || "PayBridge Global user") + "</div>" +
-      '<div style="color:#64748b;font-size:14px">Issued: ' + esc(formatDate(inv.created_at)) + "</div>" +
-      '<div style="color:#64748b;font-size:14px">Due: ' + esc(formatDate(inv.due_date)) + "</div></div></div>" +
+      '<div style="color:#5F7166;font-size:14px">Issued: ' + esc(formatDate(inv.created_at)) + "</div>" +
+      '<div style="color:#5F7166;font-size:14px">Due: ' + esc(formatDate(inv.due_date)) + "</div></div></div>" +
 
       '<table style="width:100%;border-collapse:collapse;margin-top:28px;font-size:14px">' +
       '<thead><tr style="background:#0B3D2E;color:#fff;text-align:left">' +
       '<th style="padding:12px 14px;border-radius:8px 0 0 8px">Description</th>' +
       '<th style="padding:12px 14px;text-align:right;border-radius:0 8px 8px 0">Amount</th></tr></thead>' +
-      '<tbody><tr style="border-bottom:1px solid #e2e8f0">' +
+      '<tbody><tr style="border-bottom:1px solid #E6DCC8">' +
       '<td style="padding:14px;white-space:pre-wrap">' + esc(inv.description || "") + "</td>" +
       '<td style="padding:14px;text-align:right;font-weight:600;white-space:nowrap">' +
       esc(formatMoney(inv.amount, inv.currency)) + "</td></tr></tbody></table>" +
 
       '<div style="display:flex;justify-content:flex-end;margin-top:18px"><div style="text-align:right">' +
-      '<div style="color:#64748b;font-size:13px">Total due</div>' +
+      '<div style="color:#5F7166;font-size:13px">Total due</div>' +
       '<div style="font-size:28px;font-weight:800;color:#0B3D2E">' + esc(formatMoney(inv.amount, inv.currency)) + "</div>" +
       (inv.currency !== "BDT"
-        ? '<div style="color:#64748b;font-size:13px">≈ ' + esc(formatBDT(bdt)) + " at today's rate (indicative)</div>"
+        ? '<div style="color:#5F7166;font-size:13px">≈ ' + esc(formatBDT(bdt)) + " at today's rate (indicative)</div>"
         : "") +
       "</div></div>" +
 
       (inv.payment_instructions
-        ? '<div style="margin-top:28px;background:#f0fdf4;border:1px solid #bbf7d0;border-radius:12px;padding:18px">' +
-          '<div style="font-size:11px;font-weight:700;letter-spacing:.12em;color:#047857">PAYMENT INSTRUCTIONS</div>' +
+        ? '<div style="margin-top:28px;background:#F0FDF4;border:1px solid #BBF7D0;border-radius:12px;padding:18px">' +
+          '<div style="font-size:11px;font-weight:700;letter-spacing:.12em;color:#15803D">PAYMENT INSTRUCTIONS</div>' +
           '<div style="margin-top:8px;font-size:14px;white-space:pre-wrap;line-height:1.6">' +
           esc(inv.payment_instructions) + "</div></div>"
         : "") +
 
-      '<div style="margin-top:32px;padding-top:16px;border-top:1px solid #e2e8f0;color:#94a3b8;font-size:12px;text-align:center">' +
+      '<div style="margin-top:32px;padding-top:16px;border-top:1px solid #E6DCC8;color:#8A9A8F;font-size:12px;text-align:center">' +
       "Generated with PayBridge Global · Please include the invoice number " +
       esc(inv.invoice_number || "") + " as your payment reference. Thank you for your business." +
       "</div></div>"

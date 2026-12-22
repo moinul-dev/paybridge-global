@@ -3,6 +3,14 @@
    Dashboard: items jump to sections; active item follows scroll. */
 (function () {
   "use strict";
+  var header = document.querySelector("header");
+  if (header) {
+    var onScroll = function () {
+      header.classList.toggle("pb-scrolled", window.scrollY > 8);
+    };
+    window.addEventListener("scroll", onScroll, { passive: true });
+    onScroll();
+  }
   var nav = document.querySelector(".pb-bottomnav");
   if (!nav) return;
   var items = Array.prototype.slice.call(nav.querySelectorAll("[data-pb-nav]"));
