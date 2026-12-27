@@ -77,9 +77,9 @@ Keys বসালেই Demo Mode বন্ধ হয়ে আসল ডেট�
    - তৈরি হওয়া **Client ID** ও **Client Secret** কপি করুন।
 4. Supabase-এর Google provider পেজে Client ID ও Secret বসিয়ে **Save** করুন।
 5. **Authentication → URL Configuration**-এ যান:
-   - **Site URL:** আপনার লাইভ সাইটের ঠিকানা (যেমন `https://paybridge-global.pages.dev`)
+   - **Site URL:** আপনার লাইভ সাইটের ঠিকানা (যেমন `https://paybridge.moinulstudio.xyz`)
    - **Redirect URLs:** যোগ করুন
-     - `https://paybridge-global.pages.dev/dashboard.html`
+     - `https://paybridge.moinulstudio.xyz/dashboard.html`
      - লোকাল টেস্টের জন্য `http://localhost:3000/dashboard.html` (আপনার পোর্ট অনুযায়ী বদলান)
 
 > ইমেইল কনফার্মেশন বন্ধ করতে চাইলে: **Authentication → Providers → Email** →
@@ -108,7 +108,7 @@ git push -u origin main
    - **Build command:** *(খালি রাখুন — কোনো বিল্ড লাগবে না)*
    - **Build output directory:** `/` (রুট)
 4. **Save and Deploy** চাপুন। ১ মিনিটের মধ্যে সাইট লাইভ হয়ে যাবে, যেমন:
-   `https://paybridge-global.pages.dev`
+   `https://paybridge.moinulstudio.xyz`
 5. এরপর Supabase-এর **Authentication → URL Configuration**-এ এই আসল URL-টা বসাতে ভুলবেন না (ধাপ ৩-এর ৫ নম্বর পয়েন্ট)।
 6. ভবিষ্যতে কোড বদলে GitHub-এ `git push` করলেই Cloudflare অটোমেটিক নতুন ভার্সন ডিপ্লয় করে দেবে।
 
