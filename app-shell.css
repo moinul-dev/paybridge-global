@@ -8,8 +8,8 @@
 .float-slow{display:none!important}
 div[aria-hidden="true"][class*="blur-"]{display:none!important}
 .animate-ping{animation:none!important;opacity:.35}
-.glass{box-shadow:0 1px 2px rgba(11,61,46,.05),0 10px 28px -22px rgba(11,61,46,.35)!important}
-html.dark .glass{box-shadow:0 1px 2px rgba(0,0,0,.35)!important}
+.ledger-card{box-shadow:0 1px 2px rgba(11,61,46,.05),0 10px 28px -22px rgba(11,61,46,.35)!important}
+html.dark .ledger-card{box-shadow:0 1px 2px rgba(0,0,0,.35)!important}
 .btn-primary{box-shadow:none!important}
 .btn-primary:hover{transform:none!important}
 .card-hover:hover{transform:none!important}
@@ -18,10 +18,10 @@ html.dark .grad-text{-webkit-text-fill-color:#4ADE80;color:#4ADE80!important}
 .fade-up,.fade-up-2{animation-duration:.45s!important}
 
 /* ---- One card / radius language ---- */
-section.glass,article.glass,details.glass{border-radius:20px!important}
+section.ledger-card,article.ledger-card,details.ledger-card{border-radius:20px!important}
 .field{border-radius:14px!important}
 
-/* ---- App bar: fixed in place while scrolling, transparent glass ----
+/* ---- App bar: fixed in place while scrolling, transparent ledger-card ----
    overflow-x:clip (not hidden) keeps position:sticky working. */
 html,body{overflow-x:clip!important}
 header{
@@ -30,12 +30,12 @@ header{
   backdrop-filter:saturate(1.5) blur(18px);-webkit-backdrop-filter:saturate(1.5) blur(18px);
 }
 header>div{padding-top:0!important}
-header>div>div,header>div.glass{
+header>div>div,header>div.ledger-card{
   border-radius:0!important;border-left:0!important;border-right:0!important;border-top:0!important;
   border-bottom:1px solid rgba(230,220,200,.65)!important;box-shadow:none!important;
   background:rgba(250,246,238,.55)!important;
 }
-html.dark header>div>div,html.dark header>div.glass{
+html.dark header>div>div,html.dark header>div.ledger-card{
   background:rgba(10,31,24,.55)!important;border-bottom-color:rgba(35,68,52,.7)!important;
 }
 /* anchor targets land below the stuck app bar */
@@ -105,7 +105,7 @@ body{text-rendering:optimizeLegibility}
 .pb-skip:focus{top:12px;color:#FAF6EE}
 
 /* Richer, calmer surfaces + gentle micro-interactions */
-.glass{box-shadow:0 1px 2px rgba(11,61,46,.04),0 16px 36px -24px rgba(11,61,46,.28)!important}
+.ledger-card{box-shadow:0 1px 2px rgba(11,61,46,.04),0 16px 36px -24px rgba(11,61,46,.28)!important}
 .btn-primary{box-shadow:0 12px 26px -14px rgba(11,61,46,.55)!important;transition:transform .18s ease,box-shadow .18s ease,background .18s ease}
 .btn-primary:hover{transform:translateY(-1px)!important;box-shadow:0 18px 34px -16px rgba(11,61,46,.6)!important}
 .btn-primary:active{transform:translateY(0) scale(.99)!important}
@@ -123,9 +123,9 @@ html.dark .field:hover{border-color:#2F7A4D}
 }
 
 /* App bar gains a soft shadow once the page scrolls (app-shell.js) */
-header>div>div,header>div.glass{transition:box-shadow .25s ease,background-color .25s ease}
-header.pb-scrolled>div>div,header.pb-scrolled>div.glass{box-shadow:0 14px 34px -22px rgba(11,61,46,.4)!important}
-html.dark header.pb-scrolled>div>div,html.dark header.pb-scrolled>div.glass{box-shadow:0 14px 34px -20px rgba(0,0,0,.85)!important}
+header>div>div,header>div.ledger-card{transition:box-shadow .25s ease,background-color .25s ease}
+header.pb-scrolled>div>div,header.pb-scrolled>div.ledger-card{box-shadow:0 14px 34px -22px rgba(11,61,46,.4)!important}
+html.dark header.pb-scrolled>div>div,html.dark header.pb-scrolled>div.ledger-card{box-shadow:0 14px 34px -20px rgba(0,0,0,.85)!important}
 
 /* Tone down the fixed decorative colour wash (dashboard/invoice/privacy)
    so every page sits on the same calm cream / deep-green ground. */
@@ -209,7 +209,75 @@ html.dark .pb-preview-row{background:#12291F;border-color:#234434}
 select.field{padding-right:2.3rem}
 
 /* Small-screen text wrapping fixes */
-#rate-badge{white-space:nowrap}
+#rate-tag{white-space:nowrap}
 @media (max-width:480px){
   #estimator h2{font-size:1.05rem}
 }
+
+/* ============================================================
+   PayBridge redesign 2026-12-28 — neo-bank ledger.
+   Cream ruled paper, deep-green ink, Fraunces display,
+   IBM Plex Mono numerals. Logo file untouched (resize only).
+   ============================================================ */
+:root{--pb-paper:#FAF6EE;--pb-ink:#0B3D2E;--pb-line:#D8CBAE;--pb-accent:#15803D}
+body{background-color:var(--pb-paper)}
+html.dark body{background-color:#0A1F18}
+h1,h2{font-family:"Fraunces",Georgia,serif!important;font-weight:900;letter-spacing:-.01em}
+h3{letter-spacing:-.01em}
+.tnum,.amt,.bdt,.price,dd{font-family:"IBM Plex Mono",ui-monospace,monospace;font-variant-numeric:tabular-nums}
+header{backdrop-filter:none!important;-webkit-backdrop-filter:none!important}
+header>div>div,header>div.ledger-card{background:var(--pb-paper)!important;border-bottom:3px double var(--pb-ink)!important;box-shadow:none!important}
+html.dark header>div>div,html.dark header>div.ledger-card{background:#0A1F18!important;border-bottom-color:#A7E8C5!important}
+header.pb-scrolled>div>div{box-shadow:none!important}
+.ledger-card{background:#FFFEFA;border:1px solid var(--pb-line);border-radius:6px!important;box-shadow:none!important}
+html.dark .ledger-card{background:#12291F;border-color:#234434}
+article.ledger-card,details.ledger-card{border-top:3px solid var(--pb-ink)}
+html.dark article.ledger-card,html.dark details.ledger-card{border-top-color:#A7E8C5}
+.card-hover:hover{transform:none!important;border-color:var(--pb-ink);box-shadow:5px 5px 0 rgba(11,61,46,.16)!important}
+html.dark .card-hover:hover{border-color:#A7E8C5;box-shadow:5px 5px 0 rgba(0,0,0,.4)!important}
+.btn-primary{background:var(--pb-ink)!important;color:#FAF6EE!important;border-radius:6px!important;box-shadow:3px 3px 0 #C9BFA3!important}
+.btn-primary:hover{transform:none!important;background:#14532D!important;box-shadow:4px 4px 0 #C9BFA3!important}
+html.dark .btn-primary{background:#A7E8C5!important;color:#0A1F18!important;box-shadow:3px 3px 0 #234434!important}
+.btn-ghost{border-radius:6px!important}
+.field{border-radius:6px!important;border-color:var(--pb-line)}
+/* hero: left-aligned ledger opening page with ruled lines */
+.hero-screen{background-image:linear-gradient(rgba(11,61,46,.055) 1px,transparent 1px);background-size:100% 36px}
+html.dark .hero-screen{background-image:linear-gradient(rgba(167,232,197,.05) 1px,transparent 1px)}
+.hero-screen .fade-up{text-align:left}
+.hero-screen h1{max-width:12ch}
+.hero-screen p{margin-left:0!important}
+.hero-ctas{justify-content:flex-start!important}
+.hero-stats{margin-left:0!important;border-radius:6px!important;text-align:left}
+.hero-stats>div{text-align:left!important}
+.pb-preview{margin-left:0}
+.pb-preview-frame{border-radius:6px!important;box-shadow:8px 8px 0 rgba(11,61,46,.14)!important;border-color:var(--pb-line)}
+.pb-preview-body{background:#FFFEFA}
+html.dark .pb-preview-body{background:#0F2A20}
+.pb-preview-wallet,.pb-preview-row{border-radius:4px!important}
+.pb-preview-bars span{background:#15803D;border-radius:1px}
+.pb-preview-url{border-radius:3px;font-family:"IBM Plex Mono",monospace}
+/* features numbered like ledger entries */
+#features .grid{counter-reset:entry}
+#features article{position:relative}
+#features article::before{counter-increment:entry;content:"No. " counter(entry,decimal-leading-zero);position:absolute;top:18px;right:20px;font-family:"IBM Plex Mono",monospace;font-size:11px;letter-spacing:.14em;color:#8A7B55}
+html.dark #features article::before{color:#9FB3A6}
+/* section tabs + pricing tabs: index-card tabs */
+.section-tabs{border-radius:6px!important}
+#section-tab-indicator{border-radius:4px!important}
+#pricing-tabs{border-radius:6px!important}
+#pricing-tabs .plan-tab{flex:1}
+#pricing-tab-indicator{border-radius:4px!important}
+.plan-card>div{border-radius:6px!important}
+.fee-preset{border-radius:4px!important}
+input[type=range]::-webkit-slider-runnable-track{background:#C9D8CE;border-radius:2px}
+input[type=range]::-moz-range-track{background:#C9D8CE;border-radius:2px}
+.cta-band>div{border-radius:6px!important}
+.cta-band>div::before,.cta-band>div::after{display:none}
+#auth-panel::after{display:none}
+.pb-bottomnav{backdrop-filter:none!important;-webkit-backdrop-filter:none!important;box-shadow:none;border-top:3px double var(--pb-line)}
+.pb-bottomnav a,.pb-bottomnav button{border-radius:4px}
+.pb-bottomnav .pb-fab svg{border-radius:6px;box-shadow:none}
+table{font-variant-numeric:tabular-nums}
+@media print{.hero-screen{background-image:none}}
+.hero-screen h1{max-width:17ch}
+.hero-screen .fade-up>div.flex{justify-content:flex-start!important}

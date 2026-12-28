@@ -41,7 +41,7 @@
   html{scroll-padding-top:104px}
   body{font-family:'Inter',system-ui,sans-serif;font-feature-settings:"cv11","ss01";-webkit-font-smoothing:antialiased;background:#FAF6EE;color:#0B3D2E}
   .tnum{font-variant-numeric:tabular-nums}
-  .glass{background:#FFFFFF;border:1px solid #E6DCC8;box-shadow:0 18px 40px -28px rgba(11,61,46,.35)}
+  .ledger-card{background:#FFFFFF;border:1px solid #E6DCC8;box-shadow:0 18px 40px -28px rgba(11,61,46,.35)}
   .grid-bg{background-image:linear-gradient(rgba(11,61,46,.055) 1px,transparent 1px),linear-gradient(90deg,rgba(11,61,46,.055) 1px,transparent 1px);background-size:56px 56px;mask-image:radial-gradient(ellipse 90% 70% at 50% 0%,#000 55%,transparent 100%)}
   .grad-text{background:linear-gradient(94deg,#0B3D2E 0%,#16A34A 90%);-webkit-background-clip:text;background-clip:text;color:transparent}
   .btn-primary{background:#0B3D2E;color:#FAF6EE;box-shadow:0 14px 30px -14px rgba(11,61,46,.55);transition:transform .18s ease,box-shadow .18s ease,background .18s ease}
@@ -92,11 +92,11 @@
   /* ================= Dark mode (deep green-tinted, own palette) ================= */
   html.dark{color-scheme:dark}
   html.dark body{background:#0A1F18;color:#F3EDE0}
-  html.theme-ready body,html.theme-ready .glass,html.theme-ready .field,html.theme-ready .btn-primary,html.theme-ready .btn-ghost,html.theme-ready .filter-btn,html.theme-ready .row-btn,html.theme-ready header>div>div,html.theme-ready section,html.theme-ready article,html.theme-ready details{transition:background-color .3s ease,color .3s ease,border-color .3s ease}
+  html.theme-ready body,html.theme-ready .ledger-card,html.theme-ready .field,html.theme-ready .btn-primary,html.theme-ready .btn-ghost,html.theme-ready .filter-btn,html.theme-ready .row-btn,html.theme-ready header>div>div,html.theme-ready section,html.theme-ready article,html.theme-ready details{transition:background-color .3s ease,color .3s ease,border-color .3s ease}
   .theme-toggle .icon-sun{display:none}
   html.dark .theme-toggle .icon-sun{display:block}
   html.dark .theme-toggle .icon-moon{display:none}
-  html.dark .glass{background:#12291F;border-color:#234434;box-shadow:0 18px 40px -28px rgba(0,0,0,.7)}
+  html.dark .ledger-card{background:#12291F;border-color:#234434;box-shadow:0 18px 40px -28px rgba(0,0,0,.7)}
   html.dark .grid-bg{background-image:linear-gradient(rgba(167,232,197,.055) 1px,transparent 1px),linear-gradient(90deg,rgba(167,232,197,.055) 1px,transparent 1px)}
   html.dark .grad-text{background:linear-gradient(94deg,#A7E8C5 0%,#4ADE80 90%);-webkit-background-clip:text;background-clip:text}
   html.dark .btn-primary{background:#16A34A;color:#FFFFFF;box-shadow:0 14px 30px -14px rgba(22,163,74,.55)}
@@ -209,7 +209,7 @@
 <!-- ===================== TOP BAR ===================== -->
 <header class="sticky top-0 z-40">
   <div class="mx-auto max-w-7xl px-3 sm:px-6 pt-4">
-    <div class="glass rounded-2xl shadow-card px-2.5 sm:px-6 h-16 flex items-center justify-between gap-1.5 sm:gap-3">
+    <div class="ledger-card rounded-2xl shadow-card px-2.5 sm:px-6 h-16 flex items-center justify-between gap-1.5 sm:gap-3">
       <a href="index.html" class="flex items-center gap-2 sm:gap-3 shrink-0 min-w-0" aria-label="PayBridge Global home">
         <img src="logo.png" alt="PayBridge Global logo" class="w-9 h-9 sm:w-10 sm:h-10 shrink-0 object-cover rounded-xl ring-1 ring-[#E6DCC8] shadow-sm" />
         <span class="font-extrabold text-[15px] sm:text-lg tracking-tight whitespace-nowrap">PayBridge<span class="hidden min-[480px]:inline"> <span class="text-[#16A34A]">Global</span></span></span>
@@ -238,7 +238,7 @@
         <button id="logout-btn" class="text-sm font-semibold px-3 sm:px-4 shrink-0 py-2.5 min-h-[42px] rounded-xl bg-[#F3EDE0] border border-[#E6DCC8] hover:bg-[#EDE4D0] transition whitespace-nowrap">Log out</button>
       </div>
     </div>
-    <nav class="pb-dash-chipnav lg:hidden mt-2.5 glass rounded-2xl px-1.5 sm:px-3 py-1.5 flex flex-wrap justify-center gap-0.5 sm:gap-1 text-[13px] sm:text-sm font-semibold text-[#3D4F45]" aria-label="Dashboard sections">
+    <nav class="pb-dash-chipnav lg:hidden mt-2.5 ledger-card rounded-2xl px-1.5 sm:px-3 py-1.5 flex flex-wrap justify-center gap-0.5 sm:gap-1 text-[13px] sm:text-sm font-semibold text-[#3D4F45]" aria-label="Dashboard sections">
       <a href="#wallets" class="px-2.5 sm:px-3 py-2.5 rounded-lg hover:bg-[#F3EDE0] whitespace-nowrap">Wallets</a>
       <a href="#insights" class="px-2.5 sm:px-3 py-2.5 rounded-lg hover:bg-[#F3EDE0] whitespace-nowrap">Insights</a>
       <a href="#new-invoice" class="px-2.5 sm:px-3 py-2.5 rounded-lg hover:bg-[#F3EDE0] whitespace-nowrap">New invoice</a>
@@ -283,7 +283,7 @@
   </section>
 
   <!-- ===================== INSIGHTS ===================== -->
-  <section id="insights" class="glass rounded-[1.9rem] p-5 sm:p-8 shadow-card">
+  <section id="insights" class="ledger-card rounded-[1.9rem] p-5 sm:p-8 shadow-card">
     <div class="flex flex-wrap items-center justify-between gap-3">
       <div>
         <h2 class="text-xl font-extrabold tracking-tight">Insights</h2>
@@ -326,7 +326,7 @@
   <div class="grid lg:grid-cols-5 gap-6 items-start min-w-0">
 
     <!-- ===================== INVOICE GENERATOR ===================== -->
-    <section id="new-invoice" class="lg:col-span-2 glass rounded-[1.9rem] p-5 sm:p-8 shadow-card min-w-0">
+    <section id="new-invoice" class="lg:col-span-2 ledger-card rounded-[1.9rem] p-5 sm:p-8 shadow-card min-w-0">
       <div class="flex items-center gap-3.5">
         <span class="w-11 h-11 rounded-2xl bg-gradient-to-br from-[#FEF3C7] to-[#FFFBEB] border border-[#FDE68A] grid place-items-center shrink-0">
           <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="#D97706" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 2h9l5 5v15H6z"/><path d="M14 2v6h6M9 13h6M9 17h6"/></svg>
@@ -385,7 +385,7 @@
     </section>
 
     <!-- ===================== INVOICES ===================== -->
-    <section id="invoices" class="lg:col-span-3 glass rounded-[1.9rem] p-5 sm:p-8 shadow-card min-w-0">
+    <section id="invoices" class="lg:col-span-3 ledger-card rounded-[1.9rem] p-5 sm:p-8 shadow-card min-w-0">
       <div class="flex flex-wrap items-center justify-between gap-3">
         <div>
           <h2 class="text-xl font-extrabold tracking-tight">Your invoices</h2>
@@ -418,7 +418,7 @@
   </div>
 
   <!-- ===================== LEDGER ===================== -->
-  <section id="ledger" class="glass rounded-[1.9rem] p-5 sm:p-8 shadow-card">
+  <section id="ledger" class="ledger-card rounded-[1.9rem] p-5 sm:p-8 shadow-card">
     <div class="flex flex-wrap items-center justify-between gap-4">
       <div>
         <h2 class="text-xl font-extrabold tracking-tight">Transaction &amp; payout ledger</h2>
@@ -494,7 +494,7 @@
   </section>
 
   <!-- ===================== PAYOUT SETTINGS ===================== -->
-  <section id="settings" class="glass rounded-[1.9rem] p-5 sm:p-8 shadow-card">
+  <section id="settings" class="ledger-card rounded-[1.9rem] p-5 sm:p-8 shadow-card">
     <div class="flex items-center gap-3.5">
       <span class="w-11 h-11 rounded-2xl bg-gradient-to-br from-[#E7EFE9] to-[#F0FDF4] border border-[#C9D8CE] grid place-items-center shrink-0">
         <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="#0E4D39" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3.2"/><path d="M19.4 15a1.7 1.7 0 0 0 .34 1.87l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06A1.7 1.7 0 0 0 15 19.4a1.7 1.7 0 0 0-1 1.55V21a2 2 0 1 1-4 0v-.09A1.7 1.7 0 0 0 9 19.4a1.7 1.7 0 0 0-1.87.34l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06A1.7 1.7 0 0 0 4.6 15a1.7 1.7 0 0 0-1.55-1H3a2 2 0 1 1 0-4h.09A1.7 1.7 0 0 0 4.6 9a1.7 1.7 0 0 0-.34-1.87l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06A1.7 1.7 0 0 0 9 4.6a1.7 1.7 0 0 0 1-1.55V3a2 2 0 1 1 4 0v.09a1.7 1.7 0 0 0 1 1.51 1.7 1.7 0 0 0 1.87-.34l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06A1.7 1.7 0 0 0 19.4 9c.24.6.86 1 1.51 1H21a2 2 0 1 1 0 4h-.09a1.7 1.7 0 0 0-1.51 1z"/></svg>

@@ -20,24 +20,24 @@
 </script>
 <title>PayBridge Global Bangladesh — Freelancer Wallet &amp; Invoices</title>
 <meta name="description" content="Multi-currency wallet tracker, smart client invoicing and shareable payment links for Bangladeshi freelancers, agencies and digital sellers." />
-<link rel="canonical" href="https://paybridge-global.pages.dev/" />
+<link rel="canonical" href="https://paybridge.moinulstudio.xyz/" />
 <meta name="robots" content="index, follow" />
 <meta property="og:type" content="website" />
 <meta property="og:site_name" content="PayBridge Global" />
 <meta property="og:title" content="PayBridge Global Bangladesh — Get Paid From Anywhere, Track Every Taka" />
 <meta property="og:description" content="Free multi-currency wallet tracker and smart invoicing for Bangladeshi freelancers, agencies and digital sellers." />
-<meta property="og:url" content="https://paybridge-global.pages.dev/" />
-<meta property="og:image" content="https://paybridge-global.pages.dev/og-image.png" />
+<meta property="og:url" content="https://paybridge.moinulstudio.xyz/" />
+<meta property="og:image" content="https://paybridge.moinulstudio.xyz/og-image.png" />
 <meta property="og:image:width" content="1200" />
 <meta property="og:image:height" content="630" />
 <meta property="og:image:alt" content="PayBridge Global Bangladesh — freelancer wallet and smart invoicing" />
 <meta name="twitter:card" content="summary_large_image" />
 <meta name="twitter:title" content="PayBridge Global Bangladesh — Track Every Taka" />
 <meta name="twitter:description" content="Free USD/EUR/GBP wallet tracking, client invoices and shareable payment links for Bangladeshi freelancers." />
-<meta name="twitter:image" content="https://paybridge-global.pages.dev/og-image.png" />
+<meta name="twitter:image" content="https://paybridge.moinulstudio.xyz/og-image.png" />
 <meta name="twitter:image:alt" content="PayBridge Global Bangladesh — freelancer wallet and smart invoicing" />
 <script type="application/ld+json">
-{"@context":"https://schema.org","@type":"SoftwareApplication","name":"PayBridge Global Bangladesh","applicationCategory":"FinanceApplication","operatingSystem":"Web","url":"https://paybridge-global.pages.dev/","image":"https://paybridge-global.pages.dev/og-image.png","description":"Multi-currency wallet tracker and smart invoicing for Bangladeshi freelancers, agencies and digital sellers.","offers":{"@type":"Offer","price":"0","priceCurrency":"BDT"}}
+{"@context":"https://schema.org","@type":"SoftwareApplication","name":"PayBridge Global Bangladesh","applicationCategory":"FinanceApplication","operatingSystem":"Web","url":"https://paybridge.moinulstudio.xyz/","image":"https://paybridge.moinulstudio.xyz/og-image.png","description":"Multi-currency wallet tracker and smart invoicing for Bangladeshi freelancers, agencies and digital sellers.","offers":{"@type":"Offer","price":"0","priceCurrency":"BDT"}}
 </script>
 <meta name="theme-color" content="#0B3D2E" />
 <link rel="icon" type="image/png" sizes="128x128" href="favicon.png" />
@@ -47,28 +47,28 @@
 <script>
   tailwind.config = { darkMode: 'class', theme: { extend: {
     colors: { cream:'#FAF6EE', creamdeep:'#F3EDE0', forest:{950:'#072A20',900:'#0B3D2E',800:'#0E4D39',700:'#14532D'}, leaf:'#16A34A', sandline:'#E6DCC8' },
-    fontFamily: { sans: ['Inter','system-ui','sans-serif'] },
+    fontFamily: { sans: ['Inter','system-ui','sans-serif'], serif: ['Fraunces','Georgia','serif'], mono: ['IBM Plex Mono','ui-monospace','monospace'] },
     boxShadow: { glow:'0 18px 40px -18px rgba(11,61,46,.45)', card:'0 24px 50px -28px rgba(11,61,46,.35)' },
   } } };
 </script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,900&family=IBM+Plex+Mono:wght@500;700&family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.120.0" integrity="sha384-WNkkpSDVun++lc5olg6hk3UJoG6WIndnfdfLtjOTYBJYWqroRMUETn46wGgXAmM5" crossorigin="anonymous"></script>
 <style>
   html{scroll-padding-top:96px}
   body{font-family:'Inter',system-ui,sans-serif;font-feature-settings:"cv11","ss01";-webkit-font-smoothing:antialiased;background:#FAF6EE;color:#0B3D2E}
   .tnum{font-variant-numeric:tabular-nums}
-  .glass{background:#FFFFFF;border:1px solid #E6DCC8;box-shadow:0 18px 40px -28px rgba(11,61,46,.35)}
-  .grid-bg{background-image:linear-gradient(rgba(11,61,46,.055) 1px,transparent 1px),linear-gradient(90deg,rgba(11,61,46,.055) 1px,transparent 1px);background-size:56px 56px;mask-image:radial-gradient(ellipse 90% 70% at 50% 0%,#000 55%,transparent 100%)}
-  .grad-text{background:linear-gradient(94deg,#0B3D2E 0%,#16A34A 90%);-webkit-background-clip:text;background-clip:text;color:transparent}
-  .btn-primary{background:#0B3D2E;color:#FAF6EE;box-shadow:0 14px 30px -14px rgba(11,61,46,.55);transition:transform .18s ease,box-shadow .18s ease,background .18s ease}
-  .btn-primary:hover{transform:translateY(-2px);background:#14532D;box-shadow:0 20px 38px -16px rgba(11,61,46,.6)}
+  .ledger-card{background:#FFFFFF;border:1px solid #E6DCC8;box-shadow:none}
+  .grid-bg{background-image:none;background-size:56px 56px;}
+  .grad-text{color:#15803D;font-style:italic}
+  .btn-primary{background:#0B3D2E;color:#FAF6EE;box-shadow:none;transition:transform .18s ease,box-shadow .18s ease,background .18s ease}
+  .btn-primary:hover{transform:translateY(-2px);background:#14532D;box-shadow:none}
   .btn-primary:active{transform:translateY(0)}
   .btn-ghost{transition:transform .18s ease,background .18s ease,border-color .18s ease}
   .btn-ghost:hover{transform:translateY(-2px);background:#F3EDE0;border-color:#D8CBAE}
   .card-hover{transition:transform .25s ease,border-color .25s ease,box-shadow .25s ease}
-  .card-hover:hover{transform:translateY(-5px);border-color:#BBF7D0;box-shadow:0 28px 50px -28px rgba(11,61,46,.4)}
+  .card-hover:hover{transform:translateY(-5px);border-color:#BBF7D0;box-shadow:none}
   .field{width:100%;background:#FFFFFF;border:1px solid #DDD2BA;border-radius:.9rem;padding:.8rem 1rem;color:#0B3D2E;transition:border-color .15s ease,box-shadow .15s ease;color-scheme:light}
   .field::placeholder{color:#6B7D70}
   .field:focus{outline:none;border-color:#16A34A;box-shadow:0 0 0 4px rgba(22,163,74,.16)}
@@ -92,17 +92,16 @@
   /* ================= Dark mode (deep green-tinted, own palette) ================= */
   html.dark{color-scheme:dark}
   html.dark body{background:#0A1F18;color:#F3EDE0}
-  html.theme-ready body,html.theme-ready .glass,html.theme-ready .field,html.theme-ready .btn-primary,html.theme-ready .btn-ghost,html.theme-ready .filter-btn,html.theme-ready .row-btn,html.theme-ready header>div>div,html.theme-ready section,html.theme-ready article,html.theme-ready details{transition:background-color .3s ease,color .3s ease,border-color .3s ease}
+  html.theme-ready body,html.theme-ready .ledger-card,html.theme-ready .field,html.theme-ready .btn-primary,html.theme-ready .btn-ghost,html.theme-ready .filter-btn,html.theme-ready .row-btn,html.theme-ready header>div>div,html.theme-ready section,html.theme-ready article,html.theme-ready details{transition:background-color .3s ease,color .3s ease,border-color .3s ease}
   .theme-toggle .icon-sun{display:none}
   html.dark .theme-toggle .icon-sun{display:block}
   html.dark .theme-toggle .icon-moon{display:none}
-  html.dark .glass{background:#12291F;border-color:#234434;box-shadow:0 18px 40px -28px rgba(0,0,0,.7)}
-  html.dark .grid-bg{background-image:linear-gradient(rgba(167,232,197,.055) 1px,transparent 1px),linear-gradient(90deg,rgba(167,232,197,.055) 1px,transparent 1px)}
-  html.dark .grad-text{background:linear-gradient(94deg,#A7E8C5 0%,#4ADE80 90%);-webkit-background-clip:text;background-clip:text}
-  html.dark .btn-primary{background:#16A34A;color:#FFFFFF;box-shadow:0 14px 30px -14px rgba(22,163,74,.55)}
+  html.dark .ledger-card{background:#12291F;border-color:#234434;box-shadow:none}
+  html.dark .grid-bg{background-image:none;-webkit-background-clip:text;background-clip:text}
+  html.dark .btn-primary{background:#16A34A;color:#FFFFFF;box-shadow:none}
   html.dark .btn-primary:hover{background:#22C55E}
   html.dark .btn-ghost:hover{background:#1A382A;border-color:#2A4A38}
-  html.dark .card-hover:hover{border-color:#2F7A4D;box-shadow:0 28px 50px -28px rgba(0,0,0,.75)}
+  html.dark .card-hover:hover{border-color:#2F7A4D;box-shadow:none}
   html.dark .field{background:#0F2A20;border-color:#2A4A38;color:#F3EDE0;color-scheme:dark}
   html.dark .field::placeholder{color:#7E9688}
   html.dark .field:focus{border-color:#22C55E;box-shadow:0 0 0 4px rgba(34,197,94,.22)}
@@ -110,10 +109,10 @@
   html.dark .fee-preset:hover{background:#173D2B;color:#A7E8C5;border-color:#2F7A4D}
   html.dark .nav-link:hover{color:#F3EDE0}
   html.dark .lbl{color:#9FB3A6}
-  html.dark .badge-pending{background:#3A2E12;color:#FCD34D;border-color:#6B5518}
-  html.dark .badge-paid{background:#123324;color:#86EFAC;border-color:#1F5C3D}
-  html.dark .badge-withdrawn{background:#1A3328;color:#A7E8C5;border-color:#2A4A38}
-  html.dark .badge-overdue{background:#3B1620;color:#FDA4AF;border-color:#6E2438}
+  html.dark .status-tag-pending{background:#3A2E12;color:#FCD34D;border-color:#6B5518}
+  html.dark .status-tag-paid{background:#123324;color:#86EFAC;border-color:#1F5C3D}
+  html.dark .status-tag-withdrawn{background:#1A3328;color:#A7E8C5;border-color:#2A4A38}
+  html.dark .status-tag-overdue{background:#3B1620;color:#FDA4AF;border-color:#6E2438}
   html.dark .filter-btn{background:#12291F;border-color:#234434;color:#C9D8CE}
   html.dark .filter-btn:hover{background:#1A382A;color:#F3EDE0}
   html.dark .filter-btn.active{background:#16A34A;color:#FFFFFF}
@@ -155,9 +154,9 @@
   html.dark [class~="border-[#C9D8CE]"]{border-color:#2A4A38}
   html.dark [class~="ring-[#E6DCC8]"]{--tw-ring-color:#234434}
   html.dark [class~="divide-[#E6DCC8]"]>:not([hidden])~:not([hidden]){border-color:#234434}
-  /* Wallet cards: light gradients become deep green surfaces */
-  html.dark .wallet-card{background-image:linear-gradient(135deg,#143326,#0F2A20)!important;border-color:#234434}
-  html.dark .wallet-card:last-child{background-image:linear-gradient(135deg,#14532D,#0E4D39)!important}
+  /* Wallet cards in dark mode: deep green ledger surfaces */
+  html.dark .wallet-card{background-image:none;border-color:#234434}
+  html.dark .wallet-card:last-child{background-image:none}
   /* Skeleton blocks */
   html.dark .animate-pulse [class~="bg-[#F3EDE0]"]{background-color:#1A382A}
   /* Auth tabs + modal surfaces */
@@ -170,14 +169,14 @@
   html.dark [class~="!bg-[#BBF7D0]/60"]{background-color:rgba(22,163,74,.28)!important}
   html.dark [class~="!bg-[#E7EFE9]"]{background-color:#1A3328!important}
   html.dark [class~="!border-[#86EFAC]"]{border-color:#2F7A4D!important}
-  html.dark [class~="from-[#DCFCE7]"]{background-image:linear-gradient(135deg,#173D2B,#123324)}
-  html.dark [class~="from-[#FEF3C7]"]{background-image:linear-gradient(135deg,#3A2E12,#2E2410)}
-  html.dark [class~="from-[#FCE7F3]"]{background-image:linear-gradient(135deg,#331A28,#2A1420)}
-  html.dark [class~="from-[#E7EFE9]"]{background-image:linear-gradient(135deg,#1A3328,#12291F)}
+  html.dark [class~="from-[#DCFCE7]"]{background-image:none}
+  html.dark [class~="from-[#FEF3C7]"]{background-image:none}
+  html.dark [class~="from-[#FCE7F3]"]{background-image:none}
+  html.dark [class~="from-[#E7EFE9]"]{background-image:none}
   html.dark .btn-ghost[class~="bg-[#FAF6EE]"]{background-color:#FAF6EE;color:#0B3D2E}
   html.dark #auth-google:hover{background-color:#1A382A!important}
-  html.dark .wallet-card{background-image:linear-gradient(135deg,#143326,#0F2A20)!important}
-  html.dark .wallet-card:last-child{background-image:linear-gradient(135deg,#14532D,#0E4D39)!important}
+  html.dark .wallet-card{background-image:none}
+  html.dark .wallet-card:last-child{background-image:none}
 
   /* Mobile layout hardening: decorative layers must never widen the page */
   html,body{overflow-x:clip}
@@ -197,13 +196,13 @@
   .plan-tab{position:relative;z-index:1;min-height:44px;border-radius:999px;font-weight:700;font-size:.95rem;color:#3D4F45;transition:color .25s ease}
   .plan-tab:hover{color:#0B3D2E}
   .plan-tab.is-active{color:#FAF6EE}
-  #pricing-tab-indicator{position:absolute;top:6px;bottom:6px;left:6px;width:calc((100% - 12px)/3);border-radius:999px;background:#0B3D2E;box-shadow:0 10px 24px -12px rgba(11,61,46,.6);transition:transform .38s cubic-bezier(.22,.8,.32,1)}
+  #pricing-tab-indicator{position:absolute;top:6px;bottom:6px;left:6px;width:calc((100% - 12px)/3);border-radius:999px;background:#0B3D2E;box-shadow:none;transition:transform .38s cubic-bezier(.22,.8,.32,1)}
   .plan-dot{width:8px;height:8px;border-radius:999px;background:#D8CBAE;transition:width .3s ease,background .3s ease}
   .plan-dot.is-active{width:26px;background:#16A34A}
   html.dark .plan-tab{color:#9FB3A6}
   html.dark .plan-tab:hover{color:#F3EDE0}
   html.dark .plan-tab.is-active{color:#FFFFFF}
-  html.dark #pricing-tab-indicator{background:#16A34A;box-shadow:0 10px 24px -12px rgba(22,163,74,.65)}
+  html.dark #pricing-tab-indicator{background:#16A34A;box-shadow:none}
   html.dark .plan-dot{background:#2A4A38}
   html.dark .plan-dot.is-active{background:#4ADE80}
   @media (prefers-reduced-motion:reduce){
@@ -220,7 +219,7 @@
   .section-tab{position:relative;z-index:1;flex:1 0 auto;min-height:46px;padding:.65rem 1.05rem;border-radius:999px;font-weight:700;font-size:.92rem;white-space:nowrap;color:#3D4F45;transition:color .25s ease}
   .section-tab:hover{color:#0B3D2E}
   .section-tab.is-active{color:#FAF6EE}
-  #section-tab-indicator{position:absolute;top:6px;bottom:6px;left:0;width:0;border-radius:999px;background:#0B3D2E;box-shadow:0 10px 24px -12px rgba(11,61,46,.6);transition:transform .38s cubic-bezier(.22,.8,.32,1),width .38s cubic-bezier(.22,.8,.32,1);pointer-events:none}
+  #section-tab-indicator{position:absolute;top:6px;bottom:6px;left:0;width:0;border-radius:999px;background:#0B3D2E;box-shadow:none;transition:transform .38s cubic-bezier(.22,.8,.32,1),width .38s cubic-bezier(.22,.8,.32,1);pointer-events:none}
   .section-track{position:relative;display:flex;align-items:flex-start;overflow-x:auto;scroll-snap-type:x mandatory;scroll-behavior:smooth;overscroll-behavior-x:contain;-webkit-overflow-scrolling:touch;scrollbar-width:none}
   .section-track::-webkit-scrollbar{display:none}
   .section-track.is-enhanced{overflow-y:clip;transition:height .45s cubic-bezier(.22,.8,.32,1)}
@@ -231,7 +230,7 @@
   html.dark .section-tab{color:#9FB3A6}
   html.dark .section-tab:hover{color:#F3EDE0}
   html.dark .section-tab.is-active{color:#FFFFFF}
-  html.dark #section-tab-indicator{background:#16A34A;box-shadow:0 10px 24px -12px rgba(22,163,74,.65)}
+  html.dark #section-tab-indicator{background:#16A34A;box-shadow:none}
   @media (prefers-reduced-motion:reduce){
     .section-track{scroll-behavior:auto}
     .section-track.is-enhanced{transition:none}
@@ -339,7 +338,7 @@
   /* ===== Auth: diagonal sliding panel (reference Reel style, PayBridge green) ===== */
   #auth-modal{padding:.75rem}
   #auth-card{position:relative;overflow:hidden;background:#07231A;color:#FAF6EE;border:2px solid #16A34A;border-radius:1.4rem;box-shadow:0 0 34px rgba(22,163,74,.55),0 30px 70px -30px rgba(0,0,0,.8);width:100%;max-width:880px;max-height:96dvh;box-sizing:border-box}
-  #auth-panel{position:absolute;top:0;right:0;width:50%;height:100%;background:linear-gradient(135deg,#22C55E,#0E7A4D 55%,#0B3D2E);clip-path:polygon(26% 0,100% 0,100% 100%,0 100%);transition:transform .7s cubic-bezier(.65,0,.25,1),clip-path .7s cubic-bezier(.65,0,.25,1);display:flex;align-items:center;justify-content:flex-end;padding-right:2.6rem;box-sizing:border-box;pointer-events:none;z-index:1}
+  #auth-panel{position:absolute;top:0;right:0;width:50%;height:100%;background:#0B3D2E;clip-path:polygon(26% 0,100% 0,100% 100%,0 100%);transition:transform .7s cubic-bezier(.65,0,.25,1),clip-path .7s cubic-bezier(.65,0,.25,1);display:flex;align-items:center;justify-content:flex-end;padding-right:2.6rem;box-sizing:border-box;pointer-events:none;z-index:1}
   #auth-card.mode-signup #auth-panel{transform:translateX(-100%);clip-path:polygon(0 0,74% 0,100% 100%,0 100%);justify-content:flex-start;padding-right:0;padding-left:2.6rem}
   #auth-panel-text{font-weight:900;font-size:2rem;line-height:1.15;letter-spacing:.01em;text-align:right;color:#fff;text-transform:uppercase;white-space:nowrap}
   #auth-card.mode-signup #auth-panel-text{text-align:left}
@@ -361,8 +360,8 @@
   #auth-card label{color:#8FB79E!important}
   #auth-card .field{background:transparent!important;border:0!important;border-bottom:2px solid rgba(167,232,197,.45)!important;border-radius:0!important;color:#FAF6EE!important;padding:.5rem .1rem!important;box-shadow:none!important}
   #auth-card .field::placeholder{color:#6E8F7C}
-  #auth-card .field:focus{border-bottom-color:#4ADE80!important;box-shadow:0 12px 18px -14px rgba(74,222,128,.8)!important}
-  #auth-submit{border-radius:999px!important;background:linear-gradient(90deg,#16A34A,#22C55E)!important;box-shadow:0 12px 26px -10px rgba(34,197,94,.75)}
+  #auth-card .field:focus{border-bottom-color:#4ADE80!important;box-shadow:none}
+  #auth-submit{border-radius:999px!important;background:#0B3D2E!important;box-shadow:none}
   #auth-google{border-radius:999px!important;background:rgba(250,246,238,.08)!important;color:#FAF6EE!important;border:1px solid rgba(167,232,197,.4)}
   #auth-google:hover{background:rgba(250,246,238,.16)!important}
   #auth-close{position:absolute;top:1rem;right:1rem;z-index:5;background:rgba(7,35,26,.45)!important;color:#FAF6EE!important}
@@ -421,14 +420,14 @@
 <noscript><div style="background:#FEF3C7;color:#92400E;text-align:center;padding:14px 16px;font-family:system-ui,sans-serif;font-weight:600">PayBridge Global needs JavaScript enabled to work. Please enable it in your browser settings.</div></noscript>
 
 <!-- Demo banner (shown only when Supabase keys are not configured) -->
-<div id="demo-banner" class="hidden bg-amber-400 text-amber-950 text-center text-sm font-semibold px-4 py-2">
+<div id="demo-banner" class="hidden bg-amber-400 text-amber-950 text-left text-sm font-semibold px-4 py-2">
   Demo Mode — exploring with sample data in your browser. Add your Supabase keys in <code class="font-mono">config.js</code> to go live.
 </div>
 
 <!-- ===================== NAV ===================== -->
 <header class="sticky top-0 z-40">
   <div class="mx-auto max-w-7xl px-3 sm:px-6 pt-4">
-    <div class="glass rounded-2xl shadow-card px-2.5 sm:px-6 h-16 flex items-center justify-between gap-1.5 sm:gap-3">
+    <div class="ledger-card rounded-md shadow-card px-2.5 sm:px-6 h-16 flex items-center justify-between gap-1.5 sm:gap-3">
       <a href="/" class="flex items-center gap-1.5 sm:gap-3 shrink-0 min-w-0" aria-label="PayBridge Global home">
         <img src="logo.png" alt="PayBridge Global logo" class="w-8 h-8 min-[400px]:w-9 min-[400px]:h-9 sm:w-10 sm:h-10 shrink-0 object-cover rounded-[10px] sm:rounded-xl ring-1 ring-[#E6DCC8] shadow-sm" />
         <span class="font-extrabold text-[15px] sm:text-lg tracking-tight whitespace-nowrap">PayBridge<span class="hidden min-[480px]:inline"> <span class="text-[#16A34A]">Global</span></span></span>
@@ -461,7 +460,7 @@
     <div class="absolute top-10 right-[-6%] w-[300px] h-[300px] sm:w-[560px] sm:h-[560px] rounded-full bg-[#FDE9B8]/60 blur-[120px]"></div>
     <div class="absolute bottom-[-10%] left-[38%] w-[260px] h-[260px] sm:w-[440px] sm:h-[440px] rounded-full bg-[#FBD9C0]/50 blur-[110px]"></div>
   </div>
-  <div class="relative max-w-6xl mx-auto px-4 sm:px-6 pt-10 sm:pt-20 pb-12 sm:pb-16 text-center">
+  <div class="relative max-w-6xl mx-auto px-4 sm:px-6 pt-10 sm:pt-20 pb-12 sm:pb-16 text-left">
     <div class="fade-up min-w-0 w-full">
       <span class="inline-flex items-center gap-2.5 text-[11px] font-bold tracking-[.14em] uppercase text-[#14532D] bg-[#DCFCE7] border border-[#BBF7D0] rounded-full pl-3 pr-4 py-1.5">
         <span class="relative flex w-2 h-2"><span class="absolute inline-flex h-full w-full rounded-full bg-[#22C55E] opacity-60 animate-ping"></span><span class="relative inline-flex rounded-full w-2 h-2 bg-[#22C55E]"></span></span>
@@ -477,16 +476,16 @@
         Nagad — before you withdraw.
       </p>
       <div class="hero-ctas mt-8 sm:mt-9 flex flex-col min-[480px]:flex-row flex-wrap justify-center gap-3 sm:gap-3.5">
-        <button class="open-auth btn-primary font-bold px-7 py-4 rounded-2xl text-[15px] w-full min-[480px]:w-auto">Create free account
+        <button class="open-auth btn-primary font-bold px-7 py-4 rounded-md text-[15px] w-full min-[480px]:w-auto">Create free account
           <svg class="inline-block ml-1.5 -mt-0.5" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
         </button>
-        <a href="#estimator" class="btn-ghost font-semibold px-7 py-4 rounded-2xl glass text-[15px] w-full min-[480px]:w-auto text-center">Try the fee estimator</a>
+        <a href="#estimator" class="btn-ghost font-semibold px-7 py-4 rounded-md ledger-card text-[15px] w-full min-[480px]:w-auto text-left">Try the fee estimator</a>
       </div>
-      <dl class="hero-stats mt-10 sm:mt-12 grid grid-cols-2 sm:grid-cols-4 gap-y-5 sm:gap-y-0 max-w-2xl mx-auto sm:divide-x divide-[#E6DCC8] rounded-2xl glass py-5 sm:py-4">
-        <div class="px-2 sm:px-4 text-center"><dt class="sr-only">Currencies tracked</dt><dd class="text-xl font-black tnum">4</dd><dd class="text-[11px] uppercase tracking-wider text-[#5F7166] mt-0.5">Currencies</dd></div>
-        <div class="px-2 sm:px-4 text-center"><dt class="sr-only">Platform fees</dt><dd class="text-xl font-black tnum">৳0</dd><dd class="text-[11px] uppercase tracking-wider text-[#5F7166] mt-0.5">Platform fees</dd></div>
-        <div class="px-2 sm:px-4 text-center"><dt class="sr-only">Invoice PDF</dt><dd class="text-xl font-black">1-click</dd><dd class="text-[11px] uppercase tracking-wider text-[#5F7166] mt-0.5">PDF invoices</dd></div>
-        <div class="px-2 sm:px-4 text-center"><dt class="sr-only">Exchange rates</dt><dd class="text-xl font-black text-[#15803D]">Live</dd><dd class="text-[11px] uppercase tracking-wider text-[#5F7166] mt-0.5">BDT rates</dd></div>
+      <dl class="hero-stats mt-10 sm:mt-12 grid grid-cols-2 sm:grid-cols-4 gap-y-5 sm:gap-y-0 max-w-2xl mx-auto sm:divide-x divide-[#E6DCC8] rounded-md ledger-card py-5 sm:py-4">
+        <div class="px-2 sm:px-4 text-left"><dt class="sr-only">Currencies tracked</dt><dd class="text-xl font-black tnum">4</dd><dd class="text-[11px] uppercase tracking-wider text-[#5F7166] mt-0.5">Currencies</dd></div>
+        <div class="px-2 sm:px-4 text-left"><dt class="sr-only">Platform fees</dt><dd class="text-xl font-black tnum">৳0</dd><dd class="text-[11px] uppercase tracking-wider text-[#5F7166] mt-0.5">Platform fees</dd></div>
+        <div class="px-2 sm:px-4 text-left"><dt class="sr-only">Invoice PDF</dt><dd class="text-xl font-black">1-click</dd><dd class="text-[11px] uppercase tracking-wider text-[#5F7166] mt-0.5">PDF invoices</dd></div>
+        <div class="px-2 sm:px-4 text-left"><dt class="sr-only">Exchange rates</dt><dd class="text-xl font-black text-[#15803D]">Live</dd><dd class="text-[11px] uppercase tracking-wider text-[#5F7166] mt-0.5">BDT rates</dd></div>
       </dl>
       <p class="mt-7 text-xs font-semibold tracking-[.18em] uppercase text-[#5F7166]">Works with the tools you already use</p>
       <div class="mt-3 flex flex-wrap items-center justify-center gap-x-7 gap-y-2 text-[#5F7166] font-extrabold tracking-tight text-[15px]">
@@ -499,7 +498,7 @@
             <span class="pb-preview-dot" style="background:#FCA5A5"></span>
             <span class="pb-preview-dot" style="background:#FCD34D"></span>
             <span class="pb-preview-dot" style="background:#86EFAC"></span>
-            <span class="pb-preview-url">paybridge-global.pages.dev/dashboard</span>
+            <span class="pb-preview-url">paybridge.moinulstudio.xyz/dashboard</span>
           </div>
           <div class="pb-preview-body">
             <div class="flex items-end justify-between gap-4">
@@ -524,7 +523,7 @@
             </div>
           </div>
         </div>
-        <p class="text-center text-xs text-[#5F7166] mt-4">Sample data shown for illustration.</p>
+        <p class="text-left text-xs text-[#5F7166] mt-4">Sample data shown for illustration.</p>
       </div>
     </div>
 
@@ -534,7 +533,7 @@
 <!-- ===================== SECTION SWIPE TABS ===================== -->
 <div id="section-tabs-wrap" class="section-tabbar">
   <div class="max-w-3xl mx-auto px-3 sm:px-6">
-    <div id="section-tabs" role="tablist" aria-label="Page sections — swipe or tap a tab" class="section-tabs glass rounded-full p-1.5 shadow-card">
+    <div id="section-tabs" role="tablist" aria-label="Page sections — swipe or tap a tab" class="section-tabs ledger-card rounded-full p-1.5 shadow-card">
       <span id="section-tab-indicator" aria-hidden="true"></span>
       <button id="section-tab-features" role="tab" aria-selected="true" aria-controls="section-panel-features" data-section-tab="features" tabindex="0" class="section-tab is-active">Features</button>
       <button id="section-tab-estimator" role="tab" aria-selected="false" aria-controls="section-panel-estimator" data-section-tab="estimator" tabindex="-1" class="section-tab">Fee Estimator</button>
@@ -547,48 +546,48 @@
 <div id="section-track" class="section-track" aria-label="Sections — swipe left or right">
 <div id="section-panel-features" role="tabpanel" aria-labelledby="section-tab-features" data-section-panel="features" class="section-panel">
 <!-- ===================== FEATURES ===================== -->
-<section id="features" class="relative max-w-7xl mx-auto px-4 sm:px-6 py-14 sm:py-24">
-  <div class="text-center max-w-2xl mx-auto">
+<section id="features" class="relative max-w-7xl mx-auto px-4 sm:px-6 py-12 sm:py-20">
+  <div class="text-left max-w-2xl mx-auto">
     <p class="text-[11px] font-bold tracking-[.22em] uppercase text-[#15803D]">Features</p>
     <h2 class="mt-4 text-3xl sm:text-[2.6rem] leading-tight font-black tracking-tight">Everything a global earner<br class="hidden sm:block"> in Bangladesh needs</h2>
     <p class="mt-4 text-[#5F7166] text-lg">One free dashboard instead of spreadsheets, screenshots and guesswork.</p>
   </div>
   <div class="mt-10 sm:mt-14 grid sm:grid-cols-2 lg:grid-cols-4 gap-5">
-    <article class="glass card-hover rounded-[1.6rem] p-7">
-      <div class="inline-grid place-items-center w-[52px] h-[52px] rounded-2xl bg-gradient-to-br from-[#DCFCE7] to-[#F0FDF4] border border-[#BBF7D0]">
+    <article class="ledger-card card-hover rounded-[1.6rem] p-7">
+      <div class="inline-grid place-items-center w-[52px] h-[52px] rounded-md bg-[#DCFCE7] border border-[#BBF7D0]">
         <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#16A34A" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h13l-3-3M20 17H7l3 3"/></svg>
       </div>
       <h3 class="mt-5 font-bold text-lg tracking-tight">Multi-Currency Balances</h3>
-      <p class="mt-2.5 text-sm text-[#5F7166] leading-relaxed">USD, EUR and GBP wallet cards with live BDT equivalents, so your true net worth in taka is always one glance away.</p>
+      <p class="mt-2.5 text-sm text-[#5F7166] leading-relaxed ledger-b">USD, EUR and GBP wallet cards with live BDT equivalents, so your true net worth in taka is always one glance away.</p>
     </article>
-    <article class="glass card-hover rounded-[1.6rem] p-7">
-      <div class="inline-grid place-items-center w-[52px] h-[52px] rounded-2xl bg-gradient-to-br from-[#F3EDE0] to-[#FAF6EE] border border-[#E6DCC8]">
+    <article class="ledger-card card-hover rounded-[1.6rem] p-7">
+      <div class="inline-grid place-items-center w-[52px] h-[52px] rounded-md bg-[#F3EDE0] border border-[#E6DCC8]">
         <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#B45309" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 2h9l5 5v15H6z"/><path d="M14 2v6h6M9 13h6M9 17h6"/></svg>
       </div>
       <h3 class="mt-5 font-bold text-lg tracking-tight">Smart Client Invoicing</h3>
-      <p class="mt-2.5 text-sm text-[#5F7166] leading-relaxed">Create a professional invoice in seconds — client, service, amount, due date and your payment instructions, prefilled automatically.</p>
+      <p class="mt-2.5 text-sm text-[#5F7166] leading-relaxed ledger-c">Create a professional invoice in seconds — client, service, amount, due date and your payment instructions, prefilled automatically.</p>
     </article>
-    <article class="glass card-hover rounded-[1.6rem] p-7">
-      <div class="inline-grid place-items-center w-[52px] h-[52px] rounded-2xl bg-gradient-to-br from-[#0B3D2E] to-[#14532D] border border-transparent">
+    <article class="ledger-card card-hover rounded-[1.6rem] p-7">
+      <div class="inline-grid place-items-center w-[52px] h-[52px] rounded-md bg-[#0B3D2E] border border-transparent">
         <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#A7E8C5" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 14a5 5 0 0 0 7.1 0l2.4-2.4a5 5 0 0 0-7.1-7.1L11 5.9"/><path d="M14 10a5 5 0 0 0-7.1 0L4.5 12.4a5 5 0 0 0 7.1 7.1L13 18.1"/></svg>
       </div>
       <h3 class="mt-5 font-bold text-lg tracking-tight">Shareable Payment Links</h3>
-      <p class="mt-2.5 text-sm text-[#5F7166] leading-relaxed">Every invoice gets a clean public link your client can open anywhere — with a one-click PDF download for their records.</p>
+      <p class="mt-2.5 text-sm text-[#5F7166] leading-relaxed ledger-a">Every invoice gets a clean public link your client can open anywhere — with a one-click PDF download for their records.</p>
     </article>
-    <article class="glass card-hover rounded-[1.6rem] p-7">
-      <div class="inline-grid place-items-center w-[52px] h-[52px] rounded-2xl bg-gradient-to-br from-[#E7EFE9] to-[#F0FDF4] border border-[#C9D8CE]">
+    <article class="ledger-card card-hover rounded-[1.6rem] p-7">
+      <div class="inline-grid place-items-center w-[52px] h-[52px] rounded-md bg-[#E7EFE9] border border-[#C9D8CE]">
         <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#0E4D39" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 21h18M5 21v-8M9.5 21v-8M14.5 21v-8M19 21v-8M2.5 10 12 3l9.5 7z"/></svg>
       </div>
       <h3 class="mt-5 font-bold text-lg tracking-tight">Bank &amp; MFS Payout Tracking</h3>
-      <p class="mt-2.5 text-sm text-[#5F7166] leading-relaxed">Track withdrawals to your Bangladeshi bank, bKash or Nagad in a filterable ledger: pending, paid and withdrawn at a glance.</p>
+      <p class="mt-2.5 text-sm text-[#5F7166] leading-relaxed ledger-b">Track withdrawals to your Bangladeshi bank, bKash or Nagad in a filterable ledger: pending, paid and withdrawn at a glance.</p>
     </article>
   </div>
 </section>
 </div>
 
 <div id="section-panel-estimator" role="tabpanel" aria-labelledby="section-tab-estimator" data-section-panel="estimator" class="section-panel">
-<section class="relative max-w-3xl mx-auto px-4 sm:px-6 py-14 sm:py-24">
-  <div class="text-center max-w-2xl mx-auto mb-10 sm:mb-12">
+<section class="relative max-w-3xl mx-auto px-4 sm:px-6 py-10 sm:py-14">
+  <div class="text-left max-w-2xl mx-auto mb-10 sm:mb-12">
     <p class="text-[11px] font-bold tracking-[.22em] uppercase text-[#15803D]">Fee Estimator</p>
     <h2 class="mt-4 text-3xl sm:text-[2.6rem] leading-tight font-black tracking-tight">Know your take-home taka before you withdraw</h2>
     <p class="mt-4 text-[#5F7166] text-lg">Live exchange rate, platform fees deducted — the exact amount that lands in Bangladesh.</p>
@@ -596,18 +595,18 @@
   <div class="relative max-w-2xl mx-auto">
     <!-- Fee estimator card -->
     <div class="relative fade-up-2 min-w-0 w-full">
-      <div class="absolute -inset-2 sm:-inset-6 bg-gradient-to-br from-[#BBF7D0]/70 via-transparent to-[#FDE68A]/60 rounded-[2.6rem] blur-2xl pointer-events-none" aria-hidden="true"></div>
-      <div id="estimator" class="relative glass rounded-[1.9rem] p-5 sm:p-8 shadow-card scroll-mt-28">
+      <div class="absolute -inset-2 sm:-inset-6 bg-[#BBF7D0] rounded-[2.6rem] blur-2xl pointer-events-none" aria-hidden="true"></div>
+      <div id="estimator" class="relative ledger-card rounded-[1.9rem] p-5 sm:p-8 shadow-card scroll-mt-28">
         <div class="flex items-start justify-between gap-3">
           <div>
             <h2 class="font-extrabold text-lg sm:text-xl tracking-tight"><span id="est-title-cur">USD</span> → BDT Fee Estimator</h2>
             <p class="text-sm text-[#5F7166] mt-1">See exactly what reaches Bangladesh after platform fees.</p>
           </div>
-          <span id="rate-badge" class="shrink-0 text-xs font-bold px-2.5 py-1 rounded-full bg-[#F3EDE0] text-[#5F7166]">Loading rate…</span>
+          <span id="rate-tag" class="shrink-0 text-xs font-bold px-2.5 py-1 rounded-full bg-[#F3EDE0] text-[#5F7166]">Loading rate…</span>
         </div>
 
         <div class="mt-7 flex items-end justify-between gap-3">
-          <label class="block text-[11px] font-bold tracking-[.14em] uppercase text-[#5F7166]" for="est-amount">Client pays you (<span id="est-amount-cur">USD</span>)</label>
+          <label class="block text-[11px] font-bold tracking-[.14em] uppercase text-[#5F7166] ledger-b" for="est-amount">Client pays you (<span id="est-amount-cur">USD</span>)</label>
           <select id="est-currency" class="field !w-auto !py-1.5 !px-3 text-sm font-bold" aria-label="Estimator currency">
             <option value="USD">USD $</option><option value="EUR">EUR €</option><option value="GBP">GBP £</option>
           </select>
@@ -622,11 +621,11 @@
 
         <div class="grid grid-cols-2 gap-3 sm:gap-4 mt-5">
           <div>
-            <label class="block text-[11px] font-bold tracking-[.14em] uppercase text-[#5F7166]" for="est-fee-pct">Platform fee (%)</label>
+            <label class="block text-[11px] font-bold tracking-[.14em] uppercase text-[#5F7166] ledger-c" for="est-fee-pct">Platform fee (%)</label>
             <input id="est-fee-pct" type="number" min="0" max="100" step="0.1" value="2" class="field mt-2.5 font-bold tnum" />
           </div>
           <div>
-            <label class="block text-[11px] font-bold tracking-[.14em] uppercase text-[#5F7166]" for="est-fee-fixed">Fixed fee (<span id="est-fixed-cur">USD</span>)</label>
+            <label class="block text-[11px] font-bold tracking-[.14em] uppercase text-[#5F7166] ledger-a" for="est-fee-fixed">Fixed fee (<span id="est-fixed-cur">USD</span>)</label>
             <input id="est-fee-fixed" type="number" min="0" step="0.01" value="3" class="field mt-2.5 font-bold tnum" />
           </div>
         </div>
@@ -636,7 +635,7 @@
           <button class="fee-preset text-xs font-bold px-3.5 py-2.5 min-h-[40px] rounded-full bg-[#F3EDE0] border border-[#E6DCC8] text-[#33463C]" data-pct="4.4" data-fixed="0.3">PayPal-style 4.4% + $0.30</button>
         </div>
 
-        <div class="mt-6 rounded-3xl bg-[#F7F3EA] border border-[#E6DCC8] p-5 sm:p-6 space-y-3 text-sm">
+        <div class="mt-6 rounded-md bg-[#F7F3EA] border border-[#E6DCC8] p-5 sm:p-6 space-y-3 text-sm">
           <div class="flex justify-between gap-4"><span class="text-[#5F7166]">Exchange rate</span><span id="est-rate" class="font-bold tnum text-right">—</span></div>
           <div class="flex justify-between gap-4"><span class="text-[#5F7166]">Gross amount</span><span id="est-gross" class="font-bold tnum text-right">—</span></div>
           <div class="flex justify-between gap-4 text-[#BE123C]"><span>Fees deducted</span><span id="est-fees" class="font-bold tnum text-right">—</span></div>
@@ -647,7 +646,7 @@
           <p id="est-note" class="text-xs text-[#5F7166] pt-1">Indicative only — your provider's rate and fees may differ slightly.</p>
         </div>
       </div>
-      <div class="float-slow absolute -bottom-6 -left-3 sm:-left-8 glass rounded-2xl px-4 py-3 shadow-card hidden sm:flex items-center gap-3" aria-hidden="true">
+      <div class="float-slow absolute -bottom-6 -left-3 sm:-left-8 ledger-card rounded-md px-4 py-3 shadow-card hidden sm:flex items-center gap-3" aria-hidden="true">
         <span class="w-9 h-9 rounded-xl bg-[#DCFCE7] grid place-items-center">
           <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#16A34A" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>
         </span>
@@ -661,27 +660,27 @@
 <div id="section-panel-how" role="tabpanel" aria-labelledby="section-tab-how" data-section-panel="how" class="section-panel">
 <!-- ===================== HOW IT WORKS ===================== -->
 <section id="how" class="relative border-y border-[#E6DCC8] bg-[#F3EDE0]/70">
-  <div class="max-w-7xl mx-auto px-4 sm:px-6 py-14 sm:py-24">
-    <div class="text-center">
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 py-14 sm:py-28">
+    <div class="text-left">
       <p class="text-[11px] font-bold tracking-[.22em] uppercase text-[#B45309]">How it works</p>
       <h2 class="mt-4 text-3xl sm:text-[2.6rem] font-black tracking-tight">From invoice to bKash in three steps</h2>
     </div>
     <div class="relative mt-10 sm:mt-14 grid md:grid-cols-3 gap-5">
       <div class="hidden md:block absolute top-10 left-[18%] right-[18%] border-t border-dashed border-[#E6DCC8]" aria-hidden="true"></div>
-      <article class="relative glass card-hover rounded-[1.6rem] p-8">
-        <div class="w-[52px] h-[52px] rounded-2xl bg-[#DCFCE7] border border-[#BBF7D0] grid place-items-center font-black text-[#15803D] tnum">01</div>
+      <article class="relative ledger-card card-hover rounded-[1.6rem] p-8">
+        <div class="w-[52px] h-[52px] rounded-md bg-[#DCFCE7] border border-[#BBF7D0] grid place-items-center font-black text-[#15803D] tnum">01</div>
         <h3 class="mt-6 font-bold text-lg tracking-tight">Save your payout details</h3>
-        <p class="mt-2.5 text-sm text-[#5F7166] leading-relaxed">Add your Payoneer or Wise email, local bank account and bKash/Nagad number once — they prefill every invoice you send.</p>
+        <p class="mt-2.5 text-sm text-[#5F7166] leading-relaxed ledger-c">Add your Payoneer or Wise email, local bank account and bKash/Nagad number once — they prefill every invoice you send.</p>
       </article>
-      <article class="relative glass card-hover rounded-[1.6rem] p-8">
-        <div class="w-[52px] h-[52px] rounded-2xl bg-[#0B3D2E] border border-transparent grid place-items-center font-black text-[#A7E8C5] tnum">02</div>
+      <article class="relative ledger-card card-hover rounded-[1.6rem] p-8">
+        <div class="w-[52px] h-[52px] rounded-md bg-[#0B3D2E] border border-transparent grid place-items-center font-black text-[#A7E8C5] tnum">02</div>
         <h3 class="mt-6 font-bold text-lg tracking-tight">Send the invoice link</h3>
-        <p class="mt-2.5 text-sm text-[#5F7166] leading-relaxed">Your client opens a clean payment page, sees the itemized total and exactly how to pay you. No account needed on their side.</p>
+        <p class="mt-2.5 text-sm text-[#5F7166] leading-relaxed ledger-a">Your client opens a clean payment page, sees the itemized total and exactly how to pay you. No account needed on their side.</p>
       </article>
-      <article class="relative glass card-hover rounded-[1.6rem] p-8">
-        <div class="w-[52px] h-[52px] rounded-2xl bg-[#F3EDE0] border border-[#E6DCC8] grid place-items-center font-black text-[#B45309] tnum">03</div>
+      <article class="relative ledger-card card-hover rounded-[1.6rem] p-8">
+        <div class="w-[52px] h-[52px] rounded-md bg-[#F3EDE0] border border-[#E6DCC8] grid place-items-center font-black text-[#B45309] tnum">03</div>
         <h3 class="mt-6 font-bold text-lg tracking-tight">Mark paid, then withdrawn</h3>
-        <p class="mt-2.5 text-sm text-[#5F7166] leading-relaxed">One click updates your wallet cards and ledger, with the live BDT value of every balance always up to date.</p>
+        <p class="mt-2.5 text-sm text-[#5F7166] leading-relaxed ledger-b">One click updates your wallet cards and ledger, with the live BDT value of every balance always up to date.</p>
       </article>
     </div>
   </div>
@@ -690,15 +689,15 @@
 
 <div id="section-panel-pricing" role="tabpanel" aria-labelledby="section-tab-pricing" data-section-panel="pricing" class="section-panel">
 <!-- ===================== PRICING ===================== -->
-<section id="pricing" class="max-w-7xl mx-auto px-4 sm:px-6 py-14 sm:py-24 overflow-hidden">
-  <div class="text-center">
+<section id="pricing" class="max-w-7xl mx-auto px-4 sm:px-6 py-16 sm:py-28 overflow-hidden">
+  <div class="text-left">
     <p class="text-[11px] font-bold tracking-[.22em] uppercase text-[#15803D]">Pricing</p>
     <h2 class="mt-4 text-3xl sm:text-[2.6rem] font-black tracking-tight">Free. Genuinely free.</h2>
     <p class="mt-4 text-[#5F7166] text-lg max-w-xl mx-auto">PayBridge Global runs on free tiers (Cloudflare Pages + Supabase), so there is nothing to charge you for. Swipe to compare plans — every one is the full product.</p>
   </div>
 
   <div class="relative mt-10 sm:mt-12 max-w-xl mx-auto">
-    <div id="pricing-tabs" role="tablist" aria-label="Pricing plans" class="relative grid grid-cols-3 rounded-full bg-[#F3EDE0] border border-[#E6DCC8] p-1.5">
+    <div id="pricing-tabs" role="tablist" aria-label="Pricing plans" class="relative flex rounded-md bg-[#F3EDE0] border border-[#E6DCC8] p-1.5">
       <span id="pricing-tab-indicator" aria-hidden="true"></span>
       <button id="plan-tab-0" role="tab" aria-selected="false" aria-controls="plan-panel-0" data-plan-tab="0" tabindex="-1" class="plan-tab">Free</button>
       <button id="plan-tab-1" role="tab" aria-selected="true" aria-controls="plan-panel-1" data-plan-tab="1" tabindex="0" class="plan-tab is-active">Pro</button>
@@ -709,64 +708,64 @@
   <div id="pricing-track" style="overflow-y:clip" class="pricing-track no-scrollbar mt-6 sm:mt-8 flex items-stretch gap-4 sm:gap-6 overflow-x-auto snap-x snap-mandatory pb-6 pt-2 px-[7%] min-[480px]:px-[11%] sm:px-[14%] lg:px-[19%]" aria-label="Pricing plan cards — swipe or use the tabs above">
       <article id="plan-panel-0" role="tabpanel" aria-labelledby="plan-tab-0" data-plan-card="0" class="plan-card relative shrink-0 snap-center flex flex-col w-[86%] min-[480px]:w-[78%] sm:w-[72%] lg:w-[62%] max-w-[560px] pt-4">
         
-        <div class="relative glass rounded-[1.9rem] p-6 sm:p-10 flex-1 flex flex-col">
+        <div class="relative ledger-card rounded-[1.9rem] p-6 sm:p-10 flex-1 flex flex-col">
           
-          <div class="text-center">
+          <div class="text-left">
             <div class="font-bold text-[#3D4F45]">Free</div>
             <h3 class="mt-3 text-2xl sm:text-[2rem] leading-tight font-black tracking-tight">Everything you need to get paid.</h3>
             <div class="mt-4 text-5xl sm:text-6xl font-black tracking-tight tnum">৳0<span class="text-base sm:text-lg text-[#5F7166] font-semibold tracking-normal"> / forever</span></div>
             <p class="mt-2 text-sm text-[#5F7166]">No card required. No hidden fees. Ever.</p>
           </div>
           <ul class="mt-7 sm:mt-8 space-y-3.5 text-sm text-[#33463C]">
-          <li class="flex gap-3"><svg class="shrink-0 mt-0.5" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="#16A34A" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>Unlimited invoices &amp; payment links</li>
-          <li class="flex gap-3"><svg class="shrink-0 mt-0.5" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="#16A34A" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>USD · EUR · GBP · BDT wallet tracking</li>
-          <li class="flex gap-3"><svg class="shrink-0 mt-0.5" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="#16A34A" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>Live exchange rates &amp; fee estimator</li>
-          <li class="flex gap-3"><svg class="shrink-0 mt-0.5" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="#16A34A" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>PDF invoice downloads</li>
+          <li class="flex gap-3 ledger-b"><svg class="shrink-0 mt-0.5 ledger-b" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="#16A34A" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>Unlimited invoices &amp; payment links</li>
+          <li class="flex gap-3 ledger-c"><svg class="shrink-0 mt-0.5 ledger-c" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="#16A34A" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>USD · EUR · GBP · BDT wallet tracking</li>
+          <li class="flex gap-3 ledger-a"><svg class="shrink-0 mt-0.5 ledger-a" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="#16A34A" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>Live exchange rates &amp; fee estimator</li>
+          <li class="flex gap-3 ledger-b"><svg class="shrink-0 mt-0.5 ledger-b" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="#16A34A" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>PDF invoice downloads</li>
           </ul>
           <div class="flex-1 min-h-8" aria-hidden="true"></div>
-          <button class="open-auth btn-primary w-full font-bold py-4 rounded-2xl">Start tracking free</button>
+          <button class="open-auth btn-primary w-full font-bold py-4 rounded-md">Start tracking free</button>
         </div>
       </article>
       <article id="plan-panel-1" role="tabpanel" aria-labelledby="plan-tab-1" data-plan-card="1" class="plan-card relative shrink-0 snap-center flex flex-col w-[86%] min-[480px]:w-[78%] sm:w-[72%] lg:w-[62%] max-w-[560px] pt-4">
-        <div class="absolute -inset-2 sm:-inset-4 bg-gradient-to-br from-[#BBF7D0]/80 to-[#FDE68A]/70 rounded-[2.4rem] blur-2xl pointer-events-none" aria-hidden="true"></div>
-        <div class="relative glass rounded-[1.9rem] p-6 sm:p-10 flex-1 flex flex-col !border-[#86EFAC]">
+        <div class="absolute -inset-2 sm:-inset-4 bg-[#BBF7D0] rounded-[2.4rem] blur-2xl pointer-events-none" aria-hidden="true"></div>
+        <div class="relative ledger-card rounded-[1.9rem] p-6 sm:p-10 flex-1 flex flex-col !border-[#86EFAC]">
           <span class="absolute -top-3.5 left-1/2 -translate-x-1/2 bg-[#16A34A] text-white text-[11px] font-black tracking-wider px-4 py-1.5 rounded-full shadow-glow whitespace-nowrap z-10">MOST POPULAR</span>
-          <div class="text-center">
+          <div class="text-left">
             <div class="font-bold text-[#3D4F45]">Pro</div>
             <h3 class="mt-3 text-2xl sm:text-[2rem] leading-tight font-black tracking-tight">For freelancers who invoice every week.</h3>
             <div class="mt-4 text-5xl sm:text-6xl font-black tracking-tight tnum">৳0<span class="text-base sm:text-lg text-[#5F7166] font-semibold tracking-normal"> / forever</span></div>
             <p class="mt-2 text-sm text-[#5F7166]">No card required. No hidden fees. Ever.</p>
           </div>
           <ul class="mt-7 sm:mt-8 space-y-3.5 text-sm text-[#33463C]">
-          <li class="flex gap-3"><svg class="shrink-0 mt-0.5" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="#16A34A" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>Unlimited invoices &amp; payment links</li>
-          <li class="flex gap-3"><svg class="shrink-0 mt-0.5" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="#16A34A" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>USD · EUR · GBP · BDT wallet tracking</li>
-          <li class="flex gap-3"><svg class="shrink-0 mt-0.5" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="#16A34A" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>Live exchange rates &amp; fee estimator</li>
-          <li class="flex gap-3"><svg class="shrink-0 mt-0.5" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="#16A34A" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>PDF invoice downloads</li>
-          <li class="flex gap-3"><svg class="shrink-0 mt-0.5" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="#16A34A" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>Bank, bKash &amp; Nagad payout ledger</li>
-          <li class="flex gap-3"><svg class="shrink-0 mt-0.5" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="#16A34A" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>Your data locked to your account (Row Level Security)</li>
+          <li class="flex gap-3 ledger-c"><svg class="shrink-0 mt-0.5 ledger-c" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="#16A34A" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>Unlimited invoices &amp; payment links</li>
+          <li class="flex gap-3 ledger-a"><svg class="shrink-0 mt-0.5 ledger-a" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="#16A34A" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>USD · EUR · GBP · BDT wallet tracking</li>
+          <li class="flex gap-3 ledger-b"><svg class="shrink-0 mt-0.5 ledger-b" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="#16A34A" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>Live exchange rates &amp; fee estimator</li>
+          <li class="flex gap-3 ledger-c"><svg class="shrink-0 mt-0.5 ledger-c" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="#16A34A" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>PDF invoice downloads</li>
+          <li class="flex gap-3 ledger-a"><svg class="shrink-0 mt-0.5 ledger-a" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="#16A34A" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>Bank, bKash &amp; Nagad payout ledger</li>
+          <li class="flex gap-3 ledger-b"><svg class="shrink-0 mt-0.5 ledger-b" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="#16A34A" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>Your data locked to your account (Row Level Security)</li>
           </ul>
           <div class="flex-1 min-h-8" aria-hidden="true"></div>
-          <button class="open-auth btn-primary w-full font-bold py-4 rounded-2xl">Start tracking free</button>
+          <button class="open-auth btn-primary w-full font-bold py-4 rounded-md">Start tracking free</button>
         </div>
       </article>
       <article id="plan-panel-2" role="tabpanel" aria-labelledby="plan-tab-2" data-plan-card="2" class="plan-card relative shrink-0 snap-center flex flex-col w-[86%] min-[480px]:w-[78%] sm:w-[72%] lg:w-[62%] max-w-[560px] pt-4">
         
-        <div class="relative glass rounded-[1.9rem] p-6 sm:p-10 flex-1 flex flex-col">
+        <div class="relative ledger-card rounded-[1.9rem] p-6 sm:p-10 flex-1 flex flex-col">
           
-          <div class="text-center">
+          <div class="text-left">
             <div class="font-bold text-[#3D4F45]">Agency</div>
             <h3 class="mt-3 text-2xl sm:text-[2rem] leading-tight font-black tracking-tight">For agencies &amp; digital sellers.</h3>
             <div class="mt-4 text-5xl sm:text-6xl font-black tracking-tight tnum">৳0<span class="text-base sm:text-lg text-[#5F7166] font-semibold tracking-normal"> / forever</span></div>
             <p class="mt-2 text-sm text-[#5F7166]">No card required. No hidden fees. Ever.</p>
           </div>
           <ul class="mt-7 sm:mt-8 space-y-3.5 text-sm text-[#33463C]">
-          <li class="flex gap-3"><svg class="shrink-0 mt-0.5" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="#16A34A" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>Unlimited invoices &amp; payment links</li>
-          <li class="flex gap-3"><svg class="shrink-0 mt-0.5" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="#16A34A" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>USD · EUR · GBP · BDT wallet tracking</li>
-          <li class="flex gap-3"><svg class="shrink-0 mt-0.5" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="#16A34A" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>Bank, bKash &amp; Nagad payout ledger</li>
-          <li class="flex gap-3"><svg class="shrink-0 mt-0.5" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="#16A34A" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>Your data locked to your account (Row Level Security)</li>
+          <li class="flex gap-3 ledger-c"><svg class="shrink-0 mt-0.5 ledger-c" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="#16A34A" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>Unlimited invoices &amp; payment links</li>
+          <li class="flex gap-3 ledger-a"><svg class="shrink-0 mt-0.5 ledger-a" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="#16A34A" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>USD · EUR · GBP · BDT wallet tracking</li>
+          <li class="flex gap-3 ledger-b"><svg class="shrink-0 mt-0.5 ledger-b" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="#16A34A" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>Bank, bKash &amp; Nagad payout ledger</li>
+          <li class="flex gap-3 ledger-c"><svg class="shrink-0 mt-0.5 ledger-c" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="#16A34A" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>Your data locked to your account (Row Level Security)</li>
           </ul>
           <div class="flex-1 min-h-8" aria-hidden="true"></div>
-          <button class="open-auth btn-primary w-full font-bold py-4 rounded-2xl">Start tracking free</button>
+          <button class="open-auth btn-primary w-full font-bold py-4 rounded-md">Start tracking free</button>
         </div>
       </article>
   </div>
@@ -776,35 +775,35 @@
     <span class="plan-dot is-active" data-plan-dot="1"></span>
     <span class="plan-dot" data-plan-dot="2"></span>
   </div>
-  <p class="mt-5 text-center text-sm text-[#5F7166]">No card required. No hidden fees. Ever.</p>
+  <p class="mt-5 text-left text-sm text-[#5F7166]">No card required. No hidden fees. Ever.</p>
 </section>
 </div>
 
 <div id="section-panel-faq" role="tabpanel" aria-labelledby="section-tab-faq" data-section-panel="faq" class="section-panel">
 <!-- ===================== FAQ ===================== -->
-<section id="faq" class="max-w-3xl mx-auto px-4 sm:px-6 py-14 sm:py-24">
-  <div class="text-center">
+<section id="faq" class="max-w-3xl mx-auto px-4 sm:px-6 py-10 sm:py-16">
+  <div class="text-left">
     <p class="text-[11px] font-bold tracking-[.22em] uppercase text-[#B45309]">FAQ</p>
     <h2 class="mt-4 text-3xl sm:text-[2.6rem] font-black tracking-tight">Frequently asked questions</h2>
   </div>
   <div class="mt-12 space-y-3" id="faq-list">
-    <details class="glass card-hover rounded-3xl px-6 sm:px-7 py-5 group">
+    <details class="ledger-card card-hover rounded-md px-6 sm:px-7 py-5 group ledger-b">
       <summary class="font-bold cursor-pointer list-none flex items-center justify-between gap-4">Does PayBridge Global hold my money?<span class="shrink-0 w-8 h-8 grid place-items-center rounded-full bg-[#DCFCE7] text-[#15803D] text-lg leading-none group-open:rotate-45 transition-transform">+</span></summary>
       <p class="mt-3.5 text-sm text-[#5F7166] leading-relaxed">No. Your money stays in your own Payoneer, Wise, bank or MFS accounts. PayBridge Global is a tracking and invoicing layer on top — it shows your balances, sends invoices and records payouts, but never touches the funds.</p>
     </details>
-    <details class="glass card-hover rounded-3xl px-6 sm:px-7 py-5 group">
+    <details class="ledger-card card-hover rounded-md px-6 sm:px-7 py-5 group ledger-c">
       <summary class="font-bold cursor-pointer list-none flex items-center justify-between gap-4">How do clients pay an invoice?<span class="shrink-0 w-8 h-8 grid place-items-center rounded-full bg-[#DCFCE7] text-[#15803D] text-lg leading-none group-open:rotate-45 transition-transform">+</span></summary>
       <p class="mt-3.5 text-sm text-[#5F7166] leading-relaxed">Each invoice has a shareable link showing the amount and your saved payment instructions (Payoneer email, Wise email, bank or MFS details). The client pays through whichever channel you specified, and you mark the invoice as paid.</p>
     </details>
-    <details class="glass card-hover rounded-3xl px-6 sm:px-7 py-5 group">
+    <details class="ledger-card card-hover rounded-md px-6 sm:px-7 py-5 group ledger-a">
       <summary class="font-bold cursor-pointer list-none flex items-center justify-between gap-4">Is my financial data private?<span class="shrink-0 w-8 h-8 grid place-items-center rounded-full bg-[#DCFCE7] text-[#15803D] text-lg leading-none group-open:rotate-45 transition-transform">+</span></summary>
       <p class="mt-3.5 text-sm text-[#5F7166] leading-relaxed">Yes. Data lives in Supabase Postgres with Row Level Security: every row is tied to your account and only you can read or change it. The public invoice page can only fetch the single invoice behind its unguessable link.</p>
     </details>
-    <details class="glass card-hover rounded-3xl px-6 sm:px-7 py-5 group">
+    <details class="ledger-card card-hover rounded-md px-6 sm:px-7 py-5 group ledger-b">
       <summary class="font-bold cursor-pointer list-none flex items-center justify-between gap-4">Where do the exchange rates come from?<span class="shrink-0 w-8 h-8 grid place-items-center rounded-full bg-[#DCFCE7] text-[#15803D] text-lg leading-none group-open:rotate-45 transition-transform">+</span></summary>
       <p class="mt-3.5 text-sm text-[#5F7166] leading-relaxed">Live mid-market rates are fetched from a free public API and cached for an hour. If you are offline, sensible fallback rates are used and clearly labelled, so estimates never break.</p>
     </details>
-    <details class="glass card-hover rounded-3xl px-6 sm:px-7 py-5 group">
+    <details class="ledger-card card-hover rounded-md px-6 sm:px-7 py-5 group ledger-c">
       <summary class="font-bold cursor-pointer list-none flex items-center justify-between gap-4">Can I try it without signing up?<span class="shrink-0 w-8 h-8 grid place-items-center rounded-full bg-[#DCFCE7] text-[#15803D] text-lg leading-none group-open:rotate-45 transition-transform">+</span></summary>
       <p class="mt-3.5 text-sm text-[#5F7166] leading-relaxed">Creating an account is free and takes under a minute with email or Google — no card required. The fee estimator on this page works without any account, so you can check your take-home taka right now.</p>
     </details>
@@ -815,12 +814,12 @@
 
 <!-- ===================== CTA + FOOTER ===================== -->
 <section class="cta-band max-w-7xl mx-auto px-4 sm:px-6 pb-14 sm:pb-20">
-  <div class="relative overflow-hidden rounded-[2rem] bg-gradient-to-br from-[#0B3D2E] via-[#0E4D39] to-[#14532D] px-5 py-12 sm:p-16 text-center shadow-card">
+  <div class="relative overflow-hidden rounded-[2rem] bg-[#0B3D2E] px-5 py-12 sm:p-16 text-center shadow-card">
     <div class="absolute inset-0 grid-bg opacity-60 pointer-events-none" aria-hidden="true"></div>
     <div class="relative">
       <h2 class="text-3xl sm:text-[2.6rem] leading-tight font-black tracking-tight text-white">Your next invoice could be paid faster.</h2>
       <p class="mt-4 text-[#D9EFE2] text-lg max-w-xl mx-auto">Join Bangladeshi freelancers who track every dollar, euro and taka in one place.</p>
-      <button class="open-auth btn-ghost mt-8 font-bold px-8 py-4 rounded-2xl bg-[#FAF6EE] hover:!bg-white text-[#0B3D2E] border border-transparent shadow-card">Create your free account</button>
+      <button class="open-auth btn-ghost mt-8 font-bold px-8 py-4 rounded-md bg-[#FAF6EE] hover:!bg-white text-[#0B3D2E] border border-transparent shadow-card">Create your free account</button>
     </div>
   </div>
 </section>
@@ -872,26 +871,26 @@
       </div>
     </div>
 
-    <div id="auth-demo-note" class="hidden relative mt-5 rounded-2xl bg-[#FEF3C7] border border-[#FDE68A] text-[#92400E] text-sm px-4 py-3">
+    <div id="auth-demo-note" class="hidden relative mt-5 rounded-md bg-[#FEF3C7] border border-[#FDE68A] text-[#92400E] text-sm px-4 py-3">
       <strong>Demo Mode:</strong> any email works — your demo account and data stay in this browser only.
     </div>
 
-    <div id="auth-tabs" class="relative mt-7 grid grid-cols-2 rounded-2xl bg-[#F3EDE0] border border-[#E6DCC8] p-1.5 text-sm font-bold">
+    <div id="auth-tabs" class="relative mt-7 grid grid-cols-2 rounded-md bg-[#F3EDE0] border border-[#E6DCC8] p-1.5 text-sm font-bold">
       <button id="tab-login" class="py-2.5 rounded-lg bg-[#0B3D2E] text-white">Log in</button>
       <button id="tab-signup" class="py-2.5 rounded-lg text-[#3D4F45]">Sign up</button>
     </div>
 
     <form id="auth-form" class="relative mt-6 space-y-4">
       <div id="field-name" class="hidden">
-        <label class="block text-[11px] font-bold tracking-[.14em] uppercase text-[#5F7166]" for="auth-name">Full name</label>
+        <label class="block text-[11px] font-bold tracking-[.14em] uppercase text-[#5F7166] ledger-b" for="auth-name">Full name</label>
         <input id="auth-name" type="text" autocomplete="name" placeholder="e.g. Ariful Islam" class="field mt-2" />
       </div>
       <div>
-        <label class="block text-[11px] font-bold tracking-[.14em] uppercase text-[#5F7166]" for="auth-email">Email</label>
+        <label class="block text-[11px] font-bold tracking-[.14em] uppercase text-[#5F7166] ledger-c" for="auth-email">Email</label>
         <input id="auth-email" type="email" required autocomplete="email" placeholder="you@example.com" class="field mt-2" />
       </div>
       <div>
-        <label class="block text-[11px] font-bold tracking-[.14em] uppercase text-[#5F7166]" for="auth-password">Password</label>
+        <label class="block text-[11px] font-bold tracking-[.14em] uppercase text-[#5F7166] ledger-a" for="auth-password">Password</label>
         <div class="relative mt-2">
           <input id="auth-password" type="password" required minlength="8" autocomplete="current-password" placeholder="Minimum 8 characters" class="field !pr-16" />
           <button type="button" id="auth-pw-toggle" class="absolute right-2 top-1/2 -translate-y-1/2 text-xs font-bold px-2.5 py-1.5 rounded-lg text-[#3D4F45] hover:bg-[#F3EDE0] transition" aria-label="Show or hide password">Show</button>
@@ -900,18 +899,18 @@
       <div id="auth-forgot-row" class="text-right -mt-1">
         <button type="button" id="auth-forgot" class="text-sm font-semibold text-[#15803D] hover:underline underline-offset-2">Forgot password?</button>
       </div>
-      <p id="auth-error" class="hidden text-sm text-[#9F1239] bg-[#FFF1F2] border border-[#FECDD3] rounded-2xl px-4 py-3"></p>
-      <button id="auth-submit" type="submit" class="btn-primary w-full font-bold py-4 rounded-2xl disabled:opacity-60">Log in</button>
+      <p id="auth-error" class="hidden text-sm text-[#9F1239] bg-[#FFF1F2] border border-[#FECDD3] rounded-md px-4 py-3"></p>
+      <button id="auth-submit" type="submit" class="btn-primary w-full font-bold py-4 rounded-md disabled:opacity-60">Log in</button>
     </form>
 
     <div class="auth-divider relative flex items-center gap-3 my-6 text-[11px] font-bold tracking-[.2em] text-[#5F7166]">
       <span class="flex-1 border-t border-[#E6DCC8]"></span>OR<span class="flex-1 border-t border-[#E6DCC8]"></span>
     </div>
-    <button id="auth-google" class="relative btn-ghost w-full font-semibold py-4 rounded-2xl bg-white text-[#0B3D2E] hover:!bg-[#F7F3EA] flex items-center justify-center gap-3">
+    <button id="auth-google" class="relative btn-ghost w-full font-semibold py-4 rounded-md bg-white text-[#0B3D2E] hover:!bg-[#F7F3EA] flex items-center justify-center gap-3">
       <svg width="18" height="18" viewBox="0 0 48 48" aria-hidden="true"><path fill="#FFC107" d="M43.6 20.1H42V20H24v8h11.3C33.7 32.7 29.2 36 24 36c-6.6 0-12-5.4-12-12s5.4-12 12-12c3.1 0 5.8 1.2 8 3l5.7-5.7C34.3 6.1 29.3 4 24 4 13 4 4 13 4 24s9 20 20 20 20-9 20-20c0-1.3-.1-2.6-.4-3.9z"/><path fill="#FF3D00" d="m6.3 14.7 6.6 4.8C14.7 15.1 19 12 24 12c3.1 0 5.8 1.2 8 3l5.7-5.7C34.3 6.1 29.3 4 24 4 16.3 4 9.7 8.3 6.3 14.7z"/><path fill="#4CAF50" d="M24 44c5.2 0 9.9-2 13.4-5.2l-6.2-5.2C29.2 35.1 26.7 36 24 36c-5.2 0-9.6-3.3-11.3-8l-6.5 5C9.5 39.6 16.2 44 24 44z"/><path fill="#1976D2" d="M43.6 20.1H42V20H24v8h11.3c-.8 2.2-2.2 4.2-4.1 5.6l6.2 5.2C36.9 39.2 44 34 44 24c0-1.3-.1-2.6-.4-3.9z"/></svg>
       Continue with Google
     </button>
-    <p class="auth-privacy relative mt-6 text-xs text-[#5F7166] text-center">By continuing you agree to our <a href="/privacy" class="text-[#3D4F45] underline underline-offset-2 hover:text-[#16A34A]">Privacy Policy</a>.</p>
+    <p class="auth-privacy relative mt-6 text-xs text-[#5F7166] text-left">By continuing you agree to our <a href="/privacy" class="text-[#3D4F45] underline underline-offset-2 hover:text-[#16A34A]">Privacy Policy</a>.</p>
     </div>
   </div>
 </div>
@@ -985,13 +984,13 @@
 
   renderEstimate();
   PB.fetchRates().then(function () {
-    var badge = document.getElementById("rate-badge");
+    var rateTag = document.getElementById("rate-tag");
     if (PB.ratesAreLive()) {
-      badge.textContent = "● Live rate";
-      badge.className = "text-xs font-bold px-2.5 py-1 rounded-full bg-[#DCFCE7] text-[#15803D]";
+      rateTag.textContent = "● Live rate";
+      rateTag.className = "text-xs font-bold px-2.5 py-1 rounded-full bg-[#DCFCE7] text-[#15803D]";
     } else {
-      badge.textContent = "Offline fallback rate";
-      badge.className = "text-xs font-bold px-2.5 py-1 rounded-full bg-[#FEF3C7] text-[#B45309]";
+      rateTag.textContent = "Offline fallback rate";
+      rateTag.className = "text-xs font-bold px-2.5 py-1 rounded-full bg-[#FEF3C7] text-[#B45309]";
     }
     renderEstimate();
   });
